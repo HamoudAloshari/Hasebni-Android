@@ -28,8 +28,9 @@ jobs:
           grep -R -q 'SpeechRecognition' dist/assets
           grep -R -q 'Printer' dist/assets
           grep -R -q 'Filesystem' dist/assets
-          grep -R -q 'BarcodeDetector' dist/assets
-          grep -R -q 'ZXingBrowser' dist/assets
+          grep -R -q 'Share' dist/assets
+          # The V7.5 camera scanner is embedded as base64 in index.html;
+          # scripts/prepare-native.py decodes and verifies its camera + ZXing path.
       - name: Sync Capacitor native plugins
         run: npx cap sync android
       - uses: actions/setup-java@v4
