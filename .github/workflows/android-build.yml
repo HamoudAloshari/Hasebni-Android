@@ -23,14 +23,34 @@ jobs:
           test -s www/native-bridge.js
       - name: Add Android platform
         run: npx cap add android
+      - name: Set Android minimum SDK
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p=Path('android/app/build.gradle')
+          s=p.read_text()
+          lines=s.splitlines(True)
+          out=[]
+          found=False
+          for line in lines:
+              if 'minSdkVersion' in line or re.search(r'\\bminSdk\\s*=', line):
+                  indent=line[:len(line)-len(line.lstrip())]
+                  key='minSdkVersion' if 'minSdkVersion' in line else 'minSdk'
+                  line=indent+key+' 26\\n'
+                  found=True
+              out.append(line)
+          if not found:
+              raise SystemExit('minSdk declaration not found in app/build.gradle')
+          p.write_text(''.join(out))
+          print('Android min SDK set to 26')
+          PY
       - name: Configure Android permissions and deep link
         run: |
           python3 - <<'PY'
           from pathlib import Path
           p=Path('android/app/src/main/AndroidManifest.xml')
           s=p.read_text()
-          if 'android:minSdkVersion="26"' not in s:
-              s=s.replace('<application', '<uses-sdk android:minSdkVersion="26" />\\n    <application', 1)
           marker='<uses-permission android:name="android.permission.INTERNET" />'
           extra='''<uses-permission android:name="android.permission.CAMERA" />
               <uses-permission android:name="android.permission.USE_BIOMETRIC" />
