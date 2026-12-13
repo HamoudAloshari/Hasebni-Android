@@ -344,6 +344,15 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
 }
 </style>
 
+<style id="hasebni-home-icon-controls">
+#accountSearchBox{flex:0 0 auto;width:auto;max-width:100%;padding:0;border:0;border-radius:0;background:transparent;gap:5px}
+#accountSearchBox .search-icon-only{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border:0;background:transparent;color:#0F172A;border-radius:0;cursor:pointer;flex:0 0 auto}
+#accountSearchBox #searchInput{width:min(44vw,220px);min-width:110px;padding:5px 2px;border:0;border-bottom:1.5px solid #475569;border-radius:0;background:transparent;font-size:14px;color:#111827;outline:none}
+#accountSearchBox #searchInput:focus{border-bottom-color:#1D4ED8}
+#accountSearchBox .search-clear-btn{border:0;border-radius:0;background:transparent;color:#111827}
+.toolbar-strip .btn-voice-quick{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border:0;border-radius:0;background:transparent;color:#0F172A;flex:0 0 auto}
+#accountSearchBox .search-icon-only:focus-visible,.toolbar-strip .btn-voice-quick:focus-visible{outline:2px solid #1D4ED8;outline-offset:2px}
+</style>
 </head>
 
 <!-- 🛑🛑🛑🛑🛑  03 — الواجهة الرئيسية والتنقل  🛑🛑🛑🛑🛑 -->
@@ -573,13 +582,13 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
     </div>
 
     <div class="toolbar-strip">
-        <div class="search-box">
-            <span>🔍</span>
-            <input type="search" id="searchInput" placeholder="بحث بالاسم أو رقم الهاتف..." autocomplete="off" oninput="handleAccountSearchInput()">
-            <button type="button" id="searchClearBtn" class="search-clear-btn" onclick="clearAccountSearch()" aria-label="مسح البحث" title="مسح البحث">×</button>
+        <div class="search-box" id="accountSearchBox">
+            <button type="button" class="search-icon-only" onclick="toggleAccountSearch()" aria-label="بحث بالاسم أو رقم الهاتف" title="بحث بالاسم أو رقم الهاتف"><svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
+            <input type="search" id="searchInput" aria-label="بحث بالاسم أو رقم الهاتف" placeholder="" autocomplete="off" style="display:none" oninput="handleAccountSearchInput()">
+            <button type="button" id="searchClearBtn" class="search-clear-btn" onclick="clearAccountSearch();toggleAccountSearch(false)" aria-label="مسح البحث" title="مسح البحث">×</button>
         </div>
-        <button type="button" id="voiceBtn" class="btn-voice-quick" onclick="openVoiceModal()" title="إملاء صوتي">
-            <span>🎙️</span> صوتي
+        <button type="button" id="voiceBtn" class="btn-voice-quick" onclick="openVoiceModal()" title="المساعد الصوتي" aria-label="المساعد الصوتي">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"></path><path d="M3 7v3M21 7v3"></path></svg>
         </button>
         <select class="sort-select" id="sortOption" onchange="renderAccountList()">
             <option value="most_debt">الأعلى ديناً</option>
@@ -2979,7 +2988,10 @@ new MutationObserver(scan).observe(document.documentElement,{childList:true,subt
 </style>
 
 <!-- native bridge is inserted by scripts/prepare-native.py as a bundled module -->
-\n<script type="module" src="/autocomplete.js"></script>\n</body>
+\n<script type="module" src="/autocomplete.js"></script>\n<script id="hasebni-home-icon-controls-script">
+window.toggleAccountSearch=function(force){const box=document.getElementById("accountSearchBox"),input=document.getElementById("searchInput");if(!box||!input)return;let open=typeof force==="boolean"?force:!box.classList.contains("search-open");if(!open&&input.value.trim())return;box.classList.toggle("search-open",open);input.style.display=open?"block":"none";if(open)input.focus();};
+</script>
+</body>
 </html>
 
 <!-- V7.6.4: final precise adjustments; all previous source is preserved unchanged. -->
