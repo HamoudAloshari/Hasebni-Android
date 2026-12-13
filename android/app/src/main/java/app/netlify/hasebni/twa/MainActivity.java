@@ -7,6 +7,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(HasebniPdfOpenerPlugin.class);
+        registerPlugin(HasebniWhatsAppPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }
