@@ -8,6 +8,7 @@ literal = re.compile(r'atob\("([A-Za-z0-9+/=]+)"\)')
 storage_patched = False
 barcode_patched = False
 native_plugin_patched = False
+barcode_camera_verified = False
 
 def decode_b64(value):
     return base64.b64decode(value).decode("utf-8")
@@ -16,7 +17,7 @@ def encode_b64(value):
     return base64.b64encode(value.encode("utf-8")).decode("ascii")
 
 def patch_match(match):
-    global storage_patched, barcode_patched, native_plugin_patched
+    global storage_patched, barcode_patched, native_plugin_patched, barcode_camera_verified
     try:
         decoded = decode_b64(match.group(1))
     except Exception:
@@ -37,12 +38,18 @@ def patch_match(match):
     # Resolve actual imported Capacitor plugins first. This connects V7.5's
     # nativePlugin("SpeechRecognition"/"Filesystem"/"Share") calls to real imports.
     if "function nativePlugin(e)" in decoded:
-        old_native = "try{_np[e]=window.Capacitor&&Capacitor.registerPlugin?Capacitor.registerPlugin(e):(Capacitor.Plugins||{})[e]||null}"
-        new_native = "try{_np[e]=window.__hasebniNativePlugins&&window.__hasebniNativePlugins[e]||window.Capacitor&&Capacitor.registerPlugin?window.__hasebniNativePlugins&&window.__hasebniNativePlugins[e]||Capacitor.registerPlugin(e):(Capacitor.Plugins||{})[e]||null}"
+        old_native = "_np[e]=window.Capacitor&&Capacitor.registerPlugin?Capacitor.registerPlugin(e):(Capacitor.Plugins||{})[e]||null"
+        new_native = "_np[e]=(window.__hasebniNativePlugins&&window.__hasebniNativePlugins[e])||(window.Capacitor&&Capacitor.registerPlugin?Capacitor.registerPlugin(e):(window.Capacitor&&Capacitor.Plugins||{})[e]||null)"
         if old_native in decoded:
             decoded = decoded.replace(old_native, new_native, 1)
             native_plugin_patched = True
             changed = True
+
+    # Keep the original V7.5 in-modal camera scanner and its ZXing fallback.
+    if ("window.erpStartBarcodeCamera" in decoded and
+        "BarcodeDetector" in decoded and "ZXingBrowser" in decoded and
+        "getUserMedia" in decoded):
+        barcode_camera_verified = True
 
     # Export the original barcode result handler; it already knows how to
     # match product/unit codes and add the item to the current invoice.
@@ -64,6 +71,8 @@ if not barcode_patched:
     raise SystemExit("Original barcode result handler was not found; refusing to build with a disconnected scanner.")
 if not native_plugin_patched:
     raise SystemExit("V7.5 nativePlugin resolver patch was not found; refusing to build without registered native plugin bindings.")
+if not barcode_camera_verified:
+    raise SystemExit("Original in-app camera scanner path was not found; refusing to replace it with an external scanner activity.")
 
 module_tag = '<script type="module" src="/native-bridge.js"></script>'
 if module_tag not in html:
