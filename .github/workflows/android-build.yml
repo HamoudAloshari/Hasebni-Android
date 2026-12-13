@@ -19,8 +19,6 @@ jobs:
         run: python3 scripts/prepare-native.py
       - name: Build web assets
         run: npm run build
-      - name: Add Android platform
-        run: npx cap add android
       - name: Sync native plugins
         run: npx cap sync android
       - uses: actions/setup-java@v4

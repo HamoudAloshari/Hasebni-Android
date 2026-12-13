@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">حاسبني</string>
+    <string name="title_activity_main">حاسبني</string>
+    <string name="package_name">app.netlify.hasebni.twa</string>
+    <string name="custom_url_scheme">app.netlify.hasebni.twa</string>
+</resources>
