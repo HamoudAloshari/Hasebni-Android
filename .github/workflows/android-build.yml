@@ -5,6 +5,11 @@ on:
     branches: [ main ]
 permissions:
   contents: read
+
+# Avoid parallel duplicate builds; they trigger Maven Central 429 rate limits.
+concurrency:
+  group: hasebni-android-{{ github.ref }} 
+  cancel-in-progress: true
 jobs:
   android-debug:
     runs-on: ubuntu-latest
@@ -40,9 +45,30 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - name: Build Debug APK
+      - name: Cache Gradle dependencies
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+      - name: Build Debug APK (retry transient repository failures)
         working-directory: android
-        run: ./gradlew assembleDebug
+        shell: bash
+        run: |
+          set +e
+          for attempt in 1 2 3 4 5; do
+            echo "Gradle build attempt $attempt of 5"
+            ./gradlew assembleDebug --no-daemon --max-workers=2
+            result=$?
+            if [ "$result" -eq 0 ]; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 5 ]; then
+              echo "Gradle build failed after five attempts."
+              exit "$result"
+            fi
+            delay=$((attempt * 20))
+            echo "Build failed; retrying after ${delay}s to recover from temporary Maven/Google repository throttling."
+            sleep "$delay"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: hasebni-debug-apk-native-repair
