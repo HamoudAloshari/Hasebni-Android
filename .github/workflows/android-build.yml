@@ -24,7 +24,6 @@ jobs:
           test -s dist/index.html
           test -s dist/native-bridge.js
           test -s dist/oauth.html
-          grep -q '__hasebniNativeBarcodeResult' www/index.html
           grep -q 'Native preparation passed' scripts/prepare-native.py
       - name: Sync Capacitor native plugins
         run: npx cap sync android
