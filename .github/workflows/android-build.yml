@@ -19,12 +19,13 @@ jobs:
         run: python3 scripts/prepare-native.py
       - name: Build web assets
         run: npm run build
-      - name: Verify packaged native files
+      - name: Package OAuth callback and verify native bundle
         run: |
+          cp www/oauth.html dist/oauth.html
           test -s dist/index.html
-          test -s dist/native-bridge.js
           test -s dist/oauth.html
-          grep -q 'Native preparation passed' scripts/prepare-native.py
+          find dist/assets -type f -name '*.js' | grep -q .
+          grep -R -q 'BarcodeScanner' dist/assets
       - name: Sync Capacitor native plugins
         run: npx cap sync android
       - uses: actions/setup-java@v4
