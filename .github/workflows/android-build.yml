@@ -13,16 +13,39 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install dependencies
+      - name: Install native plugins
         run: npm install
-      - name: Validate original app source
+      - name: Validate app source and native bridge
         run: |
           test -s www/index.html
           test -s www/manifest.json
           test -s www/sw.js
+          test -s www/native-bridge.js
       - name: Add Android platform
         run: npx cap add android
-      - name: Sync Capacitor
+      - name: Configure Android permissions and deep link
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('android/app/src/main/AndroidManifest.xml')
+          s=p.read_text()
+          marker='<uses-permission android:name="android.permission.INTERNET" />'
+          extra='''<uses-permission android:name="android.permission.CAMERA" />
+              <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+              <uses-feature android:name="android.hardware.camera" android:required="false" />'''
+          if 'android.permission.CAMERA' not in s:
+              s=s.replace(marker, marker+'\\n    '+extra)
+          activity='''<intent-filter>
+                      <action android:name="android.intent.action.VIEW" />
+                      <category android:name="android.intent.category.DEFAULT" />
+                      <category android:name="android.intent.category.BROWSABLE" />
+                      <data android:scheme="hasebni" />
+                  </intent-filter>'''
+          if 'android:scheme="hasebni"' not in s:
+              s=s.replace('</activity>', activity+'\\n            </activity>',1)
+          p.write_text(s)
+          PY
+      - name: Sync Capacitor native plugins
         run: npx cap sync android
       - uses: actions/setup-java@v4
         with:
@@ -33,6 +56,6 @@ jobs:
         run: ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: hasebni-debug-apk
+          name: hasebni-native-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
