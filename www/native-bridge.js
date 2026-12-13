@@ -6,7 +6,7 @@ import { Share } from '@capacitor/share';
 import { SpeechRecognition } from '@capacitor-community/speech-recognition';
 import { NativeBiometric } from '@capgo/capacitor-native-biometric';
 import { Printer } from '@capgo/capacitor-printer';
-import * as ZXingBrowser from '@zxing/browser';
+import { BrowserMultiFormatReader } from '@zxing/browser';
 
 // Expose the real imported Capacitor plugin proxies to the legacy V7.5 code.
 // Its nativePlugin() resolver is patched during the build to use this registry.
@@ -21,8 +21,25 @@ window.__hasebniNativePlugins = {
   Printer
 };
 
-// Bundle ZXing into the APK so barcode scanning does not depend on a CDN.
-window.ZXingBrowser = ZXingBrowser;
+// Polyfill BarcodeDetector in Android WebView with the bundled ZXing decoder.
+// V7.5 calls detect(video) repeatedly while it owns the camera preview.
+if (!('BarcodeDetector' in window)) {
+  const supportedFormats = ['aztec','codabar','code_39','code_93','code_128','data_matrix','ean_8','ean_13','itf','pdf417','qr_code','upc_a','upc_e'];
+  window.BarcodeDetector = class HasebniBarcodeDetector {
+    static async getSupportedFormats() { return supportedFormats.slice(); }
+    constructor(options = {}) {
+      this.reader = new BrowserMultiFormatReader();
+      this.formats = Array.isArray(options.formats) && options.formats.length ? options.formats : supportedFormats;
+    }
+    async detect(video) {
+      if (!video || video.readyState < 2 || !video.videoWidth || !video.videoHeight) return [];
+      try {
+        const result = this.reader.decode(video);
+        return [{ rawValue: result.getText(), format: String(result.getBarcodeFormat?.() || '') }];
+      } catch (_) { return []; }
+    }
+  };
+}
 
 // Adapt the native Contacts result to the Contact Picker API shape used by V7.5.
 try {
@@ -61,7 +78,6 @@ try {
 
 const isNative = !!(window.Capacitor?.isNativePlatform?.());
 if (isNative && Printer?.printWebView) {
-  const originalPrint = window.print?.bind(window);
   window.print = function hasebniNativePrint() {
     const name = String(document.title || 'حاسبني').slice(0, 120);
     return Printer.printWebView({ name }).then(() => {
