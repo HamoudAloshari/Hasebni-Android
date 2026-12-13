@@ -11,6 +11,7 @@ import * as ZXingBrowser from '@zxing/browser';
 import { BrowserMultiFormatReader } from '@zxing/browser';
 
 const HasebniPdfOpener = registerPlugin('HasebniPdfOpener');
+const HasebniWhatsApp = registerPlugin('HasebniWhatsApp');
 
 // Expose the real imported Capacitor plugin proxies to the legacy V7.5 code.
 // Its nativePlugin() resolver is patched during the build to use this registry.
@@ -23,7 +24,8 @@ window.__hasebniNativePlugins = {
   SpeechRecognition,
   NativeBiometric,
   Printer,
-  HasebniPdfOpener
+  HasebniPdfOpener,
+  HasebniWhatsApp
 };
 
 // Keep the legacy V7.5 ZXing fallback available as well.
