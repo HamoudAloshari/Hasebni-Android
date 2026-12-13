@@ -11,6 +11,7 @@ native_plugin_patched = False
 barcode_camera_verified = False
 erp_print_patched = False
 speech_locale_patched = False
+native_print_fallback_count = 0
 
 def decode_b64(value):
     return base64.b64decode(value).decode("utf-8")
@@ -19,7 +20,7 @@ def encode_b64(value):
     return base64.b64encode(value.encode("utf-8")).decode("ascii")
 
 def patch_match(match):
-    global storage_patched, barcode_patched, native_plugin_patched, barcode_camera_verified, erp_print_patched, speech_locale_patched
+    global storage_patched, barcode_patched, native_plugin_patched, barcode_camera_verified, erp_print_patched, speech_locale_patched, native_print_fallback_count
     try:
         decoded = decode_b64(match.group(1))
     except Exception:
@@ -83,6 +84,20 @@ def patch_match(match):
             barcode_patched = True
             changed = True
 
+    # All V7.5 print screens have their own emergency timeout. In Android
+    # PrintManager may remain open longer than 30-180 seconds; cleanup must
+    # wait for the Printer plugin's afterprint event, not erase the page early.
+    if "window.print()" in decoded:
+        timer_pattern = re.compile(r'setTimeout\\(\\s*([A-Za-z_$][\\w$]*)\\s*,\\s*(3e4|12e4|18e4|60000)\\s*\\)')
+        native_check = '(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()?0:'
+        def protect_print_timer(timer_match):
+            global native_print_fallback_count
+            native_print_fallback_count += 1
+            return native_check + 'setTimeout(' + timer_match.group(1) + ',' + timer_match.group(2) + '))'
+        decoded, timer_count = timer_pattern.subn(protect_print_timer, decoded)
+        if timer_count:
+            changed = True
+
     return 'atob("' + (encode_b64(decoded) if changed else match.group(1)) + '")'
 
 html = literal.sub(patch_match, html)
@@ -99,6 +114,8 @@ if not erp_print_patched:
     raise SystemExit("ERP native print lifecycle patch was not found; refusing to use the web-only cleanup timer on Android.")
 if not speech_locale_patched:
     raise SystemExit("Native Arabic speech locale fallback patch was not found; refusing to ship a fixed unsupported speech locale.")
+if native_print_fallback_count < 8:
+    raise SystemExit(f"Native print cleanup timers were not protected; expected at least 8 fallback timers, found {native_print_fallback_count}.")
 
 module_tag = '<script type="module" src="/native-bridge.js"></script>'
 if module_tag not in html:
