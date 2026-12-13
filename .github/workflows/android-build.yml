@@ -29,6 +29,7 @@ jobs:
           grep -R -q 'Printer' dist/assets
           grep -R -q 'Filesystem' dist/assets
           grep -R -q 'Share' dist/assets
+          grep -R -q 'ZXingBrowser' dist/assets
           # The V7.5 camera scanner is embedded as base64 in index.html;
           # scripts/prepare-native.py decodes and verifies its camera + ZXing path.
       - name: Sync Capacitor native plugins
