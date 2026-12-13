@@ -28,12 +28,18 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import re
-          p=Path('android/variables.gradle')
-          s=p.read_text()
-          s2=re.sub(r'minSdkVersion\\s*=\\s*\\d+', 'minSdkVersion = 26', s, count=1)
-          if s2 == s and 'minSdkVersion = 26' not in s:
-              raise SystemExit('Could not locate minSdkVersion in android/variables.gradle')
-          p.write_text(s2)
+          root=Path('android')
+          changed=[]
+          for p in root.rglob('*'):
+              if p.is_file() and p.suffix in ('.gradle','.kts'):
+                  s=p.read_text(errors='ignore')
+                  n=re.sub(r'(minSdkVersion\\s*(?:=)?\\s*)24\\b',r'\\g<1>26',s)
+                  if n!=s:
+                      p.write_text(n)
+                      changed.append(str(p))
+          if not changed:
+              raise SystemExit('No minSdkVersion=24 setting found in generated Gradle files')
+          print('Raised min SDK to 26 in:', ', '.join(changed))
           PY
       - name: Configure Android permissions and deep link
         run: |
