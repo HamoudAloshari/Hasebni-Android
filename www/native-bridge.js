@@ -6,6 +6,7 @@ import { Share } from '@capacitor/share';
 import { SpeechRecognition } from '@capacitor-community/speech-recognition';
 import { NativeBiometric } from '@capgo/capacitor-native-biometric';
 import { Printer } from '@capgo/capacitor-printer';
+import * as ZXingBrowser from '@zxing/browser';
 
 // Expose the real imported Capacitor plugin proxies to the legacy V7.5 code.
 // Its nativePlugin() resolver is patched during the build to use this registry.
@@ -19,6 +20,9 @@ window.__hasebniNativePlugins = {
   NativeBiometric,
   Printer
 };
+
+// Bundle ZXing into the APK so barcode scanning does not depend on a CDN.
+window.ZXingBrowser = ZXingBrowser;
 
 // Adapt the native Contacts result to the Contact Picker API shape used by V7.5.
 try {
@@ -60,14 +64,19 @@ if (isNative && Printer?.printWebView) {
   const originalPrint = window.print?.bind(window);
   window.print = function hasebniNativePrint() {
     const name = String(document.title || 'حاسبني').slice(0, 120);
-    return Printer.printWebView({ name }).catch(error => {
+    return Printer.printWebView({ name }).then(() => {
+      // Match the browser afterprint lifecycle so legacy print screens release
+      // their temporary DOM only after Android's PrintManager is closed.
+      window.dispatchEvent(new Event('afterprint'));
+      return true;
+    }).catch(error => {
       console.error('Hasebni native print failed:', error);
       window.showAppToast?.(
         'تعذرت الطباعة: ' + (error?.message || String(error)),
         'الطباعة'
       );
-      if (!Printer?.printWebView && originalPrint) originalPrint();
-      throw error;
+      window.dispatchEvent(new Event('afterprint'));
+      return false;
     });
   };
 }
