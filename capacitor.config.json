@@ -8,10 +8,5 @@
   },
   "android": {
     "allowMixedContent": false
-  },
-  "plugins": {
-    "SystemBars": {
-      "insetsHandling": "native"
-    }
   }
 }
