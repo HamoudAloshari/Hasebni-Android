@@ -13,74 +13,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install native plugins
+          cache: npm
+      - name: Install dependencies
         run: npm install
-      - name: Validate app source and native bridge
-        run: |
-          test -s www/index.html
-          test -s www/manifest.json
-          test -s www/sw.js
-          test -s www/native-bridge.js
+      - name: Prepare native bridges
+        run: python3 scripts/prepare-native.py
+      - name: Build web assets
+        run: npm run build
       - name: Add Android platform
         run: npx cap add android
-      - name: Set Android minimum SDK
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
-          p=Path('android/app/build.gradle')
-          s=p.read_text()
-          lines=s.splitlines(True)
-          out=[]
-          found=False
-          for line in lines:
-              if 'minSdkVersion' in line or re.search(r'\\bminSdk\\s*=', line):
-                  indent=line[:len(line)-len(line.lstrip())]
-                  key='minSdkVersion' if 'minSdkVersion' in line else 'minSdk'
-                  line=indent+key+' 26\n'
-                  found=True
-              out.append(line)
-          if not found:
-              raise SystemExit('minSdk declaration not found in app/build.gradle')
-          p.write_text(''.join(out))
-          print('Android min SDK set to 26')
-          PY
-      - name: Give debug build a separate install ID
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          p=Path('android/app/build.gradle')
-          s=p.read_text()
-          marker='debug {'
-          if 'applicationIdSuffix ".debug"' not in s:
-              if marker not in s:
-                  raise SystemExit('debug build type not found')
-              s=s.replace(marker, marker+'\n            applicationIdSuffix ".debug"', 1)
-              p.write_text(s)
-          PY
-      - name: Configure Android permissions and deep link
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          p=Path('android/app/src/main/AndroidManifest.xml')
-          s=p.read_text()
-          marker='<uses-permission android:name="android.permission.INTERNET" />'
-          extra='''<uses-permission android:name="android.permission.CAMERA" />
-              <uses-permission android:name="android.permission.USE_BIOMETRIC" />
-              <uses-feature android:name="android.hardware.camera" android:required="false" />'''
-          if 'android.permission.CAMERA' not in s:
-              s=s.replace(marker, marker+'\n    '+extra)
-          activity='''<intent-filter>
-                      <action android:name="android.intent.action.VIEW" />
-                      <category android:name="android.intent.category.DEFAULT" />
-                      <category android:name="android.intent.category.BROWSABLE" />
-                      <data android:scheme="hasebni" />
-                  </intent-filter>'''
-          if 'android:scheme="hasebni"' not in s:
-              s=s.replace('</activity>', activity+'\n            </activity>',1)
-          p.write_text(s)
-          PY
-      - name: Sync Capacitor native plugins
+      - name: Sync native plugins
         run: npx cap sync android
       - uses: actions/setup-java@v4
         with:
@@ -91,6 +33,6 @@ jobs:
         run: ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: hasebni-native-debug-apk
+          name: hasebni-debug-apk-native-test
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
