@@ -45,6 +45,19 @@ jobs:
           p.write_text(''.join(out))
           print('Android min SDK set to 26')
           PY
+      - name: Give debug build a separate install ID
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('android/app/build.gradle')
+          s=p.read_text()
+          marker='debug {'
+          if 'applicationIdSuffix ".debug"' not in s:
+              if marker not in s:
+                  raise SystemExit('debug build type not found')
+              s=s.replace(marker, marker+'\n            applicationIdSuffix ".debug"', 1)
+              p.write_text(s)
+          PY
       - name: Configure Android permissions and deep link
         run: |
           python3 - <<'PY'
