@@ -54,16 +54,16 @@ def patch_match(match):
         "getUserMedia" in decoded):
         barcode_camera_verified = True
 
-    # Prefer a supported Arabic recognizer locale on older Android versions.
-    # Android 13+ may not expose getSupportedLanguages; retain ar-YE then.
-    if "function startNativeSpeech()" in decoded:
-        old_speech = 'nativeSpeechHandles=[i,s],await t.start({language:"ar-YE",maxResults:1,partialResults:!0,popup:!1})'
-        new_speech = 'nativeSpeechHandles=[i,s];let speechLanguage="ar-YE";try{const supported=await t.getSupportedLanguages(),langs=Array.isArray(supported&&supported.languages)?supported.languages:[],arabic=langs.find(value=>/^ar(?:-|$)/i.test(String(value)));if(arabic)speechLanguage=String(arabic)}catch{}await t.start({language:speechLanguage,maxResults:1,partialResults:!0,popup:!1})'
-        if old_speech in decoded:
-            decoded = decoded.replace(old_speech, new_speech, 1)
-            speech_locale_patched = True
+    # Select an Arabic locale when the device exposes its recognizer list.
+    # Some Android versions never resolve getSupportedLanguages(), so cap the wait.
+    if "async function startNativeSpeech()" in decoded:
+        old_start = 'async function startNativeSpeech(){const e=document.getElementById("voiceSpokenInput"),t=nativePlugin("SpeechRecognition");try{'
+        new_start = 'async function startNativeSpeech(){const e=document.getElementById("voiceSpokenInput"),t=nativePlugin("SpeechRecognition");let speechLanguage="ar-YE";try{const langsResult=await Promise.race([t.getSupportedLanguages(),new Promise(resolve=>setTimeout(()=>resolve({languages:[]}),1200))]),langs=Array.isArray(langsResult&&langsResult.languages)?langsResult.languages:[],arabic=langs.find(value=>/^ar(?:-|$)/i.test(String(value)));if(arabic)speechLanguage=String(arabic)}catch{}try{'
+        if old_start in decoded:
+            decoded = decoded.replace(old_start, new_start, 1)
+            decoded, speech_start_count = re.subn(r'language:"ar-YE"', 'language:speechLanguage', decoded, count=2)
+            speech_locale_patched = speech_start_count == 2
             changed = True
-
     # In Android, do not clear the ERP print host after an arbitrary 2.5s.
     # Printer.printWebView resolves on dialog completion and emits afterprint.
     if "function erpDoPrintHost()" in decoded:
