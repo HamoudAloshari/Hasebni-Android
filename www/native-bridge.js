@@ -107,3 +107,34 @@ App.addListener('backButton', () => {
 }).catch(error => console.warn('Hasebni back handler:', error));
 
 window.__hasebniNativeBridgeReady = true;
+
+
+// Native camera torch control for the existing V7.5 scanner.
+window.__hasebniBarcodeTrack = window.__hasebniBarcodeTrack || null;
+window.__hasebniEnableBarcodeTorch = async function (enabled = true) {
+  const track = window.__hasebniBarcodeTrack;
+  const button = document.getElementById('erpBarcodeTorchBtn');
+  if (!track || !track.applyConstraints) return false;
+  try {
+    const capabilities = track.getCapabilities ? track.getCapabilities() : {};
+    if (!capabilities.torch) {
+      if (button) button.style.display = 'none';
+      return false;
+    }
+    await track.applyConstraints({ advanced: [{ torch: !!enabled }] });
+    if (button) {
+      button.style.display = 'inline-flex';
+      button.setAttribute('aria-label', enabled ? 'إيقاف الكشاف' : 'تشغيل الكشاف');
+      button.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+    }
+    return true;
+  } catch (error) {
+    console.warn('Hasebni camera torch:', error);
+    return false;
+  }
+};
+window.erpToggleBarcodeTorch = async function () {
+  const button = document.getElementById('erpBarcodeTorchBtn');
+  const enabled = button?.getAttribute('aria-pressed') !== 'true';
+  await window.__hasebniEnableBarcodeTorch(enabled);
+};
