@@ -17,6 +17,8 @@ jobs:
         run: npm install
       - name: Prepare native bridges and validate required source patches
         run: python3 scripts/prepare-native.py
+      - name: Verify embedded V7.5 code and financial formulas
+        run: node scripts/verify-embedded-js.mjs
       - name: Build web assets
         run: npm run build
       - name: Package OAuth callback and verify native bundle
