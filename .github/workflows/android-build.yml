@@ -23,6 +23,18 @@ jobs:
           test -s www/native-bridge.js
       - name: Add Android platform
         run: npx cap add android
+      - name: Set barcode scanner minimum Android SDK
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p=Path('android/variables.gradle')
+          s=p.read_text()
+          s2=re.sub(r'minSdkVersion\\s*=\\s*\\d+', 'minSdkVersion = 26', s, count=1)
+          if s2 == s and 'minSdkVersion = 26' not in s:
+              raise SystemExit('Could not locate minSdkVersion in android/variables.gradle')
+          p.write_text(s2)
+          PY
       - name: Configure Android permissions and deep link
         run: |
           python3 - <<'PY'
