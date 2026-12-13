@@ -7,6 +7,7 @@ html = html_path.read_text(encoding="utf-8")
 literal = re.compile(r'atob\("([A-Za-z0-9+/=]+)"\)')
 storage_patched = False
 barcode_patched = False
+native_plugin_patched = False
 
 def decode_b64(value):
     return base64.b64decode(value).decode("utf-8")
@@ -15,7 +16,7 @@ def encode_b64(value):
     return base64.b64encode(value.encode("utf-8")).decode("ascii")
 
 def patch_match(match):
-    global storage_patched, barcode_patched
+    global storage_patched, barcode_patched, native_plugin_patched
     try:
         decoded = decode_b64(match.group(1))
     except Exception:
@@ -31,6 +32,16 @@ def patch_match(match):
         if old in decoded:
             decoded = decoded.replace(old, new, 1)
             storage_patched = True
+            changed = True
+
+    # Resolve actual imported Capacitor plugins first. This connects V7.5's
+    # nativePlugin("SpeechRecognition"/"Filesystem"/"Share") calls to real imports.
+    if "function nativePlugin(e)" in decoded:
+        old_native = "try{_np[e]=window.Capacitor&&Capacitor.registerPlugin?Capacitor.registerPlugin(e):(Capacitor.Plugins||{})[e]||null}"
+        new_native = "try{_np[e]=window.__hasebniNativePlugins&&window.__hasebniNativePlugins[e]||window.Capacitor&&Capacitor.registerPlugin?window.__hasebniNativePlugins&&window.__hasebniNativePlugins[e]||Capacitor.registerPlugin(e):(Capacitor.Plugins||{})[e]||null}"
+        if old_native in decoded:
+            decoded = decoded.replace(old_native, new_native, 1)
+            native_plugin_patched = True
             changed = True
 
     # Export the original barcode result handler; it already knows how to
@@ -51,6 +62,8 @@ if not storage_patched:
     raise SystemExit("Native storage warning patch was not found; refusing to build an APK with the misleading browser warning.")
 if not barcode_patched:
     raise SystemExit("Original barcode result handler was not found; refusing to build with a disconnected scanner.")
+if not native_plugin_patched:
+    raise SystemExit("V7.5 nativePlugin resolver patch was not found; refusing to build without registered native plugin bindings.")
 
 module_tag = '<script type="module" src="/native-bridge.js"></script>'
 if module_tag not in html:
