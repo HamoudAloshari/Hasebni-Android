@@ -1,4 +1,5 @@
 import { App } from '@capacitor/app';
+import { registerPlugin } from '@capacitor/core';
 import { Browser } from '@capacitor/browser';
 import { Contacts } from '@capacitor/contacts';
 import { Filesystem } from '@capacitor/filesystem';
@@ -8,6 +9,8 @@ import { NativeBiometric } from '@capgo/capacitor-native-biometric';
 import { Printer } from '@capgo/capacitor-printer';
 import * as ZXingBrowser from '@zxing/browser';
 import { BrowserMultiFormatReader } from '@zxing/browser';
+
+const HasebniPdfOpener = registerPlugin('HasebniPdfOpener');
 
 // Expose the real imported Capacitor plugin proxies to the legacy V7.5 code.
 // Its nativePlugin() resolver is patched during the build to use this registry.
@@ -19,7 +22,8 @@ window.__hasebniNativePlugins = {
   Share,
   SpeechRecognition,
   NativeBiometric,
-  Printer
+  Printer,
+  HasebniPdfOpener
 };
 
 // Keep the legacy V7.5 ZXing fallback available as well.

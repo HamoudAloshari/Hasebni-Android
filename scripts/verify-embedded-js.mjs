@@ -51,4 +51,10 @@ if (fifo.cost !== 64 || fifo.remaining[0].qty !== 0 || fifo.remaining[1].qty !==
   throw new Error('FIFO issue/copy-on-write regression failed.');
 }
 
+const pdfLayer = layers.find(source => source.includes('async function exportPdfForViewing'));
+if (!pdfLayer || !pdfLayer.includes('nativePlugin("HasebniPdfOpener")') ||
+    !pdfLayer.includes('exportPdfForViewing(new Blob([r],{type:"application/pdf"})')) {
+  throw new Error('Native PDF opener check failed: direct PDF export is not routed through the FileProvider opener.');
+}
+
 console.log(`Source verification passed: ${encoded.length} embedded JavaScript layers compile; ${report.passed}/${report.total} financial self-tests pass; negative-input and FIFO invariants pass.`);
