@@ -88,7 +88,7 @@ def patch_match(match):
     # PrintManager may remain open longer than 30-180 seconds; cleanup must
     # wait for the Printer plugin's afterprint event, not erase the page early.
     if "window.print()" in decoded:
-        timer_pattern = re.compile(r'setTimeout\\(\\s*([A-Za-z_$][\\w$]*)\\s*,\\s*(3e4|12e4|18e4|60000)\\s*\\)')
+        timer_pattern = re.compile(r'setTimeout\(\s*([A-Za-z_$][\w$]*)\s*,\s*(3e4|12e4|18e4|60000)\s*\)')
         native_check = '(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()?0:'
         def protect_print_timer(timer_match):
             global native_print_fallback_count
