@@ -10,6 +10,7 @@ barcode_patched = False
 native_plugin_patched = False
 barcode_camera_verified = False
 erp_print_patched = False
+speech_locale_patched = False
 
 def decode_b64(value):
     return base64.b64decode(value).decode("utf-8")
@@ -18,7 +19,7 @@ def encode_b64(value):
     return base64.b64encode(value.encode("utf-8")).decode("ascii")
 
 def patch_match(match):
-    global storage_patched, barcode_patched, native_plugin_patched, barcode_camera_verified, erp_print_patched
+    global storage_patched, barcode_patched, native_plugin_patched, barcode_camera_verified, erp_print_patched, speech_locale_patched
     try:
         decoded = decode_b64(match.group(1))
     except Exception:
@@ -51,6 +52,16 @@ def patch_match(match):
         "BarcodeDetector" in decoded and "ZXingBrowser" in decoded and
         "getUserMedia" in decoded):
         barcode_camera_verified = True
+
+    # Prefer a supported Arabic recognizer locale on older Android versions.
+    # Android 13+ may not expose getSupportedLanguages; retain ar-YE then.
+    if "function startNativeSpeech()" in decoded:
+        old_speech = 'nativeSpeechHandles=[i,s],await t.start({language:"ar-YE",maxResults:1,partialResults:!0,popup:!1})'
+        new_speech = 'nativeSpeechHandles=[i,s];let speechLanguage="ar-YE";try{const supported=await t.getSupportedLanguages(),langs=Array.isArray(supported&&supported.languages)?supported.languages:[],arabic=langs.find(value=>/^ar(?:-|$)/i.test(String(value)));if(arabic)speechLanguage=String(arabic)}catch{}await t.start({language:speechLanguage,maxResults:1,partialResults:!0,popup:!1})'
+        if old_speech in decoded:
+            decoded = decoded.replace(old_speech, new_speech, 1)
+            speech_locale_patched = True
+            changed = True
 
     # In Android, do not clear the ERP print host after an arbitrary 2.5s.
     # Printer.printWebView resolves on dialog completion and emits afterprint.
@@ -86,6 +97,8 @@ if not barcode_camera_verified:
     raise SystemExit("Original in-app camera scanner path was not found; refusing to replace it with an external scanner activity.")
 if not erp_print_patched:
     raise SystemExit("ERP native print lifecycle patch was not found; refusing to use the web-only cleanup timer on Android.")
+if not speech_locale_patched:
+    raise SystemExit("Native Arabic speech locale fallback patch was not found; refusing to ship a fixed unsupported speech locale.")
 
 module_tag = '<script type="module" src="/native-bridge.js"></script>'
 if module_tag not in html:
