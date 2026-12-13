@@ -236,6 +236,114 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
 .erp-note-row small{display:block;color:#475569;font-size:10px;font-weight:800}.erp-note-row .erp-row-actions{display:flex;gap:5px;margin-top:7px}
 @media(max-width:420px){.erp-note-fields{grid-template-columns:1fr}.erp-notes-card{padding:11px!important}}
 </style>
+
+<style id="hasebni-native-voice-fit">
+/* Compact one-screen layout for the financial voice assistant on phones. */
+#voiceModal {
+  padding-top: max(8px, env(safe-area-inset-top));
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+  padding-left: max(8px, env(safe-area-inset-left));
+  padding-right: max(8px, env(safe-area-inset-right));
+}
+#voiceModal .modal-card-box {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: min(100%, 420px);
+  height: calc(100vh - max(8px, env(safe-area-inset-top)) - max(8px, env(safe-area-inset-bottom)) - 16px);
+  max-height: calc(100vh - max(8px, env(safe-area-inset-top)) - max(8px, env(safe-area-inset-bottom)) - 16px);
+  height: calc(100dvh - max(8px, env(safe-area-inset-top)) - max(8px, env(safe-area-inset-bottom)) - 16px);
+  max-height: calc(100dvh - max(8px, env(safe-area-inset-top)) - max(8px, env(safe-area-inset-bottom)) - 16px);
+  overflow: hidden;
+  padding: 12px 14px !important;
+}
+#voiceModal .modal-card-box h3 {
+  flex: 0 0 auto;
+  margin: 0 0 3px !important;
+  font-size: 16px !important;
+  line-height: 1.25;
+}
+#voiceModal #voiceHint {
+  flex: 0 0 auto;
+  margin: 0 0 2px !important;
+  font-size: 11px !important;
+  line-height: 1.25 !important;
+}
+#voiceModal #voiceExamples {
+  display: block;
+  font-size: 10px !important;
+  line-height: 1.25 !important;
+}
+#voiceModal .voice-mic-wave {
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  margin: 3px auto;
+}
+#voiceModal .voice-mic-wave svg {
+  width: 25px;
+  height: 25px;
+}
+#voiceModal #voiceStatusMsg {
+  flex: 0 0 auto;
+  min-height: 18px !important;
+  font-size: 11px !important;
+  line-height: 1.2;
+}
+#voiceModal .voice-input-wrap {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 62px;
+  margin-top: 3px !important;
+  padding: 6px !important;
+  overflow: hidden;
+}
+#voiceModal #voiceSpokenInput {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 42px !important;
+  height: 100%;
+  max-height: none;
+  margin: 0 !important;
+  padding: 7px 9px !important;
+  resize: none !important;
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+}
+#voiceModal #voiceDictationCounter {
+  flex: 0 0 auto;
+  margin-top: 2px !important;
+  font-size: 10px !important;
+  line-height: 1.2;
+}
+#voiceModal .btn-modal-action {
+  flex: 0 0 auto;
+  min-height: 34px;
+  margin-top: 3px !important;
+  padding: 7px 9px !important;
+  font-size: 12.5px !important;
+  line-height: 1.2;
+}
+@media (max-height: 620px) {
+  #voiceModal .modal-card-box { padding: 8px 10px !important; gap: 2px; }
+  #voiceModal .modal-card-box h3 { font-size: 14px !important; }
+  #voiceModal #voiceHint { font-size: 10px !important; }
+  #voiceModal #voiceExamples { font-size: 9px !important; }
+  #voiceModal .voice-mic-wave { width: 42px; height: 42px; margin: 1px auto; }
+  #voiceModal .voice-mic-wave svg { width: 21px; height: 21px; }
+  #voiceModal .voice-input-wrap { min-height: 50px; }
+  #voiceModal #voiceSpokenInput { min-height: 34px !important; font-size: 12px !important; }
+  #voiceModal .btn-modal-action { min-height: 30px; padding: 5px 8px !important; }
+}
+@media (max-height: 520px) {
+  #voiceModal #voiceExamples { display: none; }
+}
+</style>
+
 </head>
 
 <!-- 🛑🛑🛑🛑🛑  03 — الواجهة الرئيسية والتنقل  🛑🛑🛑🛑🛑 -->
@@ -880,7 +988,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
             </div>
             <div id="voiceStatusMsg" style="font-size: 13.5px; font-weight: 900; color: #000000; min-height: 22px;">اضغط على المايك للتحدث</div>
 
-            <div style="background: #FFFFFF; border: 2px solid var(--border-soft); border-radius: 10px; padding: 10px; margin-top: 12px; text-align: right;">
+            <div class="voice-input-wrap" style="background: #FFFFFF; border: 2px solid var(--border-soft); border-radius: 10px; padding: 10px; margin-top: 12px; text-align: right;">
                 <textarea class="app-field-input" id="voiceSpokenInput" rows="6" maxlength="50000" placeholder="تحدث أو اكتب القائمة كاملة هنا... يمكنك إملاء عشرات الأصناف والمبالغ، ثم إيقاف التسجيل بنفسك." style="margin-bottom:0;min-height:135px;resize:vertical;line-height:1.8;white-space:pre-wrap"></textarea>
                 <div id="voiceDictationCounter" style="font-size:11px;color:#1E293B;font-weight:900;margin-top:6px;text-align:left">0 حرف</div>
             </div>
