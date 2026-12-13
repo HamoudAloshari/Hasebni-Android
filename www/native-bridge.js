@@ -6,6 +6,7 @@ import { Share } from '@capacitor/share';
 import { SpeechRecognition } from '@capacitor-community/speech-recognition';
 import { NativeBiometric } from '@capgo/capacitor-native-biometric';
 import { Printer } from '@capgo/capacitor-printer';
+import * as ZXingBrowser from '@zxing/browser';
 import { BrowserMultiFormatReader } from '@zxing/browser';
 
 // Expose the real imported Capacitor plugin proxies to the legacy V7.5 code.
@@ -20,6 +21,9 @@ window.__hasebniNativePlugins = {
   NativeBiometric,
   Printer
 };
+
+// Keep the legacy V7.5 ZXing fallback available as well.
+window.ZXingBrowser = ZXingBrowser;
 
 // Polyfill BarcodeDetector in Android WebView with the bundled ZXing decoder.
 // V7.5 calls detect(video) repeatedly while it owns the camera preview.
