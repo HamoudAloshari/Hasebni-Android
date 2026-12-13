@@ -25,7 +25,11 @@ jobs:
           test -s dist/index.html
           test -s dist/oauth.html
           find dist/assets -type f -name '*.js' | grep -q .
-          grep -R -q 'BarcodeScanner' dist/assets
+          grep -R -q 'SpeechRecognition' dist/assets
+          grep -R -q 'Printer' dist/assets
+          grep -R -q 'Filesystem' dist/assets
+          grep -R -q 'BarcodeDetector' dist/assets
+          grep -R -q 'ZXingBrowser' dist/assets
       - name: Sync Capacitor native plugins
         run: npx cap sync android
       - uses: actions/setup-java@v4
