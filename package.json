@@ -1,6 +1,6 @@
 {
   "name": "hasebni-android",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "حاسبني — Android Capacitor app with native feature bridges",
   "scripts": {
@@ -13,11 +13,11 @@
     "@capacitor/app": "^8.0.0",
     "@capacitor/browser": "^8.0.0",
     "@capacitor/camera": "^8.0.0",
-    "@capacitor/contacts": "^8.0.0",
     "@capacitor/filesystem": "^8.0.0",
     "@capacitor/share": "^8.0.0",
     "@capacitor/barcode-scanner": "3.1.5",
-    "@capgo/capacitor-native-biometric": "^8.9.3"
+    "@capgo/capacitor-native-biometric": "^8.9.3",
+    "@capgo/capacitor-contacts": "^8.1.12"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.0.0"

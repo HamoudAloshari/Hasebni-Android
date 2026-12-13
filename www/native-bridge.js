@@ -6,14 +6,14 @@ const toast=(m,t='حاسبني')=>{try{window.showAppToast?.(m,t)}catch{}};
 const wait=async()=>{for(let i=0;i<80;i++){if(cap()?.isNativePlatform&&cap()?.registerPlugin)return true;await new Promise(r=>setTimeout(r,150));}return false;};
 async function start(){
  if(!await wait()||!native())return;
- const App=plugin('App'),Contacts=plugin('Contacts'),Scanner=plugin('BarcodeScanner');
+ const App=plugin('App'),Contacts=plugin('CapacitorContacts'),Scanner=plugin('CapacitorBarcodeScanner');
  // Native contacts picker: preserve existing customer form and multi-number selection flow.
  window.pickContactForCustomer=async function(){
   try{
    if(!Contacts?.pickContact)throw new Error('لم يتم تحميل إضافة جهات الاتصال');
    const c=await Contacts.pickContact();
    const name=(c?.name?.display||c?.displayName||[c?.name?.given,c?.name?.middle,c?.name?.family].filter(Boolean).join(' ' )||'').trim();
-   const nums=[...new Set((c?.phones||c?.phoneNumbers||[]).map(x=>String(x.value||'').trim()).filter(Boolean))];
+   const nums=[...new Set((c?.phoneNumbers||c?.phones||[]).map(x=>String(x.value||'').trim()).filter(Boolean))];
    const n=document.getElementById('newCustName'),p=document.getElementById('newCustPhone');
    if(n&&name)n.value=name;
    if(p&&nums.length===1)p.value=nums[0];
