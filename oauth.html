@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Returning to Hasebni</title>
+  <meta name="robots" content="noindex,nofollow">
+  <style>
+    body{font-family:Arial,sans-serif;background:#f8fafc;color:#111827;display:grid;min-height:100vh;place-items:center;margin:0}
+    main{max-width:30rem;margin:1.5rem;padding:2rem;background:white;border:1px solid #e5e7eb;border-radius:1rem;text-align:center}
+    a{display:inline-block;background:#990024;color:white;text-decoration:none;padding:.8rem 1.4rem;border-radius:.7rem;font-weight:700}
+  </style>
+</head>
+<body>
+  <main>
+    <h2>Returning to Hasebni…</h2>
+    <p id="message">Completing Google sign-in and returning to the app.</p>
+    <a id="open" href="hasebni://oauth">Open Hasebni</a>
+  </main>
+  <script>
+    (function () {
+      var payload = location.hash || (location.search ? location.search : '');
+      var target = 'hasebni://oauth' + payload;
+      var link = document.getElementById('open');
+      link.href = target;
+      document.getElementById('message').textContent =
+        payload ? 'Google returned a response. Opening Hasebni…' :
+        'No Google response was received. Return to Hasebni and try again.';
+      if (payload) setTimeout(function () { location.replace(target); }, 150);
+    })();
+  </script>
+</body>
+</html>
