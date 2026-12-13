@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import { resolve } from 'node:path';
 
 export default defineConfig({
   root: 'www',
@@ -8,8 +9,8 @@ export default defineConfig({
     target: 'es2020',
     rollupOptions: {
       input: {
-        main: 'www/index.html',
-        oauth: 'www/oauth.html'
+        main: resolve(process.cwd(), 'www/index.html'),
+        oauth: resolve(process.cwd(), 'www/oauth.html')
       }
     }
   }
