@@ -31,15 +31,23 @@ jobs:
           root=Path('android')
           changed=[]
           for p in root.rglob('*'):
-              if p.is_file() and p.suffix in ('.gradle','.kts'):
-                  s=p.read_text(errors='ignore')
-                  n=re.sub(r'(minSdkVersion\\s*(?:=)?\\s*)24\\b',r'\\g<1>26',s)
-                  if n!=s:
-                      p.write_text(n)
-                      changed.append(str(p))
+              if not p.is_file() or p.suffix not in ('.gradle','.kts','.properties','.toml'):
+                  continue
+              s=p.read_text(errors='ignore')
+              lines=s.splitlines(True)
+              out=[]
+              for line in lines:
+                  if 'minSdk' in line:
+                      new=re.sub(r'24\\b','26',line)
+                      if new!=line:
+                          changed.append(str(p))
+                      line=new
+                  out.append(line)
+              if str(p) in changed:
+                  p.write_text(''.join(out))
           if not changed:
-              raise SystemExit('No minSdkVersion=24 setting found in generated Gradle files')
-          print('Raised min SDK to 26 in:', ', '.join(changed))
+              raise SystemExit('No minSdk setting found; inspect Gradle template')
+          print('Updated:', ', '.join(sorted(set(changed))))
           PY
       - name: Configure Android permissions and deep link
         run: |
