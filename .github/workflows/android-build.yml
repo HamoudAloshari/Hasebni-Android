@@ -23,38 +23,14 @@ jobs:
           test -s www/native-bridge.js
       - name: Add Android platform
         run: npx cap add android
-      - name: Set barcode scanner minimum Android SDK
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
-          root=Path('android')
-          changed=[]
-          for p in root.rglob('*'):
-              if not p.is_file() or p.suffix not in ('.gradle','.kts','.properties','.toml'):
-                  continue
-              s=p.read_text(errors='ignore')
-              lines=s.splitlines(True)
-              out=[]
-              for line in lines:
-                  if 'minSdk' in line:
-                      new=re.sub(r'24\\b','26',line)
-                      if new!=line:
-                          changed.append(str(p))
-                      line=new
-                  out.append(line)
-              if str(p) in changed:
-                  p.write_text(''.join(out))
-          if not changed:
-              raise SystemExit('No minSdk setting found; inspect Gradle template')
-          print('Updated:', ', '.join(sorted(set(changed))))
-          PY
       - name: Configure Android permissions and deep link
         run: |
           python3 - <<'PY'
           from pathlib import Path
           p=Path('android/app/src/main/AndroidManifest.xml')
           s=p.read_text()
+          if 'android:minSdkVersion="26"' not in s:
+              s=s.replace('<application', '<uses-sdk android:minSdkVersion="26" />\\n    <application', 1)
           marker='<uses-permission android:name="android.permission.INTERNET" />'
           extra='''<uses-permission android:name="android.permission.CAMERA" />
               <uses-permission android:name="android.permission.USE_BIOMETRIC" />
