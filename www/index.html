@@ -1113,14 +1113,14 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
                 <button type="button" class="btn-modal-action" style="background:#0284C7; color:#FFF; padding:8px; font-size:12.5px;" onclick="requestGoogleAccountAccess(null, true)">ربط / تبديل حساب</button>
             </div>
 
-            <label style="font-size: 9px !important; font-weight: 900;">رمز القفل (محفوظ ومشفّر — أدخل 6 أرقام لتغييره)</label>
+            <label style="font-size: 9px !important; font-weight: 900;">رمز القفل (6 أرقام)</label>
             <input type="password" class="app-field-input" id="settingSecurityPIN" maxlength="6" style="text-align: center; font-size: 20px; letter-spacing: 4px;">
 
-            <label style="font-size: 9px !important; font-weight: 900;">تأكيد الرمز الجديد</label>
+            <label style="font-size: 9px !important; font-weight: 900;">تأكيد الرمز</label>
             <input type="password" class="app-field-input" id="settingSecurityPINConfirm" maxlength="6" style="text-align: center; font-size: 20px; letter-spacing: 4px;">
 
             <div style="background: #FFFBEB; border: 1.5px solid #F59E0B; border-radius: 6px; padding: 6px 10px; margin-bottom: 10px; font-size: 11.5px; color: #92400E; font-weight: 900;">
-                ⚠️ اربط حساب Google لاستعادة الرمز عند نسيانه.
+                <span aria-hidden="true" style="color:#DC2626;font-size:15px;font-weight:900;">⚠</span> اربط حساب Google لاستعادة الرمز عند نسيانه.
             </div>
 
             <!-- خانة وقت القفل التلقائي بالدقائق -->
