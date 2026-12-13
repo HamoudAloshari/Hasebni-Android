@@ -42,6 +42,24 @@ async function start(){
    }catch(e){window.hasebniStopAuditScanner?.();if(!/cancel|abort/i.test(String(e?.message||e)))toast('تعذر تشغيل قارئ الباركود: '+(e?.message||e),'الكاميرا');}
   };
  }
+ // Native image capture/picker for all existing receipt, customer photo and logo inputs.
+ const Camera=plugin('Camera');
+ if(Camera?.getPhoto){
+  document.addEventListener('click',async ev=>{
+   const input=ev.target?.closest?.('input[type="file"][accept*="image"]');
+   if(!input||input.dataset.nativeCameraBusy==='1')return;
+   ev.preventDefault();ev.stopImmediatePropagation();input.dataset.nativeCameraBusy='1';
+   try{
+    const photo=await Camera.getPhoto({quality:88,allowEditing:false,resultType:'dataUrl',source:0,promptLabelHeader:'اختيار صورة',promptLabelPhoto:'من المعرض',promptLabelPicture:'من الكاميرا'});
+    if(!photo?.dataUrl)return;
+    const response=await fetch(photo.dataUrl),blob=await response.blob();
+    const file=new File([blob],'hasebni-'+Date.now()+'.'+(blob.type.split('/')[1]||'jpg'),{type:blob.type||'image/jpeg'});
+    const transfer=new DataTransfer();transfer.items.add(file);input.files=transfer.files;
+    input.dispatchEvent(new Event('change',{bubbles:true}));
+   }catch(e){if(!/cancel|abort/i.test(String(e?.message||e)))toast('تعذر فتح الكاميرا أو المعرض: '+(e?.message||e),'الصور');}
+   finally{input.dataset.nativeCameraBusy='';}
+  },true);
+ }
  // Android hardware back: unwind one visible layer/route at a time; never close the app while a route remains.
  if(App?.addListener){
   await App.addListener('backButton',async()=>{
