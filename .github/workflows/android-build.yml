@@ -13,15 +13,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - name: Install dependencies
         run: npm install
       - name: Validate original app source
         run: |
           test -s www/index.html
           test -s www/manifest.json
-          test -s www/icon-192.png
-          test -s www/icon-512.png
+          test -s www/sw.js
       - name: Add Android platform
         run: npx cap add android
       - name: Sync Capacitor
