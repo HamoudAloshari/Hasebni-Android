@@ -1,0 +1,44 @@
+name: Publish Hasebni OAuth callback
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "www/oauth.html"
+      - ".github/workflows/oauth-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: hasebni-oauth-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare callback-only Pages site
+        run: |
+          mkdir -p _site
+          cp www/oauth.html _site/oauth.html
+          test -s _site/oauth.html
+          grep -q 'hasebni://oauth' _site/oauth.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
