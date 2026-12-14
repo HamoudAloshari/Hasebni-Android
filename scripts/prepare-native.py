@@ -8,6 +8,7 @@ literal = re.compile(r'atob\("([A-Za-z0-9+/=]+)"\)')
 storage_patched = False
 barcode_patched = False
 native_plugin_patched = False
+oauth_lock_patched = False
 barcode_camera_verified = False
 erp_print_patched = False
 speech_locale_patched = False
@@ -20,13 +21,19 @@ def encode_b64(value):
     return base64.b64encode(value.encode("utf-8")).decode("ascii")
 
 def patch_match(match):
-    global storage_patched, barcode_patched, native_plugin_patched, barcode_camera_verified, erp_print_patched, speech_locale_patched, native_print_fallback_count
+    global storage_patched, barcode_patched, native_plugin_patched, oauth_lock_patched, barcode_camera_verified, erp_print_patched, speech_locale_patched, native_print_fallback_count
     try:
         decoded = decode_b64(match.group(1))
     except Exception:
         return match.group(0)
 
     changed = False
+
+    # Repair a duplicate async modifier that prevents the embedded JavaScript
+    # chunk from parsing in Android's WebView.
+    if "async async function" in decoded:
+        decoded = decoded.replace("async async function", "async function")
+        changed = True
 
     # In a native Capacitor WebView, the app owns a private sandbox.
     # Browser-origin persistent-storage permission is not the app's storage guarantee.
@@ -46,6 +53,31 @@ def patch_match(match):
         if old_native in decoded:
             decoded = decoded.replace(old_native, new_native, 1)
             native_plugin_patched = True
+            changed = True
+
+    # Native Google OAuth must not spawn a second browser prompt while a
+    # previous prompt is still open or during a short retry cooldown.
+    if "function nativeGoogleSignIn(e)" in decoded:
+        old_token_state = 'let googleTokenClient=null,currentGoogleAccessToken=null,tokenExpiryTimestamp=0'
+        new_token_state = 'let googleTokenClient=null,currentGoogleAccessToken=null,tokenExpiryTimestamp=0,googleAuthPromise=null,googleAuthCooldownUntil=0'
+        if old_token_state in decoded:
+            decoded = decoded.replace(old_token_state, new_token_state, 1)
+
+        old_start = 'function nativeGoogleSignIn(e){return new Promise(async(t,n)=>{try{'
+        new_start = 'function nativeGoogleSignIn(e){if(googleAuthPromise)return googleAuthPromise;if(Date.now()<googleAuthCooldownUntil)return Promise.reject(new Error("انتظر قليلًا قبل إعادة محاولة تسجيل الدخول إلى Google."));googleAuthPromise=new Promise(async(t,n)=>{try{'
+        if old_start in decoded:
+            decoded = decoded.replace(old_start, new_start, 1)
+
+        old_cancel_guard = 'const c=(m,p)=>{if(!r){r=!0,timeoutId&&clearTimeout(timeoutId);try{a&&a.remove()}catch{}try{l&&l.remove()}catch{}try{i.close()}catch{}m(p)}}'
+        new_cancel_guard = 'const c=(m,p)=>{if(!r){r=!0,timeoutId&&clearTimeout(timeoutId);try{a&&a.remove()}catch{}try{l&&l.remove()}catch{}try{i.close()}catch{}if(p instanceof Error)googleAuthCooldownUntil=Date.now()+30000;m(p)}}'
+        if old_cancel_guard in decoded:
+            decoded = decoded.replace(old_cancel_guard, new_cancel_guard, 1)
+
+        old_end = '}catch(o){n(o)}})}function requestGoogleAccountAccess'
+        new_end = '}catch(o){n(o)}});googleAuthPromise.finally(()=>{googleAuthPromise=null;});return googleAuthPromise}function requestGoogleAccountAccess'
+        if old_end in decoded:
+            decoded = decoded.replace(old_end, new_end, 1)
+            oauth_lock_patched = True
             changed = True
 
     # Keep the original V7.5 in-modal camera scanner and its ZXing fallback.
@@ -108,6 +140,8 @@ if not barcode_patched:
     raise SystemExit("Original barcode result handler was not found; refusing to build with a disconnected scanner.")
 if not native_plugin_patched:
     raise SystemExit("V7.5 nativePlugin resolver patch was not found; refusing to build without registered native plugin bindings.")
+if not oauth_lock_patched:
+    raise SystemExit("Native Google OAuth lock patch was not found; refusing to build with repeated sign-in prompts.")
 if not barcode_camera_verified:
     raise SystemExit("Original in-app camera scanner path was not found; refusing to replace it with an external scanner activity.")
 if not erp_print_patched:

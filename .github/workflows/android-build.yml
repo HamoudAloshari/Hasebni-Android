@@ -52,6 +52,8 @@ jobs:
       - name: Build Debug APK (retry transient repository failures)
         working-directory: android
         shell: bash
+        env:
+          HASEBNI_GOOGLE_WEB_CLIENT_ID: ${{ secrets.HASEBNI_GOOGLE_WEB_CLIENT_ID }}
         run: |
           set +e
           for attempt in 1 2 3 4 5; do
