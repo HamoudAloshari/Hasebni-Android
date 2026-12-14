@@ -5,6 +5,14 @@
 # Keep real files (including /oauth.html) ahead of the SPA fallback.
 # This lets Netlify serve the OAuth callback document when it exists,
 # while client-side application routes still resolve through index.html.
+# If the OAuth callback file is absent in an older Netlify deployment,
+# serve the app shell; its early callback handler forwards the token to Android.
+[[redirects]]
+  from = "/oauth.html"
+  to = "/index.html"
+  status = 200
+  force = false
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
