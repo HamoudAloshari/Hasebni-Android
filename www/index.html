@@ -45,6 +45,19 @@
 -->
 
 <head>
+    <!-- Native OAuth fallback: if Netlify rewrites a missing /oauth.html to this app shell,
+         forward Google's fragment/query to the Android deep link before app startup. -->
+    <script>
+    (function () {
+      try {
+        if (window.location.pathname.replace(/\\/+$/, '') !== '/oauth.html') return;
+        var payload = window.location.hash || (window.location.search ? window.location.search : '');
+        if (payload) window.location.replace('hasebni://oauth' + payload);
+      } catch (error) {
+        console.error('Hasebni OAuth callback fallback:', error);
+      }
+    })();
+    </script>
     
 <!-- 🛑🛑🛑🛑🛑  01 — إعداد الصفحة والبيانات الأساسية  🛑🛑🛑🛑🛑 -->
 <meta charset="UTF-8">
