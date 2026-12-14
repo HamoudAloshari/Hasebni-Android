@@ -60,6 +60,8 @@ def patch_match(match):
     # previous prompt is still open or during a short retry cooldown.
     if "function nativeGoogleSignIn(e)" in decoded:
         old_redirect = 'NATIVE_OAUTH_REDIRECT=SITE_URL+"/oauth.html"'
+        # Canonical callback is the GitHub Pages endpoint deployed by oauth-pages.yml.
+        # Do not use the old hasebni.netlify.app host or the unpopulated temporary Netlify site.
         new_redirect = 'NATIVE_OAUTH_REDIRECT="https://hamoudaloshari.github.io/Hasebni-Android/oauth.html"'
         if old_redirect in decoded:
             decoded = decoded.replace(old_redirect, new_redirect, 1)
