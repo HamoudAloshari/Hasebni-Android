@@ -2,32 +2,32 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Returning to Hasebni</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <title>Returning to Hasebni</title>
   <style>
-    body{font-family:Arial,sans-serif;background:#f8fafc;color:#111827;display:grid;min-height:100vh;place-items:center;margin:0}
-    main{max-width:30rem;margin:1.5rem;padding:2rem;background:white;border:1px solid #e5e7eb;border-radius:1rem;text-align:center}
-    a{display:inline-block;background:#990024;color:white;text-decoration:none;padding:.8rem 1.4rem;border-radius:.7rem;font-weight:700}
+    html,body{margin:0;min-height:100%;background:#fff;font-family:Arial,sans-serif;color:#334155}
+    body{display:grid;min-height:100vh;place-items:center}
+    main{padding:18px;text-align:center}
+    a{color:#1d4ed8;font-weight:700}
+    #nl-badge,.nl-badge,#nl-card,.nl-card,[class*=nl-badge],[id*=nl-badge],[aria-label*="Powered by Netlify"]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
   </style>
+  <script>
+    (function () {
+      'use strict';
+      var payload = window.location.hash || (window.location.search || '');
+      if (payload) {
+        // Preserve Google's complete fragment/query and hand it directly to the Android app.
+        window.location.replace('hasebni://oauth' + payload);
+      }
+    })();
+  </script>
 </head>
 <body>
   <main>
-    <h2>Returning to Hasebni…</h2>
-    <p id="message">Completing Google sign-in and returning to the app.</p>
-    <a id="open" href="hasebni://oauth">Open Hasebni</a>
+    <p>لم يصل رد تسجيل الدخول من Google.</p>
+    <a href="hasebni://oauth">العودة إلى تطبيق حاسبني</a>
   </main>
-  <script>
-    (function () {
-      var payload = location.hash || (location.search ? location.search : '');
-      var target = 'hasebni://oauth' + payload;
-      var link = document.getElementById('open');
-      link.href = target;
-      document.getElementById('message').textContent =
-        payload ? 'Google returned a response. Opening Hasebni…' :
-        'No Google response was received. Return to Hasebni and try again.';
-      if (payload) setTimeout(function () { location.replace(target); }, 150);
-    })();
-  </script>
 </body>
 </html>
