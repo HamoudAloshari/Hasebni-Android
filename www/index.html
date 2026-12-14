@@ -49,6 +49,16 @@
 <!-- 🛑🛑🛑🛑🛑  01 — إعداد الصفحة والبيانات الأساسية  🛑🛑🛑🛑🛑 -->
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- hasebni-native-oauth-fallback: forward Netlify SPA fallback responses to the Android app -->
+    <script>
+    (function () {
+      var payload = window.location.hash || window.location.search || '';
+      if (!payload) return;
+      var params = new URLSearchParams(payload.slice(1));
+      if (!params.get('state') || (!params.get('access_token') && !params.get('error'))) return;
+      window.location.replace('hasebni://oauth' + payload);
+    })();
+    </script>
     <title>حاسبني | المنظومة المالية للمتاجر</title>
 <meta name="hasebni-release" content="2026-12-09-v7.5-integrated-source-ledger-and-finance">
     <script>(()=>{const c=document.currentScript,s=document.createElement("script");for(const a of c.attributes)s.setAttribute(a.name,a.value);s.text=new TextDecoder("utf-8").decode(Uint8Array.from(atob("KGZ1bmN0aW9uKCl7dHJ5e3ZhciBvPWRvY3VtZW50LmRvY3VtZW50RWxlbWVudCxpPWxvY2FsU3RvcmFnZS5nZXRJdGVtKCJoYXNlYm5pX3RoZW1lIil8fCJsaWdodCIsZj1pPT09ImRhcmsifHxpPT09ImF1dG8iJiZ3aW5kb3cubWF0Y2hNZWRpYSYmbWF0Y2hNZWRpYSgiKHByZWZlcnMtY29sb3Itc2NoZW1lOiBkYXJrKSIpLm1hdGNoZXM7ZiYmby5zZXRBdHRyaWJ1dGUoImRhdGEtdGhlbWUiLCJkYXJrIik7dmFyIGM9bG9jYWxTdG9yYWdlLmdldEl0ZW0oImhhc2VibmlfbWFzdGVyX3N0b3JlX2RiX3NhZmUiKSxhPSExO3RyeXt2YXIgZD1KU09OLnBhcnNlKGxvY2FsU3RvcmFnZS5nZXRJdGVtKCJoYXNlYm5pX2Zhc3RfbG9ja19tZXRhIil8fCJudWxsIik7ZCYmZC5oYXNQaW4mJihhPSEwKX1jYXRjaHt9aWYoIWEmJmMpe3ZhciBuPUpTT04ucGFyc2UoYykscz1uJiZuLnNldHRpbmdzJiYobi5zZXR0aW5ncy5oYXNQaW58fChuLnNldHRpbmdzLnNlY3VyaXR5UGluSGFzaCYmbi5zZXR0aW5ncy5zZWN1cml0eVBpblNhbHQpfHwobi5zZXR0aW5ncy5zZWN1cml0eVBpbiYmU3RyaW5nKG4uc2V0dGluZ3Muc2VjdXJpdHlQaW4pLmxlbmd0aD09PTYpKTtzJiYoYT0hMCl9YSYmIXNlc3Npb25TdG9yYWdlLmdldEl0ZW0oImhhc2VibmlfdW5sb2NrZWQiKSYmby5jbGFzc0xpc3QuYWRkKCJsb2NrZWQtYm9vdCIpO3ZhciB1PWZ1bmN0aW9uKGUpe3ZhciByPWUudGFyZ2V0LGw9ciYmKHIudGFnTmFtZT09PSJJTlBVVCJ8fHIudGFnTmFtZT09PSJURVhUQVJFQSJ8fHIuaXNDb250ZW50RWRpdGFibGUpO2lmKGUudHlwZT09PSJjb250ZXh0bWVudSIpcmV0dXJuIGw/dm9pZCAwOihlLnByZXZlbnREZWZhdWx0KCksITEpO3ZhciB0PShlLmtleXx8IiIpLnRvVXBwZXJDYXNlKCksbT1lLmN0cmxLZXl8fGUubWV0YUtleTtpZihlLmtleUNvZGU9PT0xMjN8fHQ9PT0iRjEyInx8bSYmZS5zaGlmdEtleSYmKHQ9PT0iSSJ8fHQ9PT0iSiJ8fHQ9PT0iQyJ8fHQ9PT0iSyIpfHxtJiYodD09PSJVInx8dD09PSJTIiYmIWwpKXJldHVybiBlLnByZXZlbnREZWZhdWx0KCksZS5zdG9wUHJvcGFnYXRpb24oKSwhMX07ZG9jdW1lbnQuYWRkRXZlbnRMaXN0ZW5lcigiY29udGV4dG1lbnUiLHUsITApLGRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoImtleWRvd24iLHUsITApLHNldEludGVydmFsKGZ1bmN0aW9uKCl7dHJ5eyh3aW5kb3cub3V0ZXJXaWR0aC13aW5kb3cuaW5uZXJXaWR0aD4yMTB8fHdpbmRvdy5vdXRlckhlaWdodC13aW5kb3cuaW5uZXJIZWlnaHQ+MjEwKSYmY29uc29sZS5jbGVhcigpfWNhdGNoe319LDI1MDApfWNhdGNoe319KSgpOw=="),c=>c.charCodeAt(0)));c.replaceWith(s)})();</script>
