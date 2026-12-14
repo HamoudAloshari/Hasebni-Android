@@ -9,6 +9,7 @@ storage_patched = False
 barcode_patched = False
 native_plugin_patched = False
 oauth_lock_patched = False
+oauth_redirect_patched = False
 barcode_camera_verified = False
 erp_print_patched = False
 speech_locale_patched = False
@@ -21,7 +22,7 @@ def encode_b64(value):
     return base64.b64encode(value.encode("utf-8")).decode("ascii")
 
 def patch_match(match):
-    global storage_patched, barcode_patched, native_plugin_patched, oauth_lock_patched, barcode_camera_verified, erp_print_patched, speech_locale_patched, native_print_fallback_count
+    global storage_patched, barcode_patched, native_plugin_patched, oauth_lock_patched, oauth_redirect_patched, barcode_camera_verified, erp_print_patched, speech_locale_patched, native_print_fallback_count
     try:
         decoded = decode_b64(match.group(1))
     except Exception:
@@ -58,6 +59,12 @@ def patch_match(match):
     # Native Google OAuth must not spawn a second browser prompt while a
     # previous prompt is still open or during a short retry cooldown.
     if "function nativeGoogleSignIn(e)" in decoded:
+        old_redirect = 'NATIVE_OAUTH_REDIRECT=SITE_URL+"/oauth.html"'
+        new_redirect = 'NATIVE_OAUTH_REDIRECT="https://hamoudaloshari.github.io/Hasebni-Android/oauth.html"'
+        if old_redirect in decoded:
+            decoded = decoded.replace(old_redirect, new_redirect, 1)
+            oauth_redirect_patched = True
+            changed = True
         old_token_state = 'let googleTokenClient=null,currentGoogleAccessToken=null,tokenExpiryTimestamp=0'
         new_token_state = 'let googleTokenClient=null,currentGoogleAccessToken=null,tokenExpiryTimestamp=0,googleAuthPromise=null,googleAuthCooldownUntil=0'
         if old_token_state in decoded:
@@ -142,6 +149,8 @@ if not native_plugin_patched:
     raise SystemExit("V7.5 nativePlugin resolver patch was not found; refusing to build without registered native plugin bindings.")
 if not oauth_lock_patched:
     raise SystemExit("Native Google OAuth lock patch was not found; refusing to build with repeated sign-in prompts.")
+if not oauth_redirect_patched:
+    raise SystemExit("Native Google OAuth callback still points to the old host; refusing to build with the wrong redirect URI.")
 if not barcode_camera_verified:
     raise SystemExit("Original in-app camera scanner path was not found; refusing to replace it with an external scanner activity.")
 if not erp_print_patched:
