@@ -617,7 +617,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
             <button type="button" id="searchClearBtn" class="search-clear-btn" onclick="clearAccountSearch();toggleAccountSearch(false)" aria-label="مسح البحث" title="مسح البحث">×</button>
         </div>
         <button type="button" id="voiceBtn" class="btn-voice-quick" onclick="openVoiceModal()" title="المساعد الصوتي" aria-label="المساعد الصوتي">
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"></path><path d="M3 7v3M21 7v3"></path></svg>
+            <svg aria-hidden="true" viewBox="0 0 28 28" width="25" height="25" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="hasebniVoiceGradientTop" x1="3" y1="2" x2="25" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset=".48" stop-color="#9333EA"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs><rect x="10" y="3" width="8" height="14" rx="4" fill="url(#hasebniVoiceGradientTop)" stroke="url(#hasebniVoiceGradientTop)" stroke-width="1.8"/><path d="M5.5 13v1a8.5 8.5 0 0 0 17 0v-1M14 22v3M10 25h8" stroke="url(#hasebniVoiceGradientTop)" stroke-width="2.3"/><path d="M3 9v4M25 9v4" stroke="#16A34A" stroke-width="2.3"/></svg>
         </button>
         <select class="sort-select" id="sortOption" onchange="renderAccountList()">
             <option value="most_debt">الأعلى ديناً</option>
@@ -723,7 +723,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
                 <button type="button" class="ledger-call-btn" onclick="callCustomerDirect()" title="اتصال مباشر">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
                 </button>
-                <button type="button" class="ledger-bottom-voice-btn" onclick="openVoiceModal(currentActiveCustId)" title="إضافة بالإملاء الصوتي">🎙️</button>
+                <button type="button" class="ledger-bottom-voice-btn" onclick="openVoiceModal(currentActiveCustId)" title="إضافة بالإملاء الصوتي" aria-label="إضافة بالإملاء الصوتي"><svg aria-hidden="true" viewBox="0 0 28 28" width="23" height="23" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="hasebniVoiceGradientLedger" x1="3" y1="2" x2="25" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#60A5FA"/><stop offset=".48" stop-color="#C084FC"/><stop offset="1" stop-color="#FDBA74"/></linearGradient></defs><rect x="10" y="3" width="8" height="14" rx="4" fill="url(#hasebniVoiceGradientLedger)" stroke="url(#hasebniVoiceGradientLedger)" stroke-width="1.8"/><path d="M5.5 13v1a8.5 8.5 0 0 0 17 0v-1M14 22v3M10 25h8" stroke="url(#hasebniVoiceGradientLedger)" stroke-width="2.3"/><path d="M3 9v4M25 9v4" stroke="#86EFAC" stroke-width="2.3"/></svg></button>
             </div>
 
             <div class="customer-balance-banner" onclick="openLedgerProfileModal()" title="تفاصيل الأرصدة">
@@ -3132,16 +3132,52 @@ html[data-theme=dark] #hasebniAuditBarcodePanel label,html[data-theme=dark] #has
     <div id="hasebniAuditScanStatus">وجّه الكاميرا نحو باركود الصنف.</div>
   </div>
 </div>
+<style id="hasebni-empty-state-and-voice-polish">
+#accountsListContainer .hasebni-empty-account-action{display:flex!important;align-items:center!important;justify-content:center!important;min-height:58px!important;margin:4px 0 8px!important;padding:12px 10px!important;border:1px dashed #94a3b8!important;border-radius:12px!important;background:linear-gradient(135deg,#f8fafc,#eff6ff)!important;color:#334155!important;font-size:13px!important;font-weight:900!important;line-height:1.6!important;text-align:center!important;cursor:default!important}
+#accountsListContainer .hasebni-empty-add-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+#accountsListContainer .hasebni-empty-add-btn{flex:1 1 130px;min-height:42px;padding:8px 12px;border:0;border-radius:10px;background:linear-gradient(135deg,#1d4ed8,#2563eb);color:#fff;font:900 13px Cairo,Arial,sans-serif;box-shadow:0 3px 9px #1d4ed826;cursor:pointer}
+#accountsListContainer .hasebni-empty-add-btn.supplier{background:linear-gradient(135deg,#047857,#10b981);box-shadow:0 3px 9px #05966926}
+#accountsListContainer .hasebni-empty-add-btn:active{transform:scale(.98)}
+.toolbar-strip .btn-voice-quick svg,.ledger-bottom-voice-btn svg{display:block;flex:0 0 auto}
+.toolbar-strip .btn-voice-quick{color:transparent!important}
+.ledger-bottom-voice-btn{background:#ffffff18!important}
+</style>
 <script id="hasebni-v769-functional-patch">
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
 const safe=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-// Make the empty-account hint small and clickable, without changing stored accounts.
+// Replace the broken empty-state glyph (previously rendered as "n/n/") with clear customer/supplier actions.
+window.hasebniQuickAddCategory=function(category){
+ if(category!=="customers"&&category!=="suppliers")return;
+ if(typeof window.openAddCustomerModal!=="function")return;
+ window.openAddCustomerModal();
+ const field=$("newCustCategory");
+ if(field)field.value=category;
+};
 const oldRenderAccounts=window.renderAccountList;
-if(typeof oldRenderAccounts==='function'){
- window.renderAccountList=function(){const r=oldRenderAccounts.apply(this,arguments);try{const box=$('accountsListContainer');if(box&&box.textContent.includes('لا توجد حسابات مسجلة بعد')){const card=box.firstElementChild;if(card){card.classList.add('hasebni-empty-account-action');card.setAttribute('role','button');card.setAttribute('tabindex','0');card.setAttribute('aria-label','إضافة أول حساب');card.onclick=()=>typeof window.openAddCustomerModal==='function'&&window.openAddCustomerModal();card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click();}};}}}catch{}return r;};
+if(typeof oldRenderAccounts==="function"&&!oldRenderAccounts.__hasebniEmptyStateV2){
+ const wrappedRenderAccounts=function(){
+  const result=oldRenderAccounts.apply(this,arguments);
+  try{
+   const box=$("accountsListContainer");
+   if(box&&!box.querySelector(".account-row")&&box.textContent.includes("لا توجد حسابات مسجلة بعد")){
+    const customersOnly=$("chipCat-customers")?.classList.contains("active");
+    const suppliersOnly=$("chipCat-suppliers")?.classList.contains("active");
+    if(customersOnly){
+     box.innerHTML='<div class="hasebni-empty-account-action" role="status">لا توجد عملاء مسجلون بعد.</div><button type="button" class="hasebni-empty-add-btn" onclick="hasebniQuickAddCategory(\'customers\')">＋ إضافة عميل</button>';
+    }else if(suppliersOnly){
+     box.innerHTML='<div class="hasebni-empty-account-action" role="status">لا توجد موردين مسجلون بعد.</div><button type="button" class="hasebni-empty-add-btn supplier" onclick="hasebniQuickAddCategory(\'suppliers\')">＋ إضافة مورد</button>';
+    }else{
+     box.innerHTML='<div class="hasebni-empty-account-action" role="status">لا توجد حسابات مسجلة بعد.</div><div class="hasebni-empty-add-actions"><button type="button" class="hasebni-empty-add-btn" onclick="hasebniQuickAddCategory(\'customers\')">＋ إضافة عميل</button><button type="button" class="hasebni-empty-add-btn supplier" onclick="hasebniQuickAddCategory(\'suppliers\')">＋ إضافة مورد</button></div>';
+    }
+   }
+  }catch(error){console.warn("Hasebni empty-state refresh:",error);}
+  return result;
+ };
+ wrappedRenderAccounts.__hasebniEmptyStateV2=true;
+ window.renderAccountList=wrappedRenderAccounts;
 }
 
 // Invoice rows: editable text cells, a first blank row, and an add-row button.
