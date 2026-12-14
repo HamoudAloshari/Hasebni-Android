@@ -5,6 +5,7 @@ on:
     branches: [ main ]
     paths:
       - "www/oauth.html"
+      - "scripts/prepare-native.py"
       - ".github/workflows/oauth-pages.yml"
   workflow_dispatch:
 
