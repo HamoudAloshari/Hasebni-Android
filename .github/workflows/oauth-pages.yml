@@ -1,4 +1,4 @@
-name: Publish Hasebni OAuth callback
+name: Validate Hasebni OAuth callback source
 
 on:
   push:
@@ -11,38 +11,21 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: hasebni-oauth-pages
+  group: hasebni-oauth-callback-validation
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  validate:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Prepare callback-only Pages site
+      - name: Validate the approved Netlify callback source
         run: |
-          mkdir -p _site
-          cp www/oauth.html _site/oauth.html
-          test -s _site/oauth.html
-          grep -q 'hasebni://oauth' _site/oauth.html
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-          name: hasebni-oauth-pages
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
-        with:
-          artifact_name: hasebni-oauth-pages
+          test -s www/oauth.html
+          grep -q 'hasebni://oauth' www/oauth.html
+          grep -q 'location.replace' www/oauth.html
+          grep -q 'guileless-florentine-37d0eb.netlify.app/oauth.html' scripts/prepare-native.py
