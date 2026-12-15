@@ -291,6 +291,10 @@
       state.lastSaveOk = false;
       state.error = error;
       console.error('[Hasebni] Accounting database save failed', error);
+      if (!state.saveFailureNotified) {
+        state.saveFailureNotified = true;
+        notify('تعذر تأكيد حفظ بيانات حاسبني المحاسبي في قاعدته المستقلة. لا تغلق التطبيق قبل تصدير نسخة احتياطية والتحقق من التخزين.');
+      }
       return false;
     }
   }
@@ -341,6 +345,7 @@
   // The app assigns this promise during startup. Intercept its completion so
   // legacy ERP collections are migrated once, after the old payload is loaded.
   let dataReadyValue = null;
+  const preExistingDataReadyPromise = window.__hasebniDataReadyPromise || null;
   try {
     Object.defineProperty(window, '__hasebniDataReadyPromise', {
       configurable: true,
@@ -359,6 +364,7 @@
         });
       }
     });
+    if (preExistingDataReadyPromise) window.__hasebniDataReadyPromise = preExistingDataReadyPromise;
   } catch (error) {
     console.error('[Hasebni] Could not guard the startup data promise', error);
   }
