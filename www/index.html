@@ -830,8 +830,8 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
 
             <label style="font-size: 12.5px; font-weight: 900;">تصنيف الحساب:</label>
             <select class="app-field-input" id="newCustCategory">
-                <option value="customers">عملاء فقط</option>
-                <option value="suppliers">موردين فقط</option>
+                <option value="customers">عملاء</option>
+                <option value="suppliers">موردون</option>
                 <option value="general">عام (مصاريف، أخرى)</option>
             </select>
 
@@ -1454,17 +1454,15 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
               <div id="erpDrawerShopSub" style="font-size:10.5px;font-weight:700;color:#FDE047;margin-top:2px;">المخازن والحسابات</div>
             </div>
             <div class="erp-drawer-list">
-              <button type="button" class="erp-drawer-row" onclick="erpCloseDrawer(); erpOpenExternalAppsRestore();"><span><span class="erp-drw-ico" style="color:#D97706;">📥</span> استيراد بيانات</span><span>‹</span></button>
 <button type="button" class="erp-drawer-row" onclick="erpCloseDrawer(); erpOpenNotes();"><span><span class="erp-drw-ico" style="color:#7C3AED;">📝</span> ملاحظات الإدارة</span><span>‹</span></button>
+<button type="button" class="erp-drawer-row" onclick="erpCloseDrawer(); openScopedBackupCenter('accounting');"><span><span class="erp-drw-ico" style="color:#0D9488;">🗄️</span> مركز النسخ والاستعادة</span><span>‹</span></button>
 <button type="button" class="erp-drawer-row" onclick="erpCloseDrawer(); erpOpenSection('purchaseOrders','create');"><span><span class="erp-drw-ico" style="color:#D97706;">🛒</span> إنشاء طلب شراء</span><span>‹</span></button>
-<button type="button" class="erp-drawer-row" onclick="erpCloseDrawer(); erpOpenSoftImport();"><span><span class="erp-drw-ico" style="color:#0D9488;">📦</span> استيراد نسخة محاسب سوفت</span><span>‹</span></button>
               <button type="button" class="erp-drawer-row" onclick="erpCloseDrawer(); erpOpenValuePlusModal();"><span><span class="erp-drw-ico" style="color:#990024;">📈</span> الربح والنمو</span><span>‹</span></button>
               <button type="button" class="erp-drawer-row" onclick="erpCloseDrawer(); erpOpenSection('journal','coa');"><span><span class="erp-drw-ico" style="color:#7C3AED;">📒</span> دليل الحسابات</span><span>‹</span></button>
               <button type="button" class="erp-drawer-row" onclick="erpCloseDrawer(); erpShowTab('financialAccounts');"><span><span class="erp-drw-ico" style="color:#0D9488;">🏦</span> الصناديق والبنوك</span><span>‹</span></button>
               <button type="button" class="erp-drawer-row" onclick="erpCloseDrawer(); erpShowTab('users');"><span><span class="erp-drw-ico" style="color:#4F46E5;">👥</span> المستخدمون والصلاحيات</span><span>‹</span></button>
               <button type="button" class="erp-drawer-row" onclick="erpCloseDrawer(); openAuditLogModal();"><span><span class="erp-drw-ico" style="color:#EA580C;">🛡️</span> سجل التدقيق</span><span>‹</span></button>
               <button type="button" class="erp-drawer-row" onclick="erpCloseDrawer(); startFinanceTour();"><span><span class="erp-drw-ico" style="color:#059669;">🎓</span> جولة تعليمية</span><span>‹</span></button>
-              <button type="button" class="erp-drawer-row" onclick="erpCloseDrawer(); openSettings();"><span><span class="erp-drw-ico" style="color:#475569;">⚙️</span> الإعدادات</span><span>‹</span></button>
               <button type="button" class="erp-drawer-row" onclick="erpCloseDrawer(); openWhatsApp('967714344106','مرحباً، أحتاج دعماً في حاسبني المحاسبي');"><span><span class="erp-drw-ico" style="color:#16A34A;">📞</span> الدعم</span><span>‹</span></button>
               <a class="erp-drawer-row" href="https://www.facebook.com/profile.php?id=100014427666412" target="_blank" rel="noopener noreferrer" style="text-decoration:none;"><span><span class="erp-drw-ico" style="color:#1877F2;">📘</span> فيسبوك</span><span>‹</span></a>
               <button type="button" class="erp-drawer-row" onclick="erpCloseDrawer(); erpOpenAboutModal();"><span><span class="erp-drw-ico" style="color:#0284C7;">ℹ️</span> حول حاسبني</span><span>‹</span></button>
@@ -3301,73 +3299,50 @@ if(typeof originalSaveSettings==='function'&&!originalSaveSettings.__hasebniSing
 
 <!-- واجهة اختيار نوع الحساب قبل فتح نموذج الإضافة -->
 <div class="app-popup-modal" id="addAccountTypeChooserModal">
-  <div class="modal-card-box">
-    <h3>إضافة حساب جديد</h3>
+  <div class="modal-card-box hasebni-compact-type-card">
+    <h3>إضافة حساب</h3>
     <div class="hasebni-type-choice-list">
-      <button type="button" class="btn-modal-action" onclick="chooseAddAccountType('customers')">👤 عميل</button>
-      <button type="button" class="btn-modal-action" style="background:#0F766E;color:#FFFFFF" onclick="chooseAddAccountType('suppliers')">🏪 مورد</button>
-      <button type="button" class="btn-modal-action" style="background:#475569;color:#FFFFFF" onclick="chooseAddAccountType('general')">📒 عام</button>
+      <button type="button" class="btn-modal-action" onclick="chooseAddAccountType('customers')">عملاء</button>
+      <button type="button" class="btn-modal-action" onclick="chooseAddAccountType('suppliers')">موردون</button>
+      <button type="button" class="btn-modal-action" onclick="chooseAddAccountType('general')">عام (مصاريف، أخرى)</button>
     </div>
-    <button type="button" class="btn-modal-action" style="background:#E2E8F0;color:#000000" onclick="popNav()">إلغاء</button>
   </div>
 </div>
 
 <!-- اختيار مركز النسخ المستقل -->
 <div class="app-popup-modal" id="backupCenterChooserModal">
-  <div class="modal-card-box">
-    <h3>مركز النسخ والاستعادة</h3>
-    <p class="hasebni-backup-intro">اختر التطبيق الذي تريد إدارة نسخه المحلية والسحابية.</p>
-    <button type="button" class="btn-modal-action" style="background:var(--primary-dark);color:#FFFFFF" onclick="openScopedBackupCenter('ledger')">📒 مركز نسخ حاسبني</button>
-    <button type="button" class="btn-modal-action" style="background:#0F766E;color:#FFFFFF" onclick="openScopedBackupCenter('accounting')">🧾 مركز نسخ حاسبني المحاسبي</button>
-    <button type="button" class="btn-modal-action" style="background:#E2E8F0;color:#000000" onclick="popNav()">إغلاق</button>
+  <div class="modal-card-box hasebni-backup-chooser-card">
+    <button type="button" class="hasebni-backup-choice" onclick="openScopedBackupCenter('ledger')">مركز نسخ حاسبني</button>
+    <button type="button" class="hasebni-backup-choice accounting" onclick="openScopedBackupCenter('accounting')">مركز نسخ حاسبني المحاسبي</button>
   </div>
 </div>
 
-<!-- مركز مستقل لنسخ دفتر حاسبني -->
+<!-- النسخ والاستعادة المستقلة لحاسبني -->
 <div class="app-popup-modal" id="backupCenterLedgerModal">
   <div class="modal-card-box hasebni-backup-center-card">
-    <h3>📒 مركز نسخ حاسبني</h3>
-    <div class="hasebni-backup-account-box">
-      <div class="hasebni-backup-account-caption">حساب Google المشترك للتطبيقين</div>
-      <div id="backupCenterStatusLedger" class="hasebni-backup-account-status">جارٍ فحص الحساب المرتبط...</div>
-      <button type="button" class="btn-modal-action hasebni-backup-link-button" onclick="requestGoogleAccountAccess(function(){refreshScopedBackupCenterStatus('ledger')},true)">ربط / تبديل حساب Google</button>
-    </div>
+    <h3>مركز نسخ حاسبني</h3>
     <div class="hasebni-backup-section-title">النسخ السحابي</div>
-    <button type="button" class="btn-modal-action" style="background:var(--primary-dark);color:#FFFFFF" onclick="syncToGoogleDriveNow(false,'ledger')">☁️ رفع نسخة سحابية لحاسبني</button>
-    <button type="button" class="btn-modal-action" style="background:#0284C7;color:#FFFFFF" onclick="restoreLatestFromDriveNow('ledger')">استعادة نسخة سحابية لحاسبني</button>
+    <button type="button" class="btn-modal-action hasebni-backup-action cloud" onclick="syncToGoogleDriveNow(false,'ledger')">رفع نسخة</button>
+    <button type="button" class="btn-modal-action hasebni-backup-action cloud-restore" onclick="restoreScopedCloudBackup('ledger')">استعادة نسخة</button>
     <div class="hasebni-backup-section-title">النسخ المحلي</div>
-    <button type="button" class="btn-modal-action" style="background:#15803D;color:#FFFFFF" onclick="saveScopedLocalBackup('ledger')">حفظ نسخة محلية لحاسبني</button>
-    <button type="button" class="btn-modal-action" style="background:#E0F2FE;color:#075985;border:1px solid #7DD3FC" onclick="restoreScopedLocalBackup('ledger')">استعادة نسخة محلية لحاسبني</button>
-    <div id="backupCenterLocalHistoryLedger" class="hasebni-backup-local-history"></div>
-    <div class="hasebni-backup-section-title">ملف النسخة</div>
-    <button type="button" class="btn-modal-action hasebni-backup-file-button" onclick="downloadBackupFileJSON('ledger')">💾 تنزيل نسخة حاسبني</button>
-    <button type="button" class="btn-modal-action hasebni-backup-file-button" onclick="document.getElementById('backupImportLedger').click()">📂 استيراد نسخة حاسبني</button>
-    <input type="file" id="backupImportLedger" data-expected-kind="ledger" accept=".json,application/json" style="display:none" onchange="importBackupFile(event)">
-    <button type="button" class="btn-modal-action" style="background:#E2E8F0;color:#000000" onclick="popNav();openBackupCenterChooser()">اختيار مركز آخر</button>
+    <button type="button" class="btn-modal-action hasebni-backup-action local-save" onclick="saveScopedLocalBackup('ledger')">حفظ نسخة</button>
+    <button type="button" class="btn-modal-action hasebni-backup-action local-restore" onclick="restoreScopedLocalBackup('ledger')">استعادة نسخة</button>
+    <button type="button" class="btn-modal-action hasebni-backup-action other-import" onclick="openScopedExternalImportPicker('ledger')">استعادة نسخة من تطبيق آخر</button>
+    <button type="button" class="btn-modal-action hasebni-backup-action download" onclick="downloadScopedBackupToDownloads('ledger')">تنزيل نسخة</button>
   </div>
 </div>
 
-<!-- مركز مستقل لنسخ حاسبني المحاسبي -->
+<!-- النسخ والاستعادة المستقلة لحاسبني المحاسبي -->
 <div class="app-popup-modal" id="backupCenterAccountingModal">
   <div class="modal-card-box hasebni-backup-center-card">
-    <h3>🧾 مركز نسخ حاسبني المحاسبي</h3>
-    <div class="hasebni-backup-account-box">
-      <div class="hasebni-backup-account-caption">حساب Google المشترك للتطبيقين</div>
-      <div id="backupCenterStatusAccounting" class="hasebni-backup-account-status">جارٍ فحص الحساب المرتبط...</div>
-      <button type="button" class="btn-modal-action hasebni-backup-link-button" onclick="requestGoogleAccountAccess(function(){refreshScopedBackupCenterStatus('accounting')},true)">ربط / تبديل حساب Google</button>
-    </div>
+    <h3>مركز نسخ حاسبني المحاسبي</h3>
     <div class="hasebni-backup-section-title">النسخ السحابي</div>
-    <button type="button" class="btn-modal-action" style="background:#0F766E;color:#FFFFFF" onclick="syncToGoogleDriveNow(false,'accounting')">☁️ رفع نسخة سحابية للمحاسبي</button>
-    <button type="button" class="btn-modal-action" style="background:#0284C7;color:#FFFFFF" onclick="restoreLatestFromDriveNow('accounting')">استعادة نسخة سحابية للمحاسبي</button>
+    <button type="button" class="btn-modal-action hasebni-backup-action cloud" onclick="syncToGoogleDriveNow(false,'accounting')">رفع نسخة</button>
+    <button type="button" class="btn-modal-action hasebni-backup-action cloud-restore" onclick="restoreScopedCloudBackup('accounting')">استعادة نسخة</button>
     <div class="hasebni-backup-section-title">النسخ المحلي</div>
-    <button type="button" class="btn-modal-action" style="background:#15803D;color:#FFFFFF" onclick="saveScopedLocalBackup('accounting')">حفظ نسخة محلية للمحاسبي</button>
-    <button type="button" class="btn-modal-action" style="background:#E0F2FE;color:#075985;border:1px solid #7DD3FC" onclick="restoreScopedLocalBackup('accounting')">استعادة نسخة محلية للمحاسبي</button>
-    <div id="backupCenterLocalHistoryAccounting" class="hasebni-backup-local-history"></div>
-    <div class="hasebni-backup-section-title">ملف النسخة</div>
-    <button type="button" class="btn-modal-action hasebni-backup-file-button" onclick="downloadBackupFileJSON('accounting')">💾 تنزيل نسخة حاسبني المحاسبي</button>
-    <button type="button" class="btn-modal-action hasebni-backup-file-button" onclick="document.getElementById('backupImportAccounting').click()">📂 استيراد نسخة المحاسبي</button>
-    <input type="file" id="backupImportAccounting" data-expected-kind="accounting" accept=".json,application/json" style="display:none" onchange="importBackupFile(event)">
-    <button type="button" class="btn-modal-action" style="background:#E2E8F0;color:#000000" onclick="popNav();openBackupCenterChooser()">اختيار مركز آخر</button>
+    <button type="button" class="btn-modal-action hasebni-backup-action local-save" onclick="saveScopedLocalBackup('accounting')">حفظ نسخة</button>
+    <button type="button" class="btn-modal-action hasebni-backup-action local-restore" onclick="restoreScopedLocalBackup('accounting')">استعادة نسخة</button>
+    <button type="button" class="btn-modal-action hasebni-backup-action download" onclick="downloadScopedBackupToDownloads('accounting')">تنزيل نسخة</button>
   </div>
 </div>
 </body>
@@ -4029,5 +4004,163 @@ html[data-theme="dark"] .hasebni-v7611-empty-action{background:#172033!important
 
     // Existing callers keep the same function name and arguments.
     window.openWhatsApp = openWhatsAppFast;
+})();
+</script>
+<style id="hasebni-backup-centres-compact-v2">
+  .hasebni-backup-chooser-card,
+  .hasebni-backup-center-card,
+  .hasebni-compact-type-card{
+    width:min(88vw,330px)!important;
+    max-width:330px!important;
+    padding:11px!important;
+    box-sizing:border-box!important;
+  }
+  .hasebni-backup-chooser-card{display:flex;flex-direction:column;gap:7px}
+  .hasebni-backup-choice{
+    display:flex;align-items:center;justify-content:center;width:100%;
+    min-height:37px;padding:7px 10px;border:1px solid #CBD5E1;
+    border-radius:8px;background:#FFFFFF;color:#111827;
+    font:900 12px/1.25 Cairo,Arial,sans-serif;cursor:pointer;
+  }
+  .hasebni-backup-choice.accounting{border-color:#0F766E;color:#0F766E}
+  .hasebni-backup-center-card{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+  .hasebni-backup-center-card h3{font-size:13px!important;font-weight:900!important;margin:0 0 7px!important;line-height:1.25!important}
+  .hasebni-backup-center-card .hasebni-backup-section-title{
+    margin:6px 0 3px!important;padding:4px 7px!important;
+    font-size:11px!important;line-height:1.2!important;border-radius:6px!important;
+  }
+  .hasebni-backup-center-card .hasebni-backup-action{
+    display:flex;align-items:center;justify-content:center;width:100%;
+    min-height:31px!important;margin:3px 0!important;padding:5px 8px!important;
+    border:0!important;border-radius:7px!important;
+    font:800 11.5px/1.25 Cairo,Arial,sans-serif!important;
+    box-shadow:none!important;
+  }
+  .hasebni-backup-action.cloud{background:var(--primary-dark)!important;color:#FFFFFF!important}
+  .hasebni-backup-action.cloud-restore{background:#0284C7!important;color:#FFFFFF!important}
+  .hasebni-backup-action.local-save{background:#15803D!important;color:#FFFFFF!important}
+  .hasebni-backup-action.local-restore{background:#E0F2FE!important;color:#075985!important;border:1px solid #7DD3FC!important}
+  .hasebni-backup-action.other-import{background:#F1F5F9!important;color:#111827!important;border:1px solid #CBD5E1!important}
+  .hasebni-backup-action.download{background:#FFFFFF!important;color:#111827!important;border:1px solid #94A3B8!important}
+  .hasebni-compact-type-card{padding:12px!important}
+  .hasebni-compact-type-card h3{font-size:13px!important;margin:0 0 6px!important}
+  .hasebni-type-choice-list{gap:4px!important;margin:4px 0 0!important}
+  .hasebni-compact-type-card .btn-modal-action{min-height:33px!important;margin:2px 0!important;padding:5px 8px!important;font-size:11.5px!important}
+  #accountsListContainer .hasebni-empty-account-action{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    gap:8px!important;width:100%!important;min-height:0!important;
+    margin:4px 0!important;padding:0!important;border:0!important;
+    border-radius:0!important;background:transparent!important;
+    color:#111827!important;box-shadow:none!important;
+    font-size:12px!important;font-weight:900!important;line-height:1.4!important;
+    text-align:center!important;
+  }
+  #accountsListContainer .hasebni-empty-account-action button{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    width:28px!important;height:28px!important;min-width:28px!important;
+    padding:0!important;border:0!important;border-radius:8px!important;
+    background:var(--primary-dark)!important;color:#FFFFFF!important;
+    font:700 21px/1 Cairo,Arial,sans-serif!important;cursor:pointer!important;
+  }
+</style>
+<script id="hasebni-compact-centres-and-import-v2">
+(()=> {
+  'use strict';
+  const $=id=>document.getElementById(id);
+
+  // Restore the most recent backup belonging to the selected app directly.
+  // This uses the app's private IndexedDB snapshot, never the Android file picker.
+  window.restoreScopedLocalBackup=async function(kind){
+    if(!['ledger','accounting'].includes(kind))return false;
+    try{
+      const prefix='snap_'+kind+'_';
+      const items=(await getLocalSnapshotMeta())
+        .filter(item=>item&&(item.type===kind||String(item.key||'').startsWith(prefix)))
+        .sort((a,b)=>Number(b.timestamp||0)-Number(a.timestamp||0));
+      if(!items.length){
+        showAppToast('لا توجد نسخة محلية محفوظة بعد.','النسخ المحلي');
+        return false;
+      }
+      confirmRestoreLocal(items[0].key);
+      return true;
+    }catch(error){
+      showAppToast('تعذر قراءة النسخة المحلية: '+String(error&&error.message||error),'خطأ');
+      return false;
+    }
+  };
+
+  // Ask Google for authorization only when an actual cloud action needs it.
+  // Upload uses the original ensureGoogleToken flow; restore authenticates first then asks for PIN.
+  window.restoreScopedCloudBackup=function(kind){
+    if(!['ledger','accounting'].includes(kind))return;
+    if(typeof ensureGoogleToken==='function'){
+      ensureGoogleToken(()=>restoreLatestFromDriveNow(kind));
+    }else{
+      restoreLatestFromDriveNow(kind);
+    }
+  };
+
+  // Use the broad Android picker for legacy DB/SQLite files so compatible database
+  // files are selectable. The established importer still inspects and validates them.
+  window.openScopedExternalImportPicker=function(kind){
+    if(kind!=='ledger')return;
+    const input=$('erpExternalAppsInput');
+    if(!input){
+      showAppToast('تعذر فتح مدير الملفات في هذه النسخة.','استيراد');
+      return;
+    }
+    input.accept='*/*';
+    input.value='';
+    input.click();
+  };
+
+  // Save the app-scoped export directly into Android's public Downloads folder.
+  window.downloadScopedBackupToDownloads=async function(kind){
+    if(!['ledger','accounting'].includes(kind))return;
+    try{
+      const payload=buildExportData(kind);
+      const stamp=new Date().toISOString().replace(/[:.]/g,'-').replace('T','_').replace('Z','');
+      const fileName='Hasebni_'+(kind==='accounting'?'Accounting':'Ledger')+'_'+stamp+'.json';
+      const content=JSON.stringify(payload);
+      const native=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+      if(native){
+        if(!window.Capacitor.registerPlugin)throw new Error('خدمة التنزيل غير متاحة في هذه النسخة.');
+        const plugin=window.Capacitor.registerPlugin('HasebniDownload');
+        const result=await plugin.saveJson({fileName,content});
+        if(!result||result.saved!==true)throw new Error('لم يؤكد النظام حفظ الملف.');
+        showAppToast('تم تنزيل النسخة في مجلد التنزيلات.','اكتمل التنزيل');
+        return true;
+      }
+      const blob=new Blob([content],{type:'application/json;charset=utf-8'});
+      const url=URL.createObjectURL(blob);
+      const anchor=document.createElement('a');
+      anchor.href=url;anchor.download=fileName;anchor.style.display='none';
+      document.body.appendChild(anchor);anchor.click();anchor.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
+      showAppToast('تم تنزيل النسخة.','اكتمل التنزيل');
+      return true;
+    }catch(error){
+      showAppToast('تعذر تنزيل النسخة: '+String(error&&error.message||error),'خطأ التنزيل');
+      return false;
+    }
+  };
+
+  // Replace the old framed empty state with one dark, plain line and a single plus.
+  const oldRender=window.renderAccountList;
+  if(typeof oldRender==='function'&&!oldRender.__hasebniPlainEmptyState){
+    const wrapped=function(){
+      const result=oldRender.apply(this,arguments);
+      const box=$('accountsListContainer');
+      if(box&&!box.querySelector('.account-row')&&box.textContent.includes('لا توجد')){
+        const customerOnly=$('chipCat-customers')?.classList.contains('active');
+        const supplierOnly=$('chipCat-suppliers')?.classList.contains('active');
+        const label=customerOnly?'لا توجد حسابات عملاء بعد':supplierOnly?'لا توجد حسابات موردين بعد':'لا توجد حسابات مسجلة بعد';
+        box.innerHTML='<div class="hasebni-empty-account-action"><span>'+label+'</span><button type="button" onclick="openAddAccountTypeChooser()" aria-label="إضافة حساب">+</button></div>';
+      }
+      return result;
+    };
+    wrapped.__hasebniPlainEmptyState=true;
+    window.renderAccountList=wrapped;
+  }
 })();
 </script>
