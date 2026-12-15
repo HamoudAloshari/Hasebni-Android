@@ -28,6 +28,11 @@ jobs:
         run: node scripts/verify-accounting-isolation.mjs
       - name: Build web assets
         run: npm run build
+      - name: Copy independent accounting storage into the Android web bundle
+        run: |
+          cp www/accounting-isolation.js dist/accounting-isolation.js
+          test -s dist/accounting-isolation.js
+          grep -q 'accounting-isolation.js' dist/index.html
       - name: Package OAuth callback and verify native bundle
         run: |
           cp www/oauth.html dist/oauth.html
