@@ -502,7 +502,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
         </div>
         <div class="drawer-items-list">
             <div class="drawer-link-item" id="drawerProItem" onclick="openActivationModal(); closeDrawerMenu();" style="border:2px solid #F59E0B;background:#FFFBEB;color:#78350F;padding:10px 10px;">
-                <div class="drawer-item-content" style="gap:8px;min-width:0;flex:1;"><span class="icon-badge" style="background:#D97706;width:34px;height:34px;font-size:17px;">👑</span><span id="drawerProText" style="font-size:12.5px;line-height:1.25;font-weight:900;color:#78350F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">حاسبني PRO — الاشتراك والتفعيل</span><span id="drawerProFreeTag" style="display:inline-flex;flex-direction:column;justify-content:center;font-size:7.8px;line-height:1.15;font-weight:900;color:#990024;text-align:center;white-space:nowrap;flex-shrink:0;border-right:1.5px solid #F59E0B;padding-right:6px;">مجاناً لمدة<br>6 أشهر</span></div>
+                <div class="drawer-item-content" style="gap:8px;min-width:0;flex:1;"><span class="icon-badge" style="background:#D97706;width:34px;height:34px;font-size:17px;">👑</span><span id="drawerProText" style="font-size:12.5px;line-height:1.25;font-weight:900;color:#78350F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">حاسبني PRO</span><span id="drawerProFreeTag" style="display:inline-flex;flex-direction:column;justify-content:center;font-size:7.8px;line-height:1.15;font-weight:900;color:#990024;text-align:center;white-space:nowrap;flex-shrink:0;border-right:1.5px solid #F59E0B;padding-right:6px;">مجاناً لمدة<br>6 أشهر</span></div>
                 <span id="drawerProStatus" style="font-size:11px;font-weight:900;color:#92400E;flex-shrink:0;margin-right:4px;">ترقية</span>
             </div>
 
@@ -836,11 +836,11 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
             </select>
 
             <label style="font-size: 12.5px; font-weight: 900;">الاسم:</label>
-            <input type="text" class="app-field-input" id="newCustName" placeholder="الاسم" required>
+            <input type="text" class="app-field-input" id="newCustName" required>
             
             <label style="font-size: 12.5px; font-weight: 900;">الرقم:</label>
             <div style="display: flex; gap: 6px; margin-bottom: 8px;">
-                <input type="tel" class="app-field-input" id="newCustPhone" placeholder="الرقم" style="margin-bottom: 0;">
+                <input type="tel" class="app-field-input" id="newCustPhone" style="margin-bottom: 0;">
                 <button type="button" onclick="pickContactForCustomer()" style="background: var(--primary-soft); border: 2px solid var(--primary-dark); border-radius: 8px; padding: 0 12px; cursor: pointer; font-size: 18px;" title="اختيار من جهات الاتصال">📱</button>
             </div>
 
@@ -3324,9 +3324,14 @@ if(typeof originalSaveSettings==='function'&&!originalSaveSettings.__hasebniSing
     <div class="hasebni-backup-section-title">النسخ السحابي</div>
     <button type="button" class="btn-modal-action hasebni-backup-action cloud" onclick="syncToGoogleDriveNow(false,'ledger')">رفع نسخة</button>
     <button type="button" class="btn-modal-action hasebni-backup-action cloud-restore" onclick="restoreScopedCloudBackup('ledger')">استعادة نسخة</button>
+    <div class="hasebni-shared-google-line">
+      <div class="hasebni-shared-google-heading">حساب Google المشترك للتطبيقين</div>
+      <strong id="backupCenterStatusLedger" class="hasebni-shared-google-status">غير مربوط</strong>
+      <button type="button" class="hasebni-shared-google-button" onclick="hasebniSwitchSharedGoogleAccount()">ربط / تبديل حساب Google</button>
+    </div>
     <div class="hasebni-backup-section-title">النسخ المحلي</div>
     <button type="button" class="btn-modal-action hasebni-backup-action local-save" onclick="saveScopedLocalBackup('ledger')">حفظ نسخة</button>
-    <button type="button" class="btn-modal-action hasebni-backup-action local-restore" onclick="restoreScopedLocalBackup('ledger')">استعادة نسخة</button>
+    <button type="button" class="btn-modal-action hasebni-backup-action local-restore" onclick="restoreScopedLocalBackup('ledger')">استيراد نسخة</button>
     <button type="button" class="btn-modal-action hasebni-backup-action other-import" onclick="openScopedExternalImportPicker('ledger')">استعادة نسخة من تطبيق آخر</button>
     <button type="button" class="btn-modal-action hasebni-backup-action download" onclick="downloadScopedBackupToDownloads('ledger')">تنزيل نسخة</button>
   </div>
@@ -3339,9 +3344,15 @@ if(typeof originalSaveSettings==='function'&&!originalSaveSettings.__hasebniSing
     <div class="hasebni-backup-section-title">النسخ السحابي</div>
     <button type="button" class="btn-modal-action hasebni-backup-action cloud" onclick="syncToGoogleDriveNow(false,'accounting')">رفع نسخة</button>
     <button type="button" class="btn-modal-action hasebni-backup-action cloud-restore" onclick="restoreScopedCloudBackup('accounting')">استعادة نسخة</button>
+    <div class="hasebni-shared-google-line">
+      <div class="hasebni-shared-google-heading">حساب Google المشترك للتطبيقين</div>
+      <strong id="backupCenterStatusAccounting" class="hasebni-shared-google-status">غير مربوط</strong>
+      <button type="button" class="hasebni-shared-google-button" onclick="hasebniSwitchSharedGoogleAccount()">ربط / تبديل حساب Google</button>
+    </div>
     <div class="hasebni-backup-section-title">النسخ المحلي</div>
     <button type="button" class="btn-modal-action hasebni-backup-action local-save" onclick="saveScopedLocalBackup('accounting')">حفظ نسخة</button>
-    <button type="button" class="btn-modal-action hasebni-backup-action local-restore" onclick="restoreScopedLocalBackup('accounting')">استعادة نسخة</button>
+    <button type="button" class="btn-modal-action hasebni-backup-action local-restore" onclick="restoreScopedLocalBackup('accounting')">استيراد نسخة</button>
+    <button type="button" class="btn-modal-action hasebni-backup-action other-import" onclick="openScopedExternalImportPicker('accounting')">استعادة نسخة من تطبيق آخر</button>
     <button type="button" class="btn-modal-action hasebni-backup-action download" onclick="downloadScopedBackupToDownloads('accounting')">تنزيل نسخة</button>
   </div>
 </div>
@@ -4162,5 +4173,389 @@ html[data-theme="dark"] .hasebni-v7611-empty-action{background:#172033!important
     wrapped.__hasebniPlainEmptyState=true;
     window.renderAccountList=wrapped;
   }
+})();
+</script>
+
+
+<style id="hasebni-requested-compact-backup-ui-v1">
+  /* Small backup chooser: only the two application choices remain visible. */
+  .hasebni-backup-chooser-card{
+    width:min(82vw,276px)!important;
+    max-width:276px!important;
+    padding:8px!important;
+    gap:5px!important;
+  }
+  .hasebni-backup-choice{
+    min-height:32px!important;
+    padding:5px 8px!important;
+    border-radius:7px!important;
+    font-size:10.5px!important;
+    line-height:1.2!important;
+  }
+
+  /* Compact selected centre; retain the existing palette and button actions. */
+  .hasebni-backup-center-card{
+    width:min(88vw,304px)!important;
+    max-width:304px!important;
+    padding:9px!important;
+    max-height:calc(100dvh - 20px)!important;
+  }
+  .hasebni-backup-center-card h3{
+    margin:0 0 5px!important;
+    font-size:12px!important;
+    line-height:1.2!important;
+  }
+  .hasebni-backup-center-card .hasebni-backup-section-title{
+    margin:4px 0 2px!important;
+    padding:3px 6px!important;
+    font-size:10px!important;
+    line-height:1.15!important;
+  }
+  .hasebni-backup-center-card .hasebni-backup-action{
+    min-height:28px!important;
+    margin:2px 0!important;
+    padding:4px 7px!important;
+    border-radius:6px!important;
+    font-size:10.5px!important;
+    line-height:1.15!important;
+    font-weight:800!important;
+  }
+  .hasebni-shared-google-line{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;
+    gap:2px 6px;
+    margin:4px 1px 3px;
+    padding:2px 1px;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    line-height:1.2;
+  }
+  .hasebni-shared-google-heading{
+    color:#334155;
+    font-size:9.5px;
+    font-weight:800;
+    text-align:right;
+  }
+  .hasebni-shared-google-status{
+    color:#111827;
+    font-size:10px;
+    font-weight:900;
+    overflow-wrap:anywhere;
+    text-align:right;
+  }
+  .hasebni-shared-google-button{
+    grid-column:2;
+    grid-row:1 / span 2;
+    border:0;
+    border-radius:5px;
+    padding:3px 5px;
+    background:transparent;
+    color:var(--primary-dark);
+    font:800 9.5px/1.2 Cairo,Arial,sans-serif;
+    white-space:nowrap;
+    cursor:pointer;
+  }
+
+  /* Plain empty state: no surrounding frame, with one adjacent working plus. */
+  #accountsListContainer .hasebni-empty-account-action{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:5px!important;
+    width:100%!important;
+    min-height:0!important;
+    margin:3px 0!important;
+    padding:0!important;
+    border:0!important;
+    outline:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    color:#111827!important;
+    font-size:12px!important;
+    font-weight:900!important;
+    line-height:1.35!important;
+    text-align:center!important;
+  }
+  #accountsListContainer .hasebni-empty-account-action button{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    flex:0 0 24px!important;
+    width:24px!important;
+    min-width:24px!important;
+    height:24px!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:6px!important;
+    background:var(--primary-dark)!important;
+    color:#FFFFFF!important;
+    font:700 18px/1 Cairo,Arial,sans-serif!important;
+    cursor:pointer!important;
+  }
+
+  /* Compact account form and remove the repeated labels inside the inputs. */
+  #addCustomerModal .modal-card-box{
+    width:min(90vw,340px)!important;
+    max-width:340px!important;
+    padding:11px!important;
+  }
+  #addCustomerModal .modal-card-box h3{
+    margin:0 0 5px!important;
+    font-size:13px!important;
+    line-height:1.2!important;
+  }
+  #addCustomerModal label{
+    margin:4px 0 2px!important;
+    font-size:11.5px!important;
+    line-height:1.2!important;
+  }
+  #addCustomerModal .app-field-input{
+    min-height:32px!important;
+    margin-bottom:4px!important;
+    padding:5px 7px!important;
+    border-radius:6px!important;
+    font-size:11.5px!important;
+  }
+  #addCustomerModal #newCustPicPreview{
+    width:48px!important;
+    height:48px!important;
+  }
+  #addCustomerModal #newCustName::placeholder,
+  #addCustomerModal #newCustPhone::placeholder{
+    color:transparent!important;
+  }
+</style>
+
+<script id="hasebni-requested-functional-fixes-v1">
+(()=> {
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const toast=(message,title)=>{
+    if(typeof window.showAppToast==='function')window.showAppToast(message,title||'تنبيه');
+  };
+
+  // The account category is selected once, inside the existing account form.
+  // Remove the redundant three-button chooser and open the same original form.
+  const typeChooser=$('addAccountTypeChooserModal');
+  if(typeChooser)typeChooser.remove();
+  window.openAddAccountTypeChooser=function(){
+    if(typeof window.openAddCustomerModal==='function'){
+      window.openAddCustomerModal();
+      return;
+    }
+    toast('تعذر فتح نموذج إضافة الحساب.','إضافة حساب');
+  };
+
+  // Mask email addresses in all user-facing account/recovery displays.
+  function maskEmail(value){
+    const email=String(value||'').trim();
+    const at=email.lastIndexOf('@');
+    if(at<=0)return '';
+    const local=email.slice(0,at);
+    const domain=email.slice(at+1);
+    if(!domain)return '';
+    if(local.length===1)return local+'****@'+domain;
+    if(local.length===2)return local[0]+'****'+local[1]+'@'+domain;
+    return local.slice(0,2)+'****'+local.slice(-1)+'@'+domain;
+  }
+  function boundEmail(){
+    try{
+      const saved=String(appData?.settings?.recoveryEmail||'').trim();
+      if(saved)return saved;
+    }catch(_){}
+    try{
+      if(typeof activeGoogleSessionEmail!=='undefined')return String(activeGoogleSessionEmail||'').trim();
+    }catch(_){}
+    return '';
+  }
+  function updateEmailDisplays(){
+    const email=boundEmail();
+    const masked=maskEmail(email);
+    const settingsInput=$('settingRecoveryEmail');
+    if(settingsInput){
+      settingsInput.dataset.hasebniFullEmail=email;
+      settingsInput.value=masked;
+    }
+    const recovery=$('recoveryEmailDisplay');
+    if(recovery)recovery.textContent=masked;
+    ['backupCenterStatusLedger','backupCenterStatusAccounting'].forEach(id=>{
+      const target=$(id);
+      if(target)target.textContent=masked||'غير مربوط';
+    });
+    const erpDrive=$('erpDrawerDriveEmail');
+    if(erpDrive&&email){
+      const visible=String(erpDrive.textContent||'');
+      erpDrive.textContent=visible.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,masked);
+    }
+  }
+
+  window.refreshScopedBackupCenterStatus=function(kind){
+    const target=$(kind==='accounting'?'backupCenterStatusAccounting':'backupCenterStatusLedger');
+    if(target){
+      const email=boundEmail();
+      target.textContent=maskEmail(email)||'غير مربوط';
+    }
+  };
+
+  // Open the shared Google account chooser only when the user asks to link/switch.
+  window.hasebniSwitchSharedGoogleAccount=function(){
+    if(typeof window.requestGoogleAccountAccess!=='function'){
+      toast('تسجيل الدخول إلى Google غير متاح حالياً.','Google');
+      return;
+    }
+    window.requestGoogleAccountAccess(()=>{
+      updateEmailDisplays();
+      window.refreshScopedBackupCenterStatus('ledger');
+      window.refreshScopedBackupCenterStatus('accounting');
+    },true);
+  };
+
+  // The original Google token and account-switch safeguards remain in control.
+  // Refresh the compact masked labels only after its existing callback completes.
+  const originalHandleGoogleToken=window.handleGoogleToken;
+  if(typeof originalHandleGoogleToken==='function'&&!originalHandleGoogleToken.__hasebniMaskedEmail){
+    const wrappedHandleGoogleToken=function(token,callback,forceSelect){
+      const finish=()=>{
+        try{if(typeof callback==='function')callback();}
+        finally{
+          updateEmailDisplays();
+          window.refreshScopedBackupCenterStatus('ledger');
+          window.refreshScopedBackupCenterStatus('accounting');
+        }
+      };
+      return originalHandleGoogleToken.call(this,token,finish,forceSelect);
+    };
+    wrappedHandleGoogleToken.__hasebniMaskedEmail=true;
+    window.handleGoogleToken=wrappedHandleGoogleToken;
+  }
+
+  // Keep the real stored email intact when saving settings; only its display is masked.
+  const originalOpenSettings=window.openSettings;
+  if(typeof originalOpenSettings==='function'&&!originalOpenSettings.__hasebniMaskedEmail){
+    const wrappedOpenSettings=function(){
+      const result=originalOpenSettings.apply(this,arguments);
+      updateEmailDisplays();
+      return result;
+    };
+    wrappedOpenSettings.__hasebniMaskedEmail=true;
+    window.openSettings=wrappedOpenSettings;
+  }
+  const originalSaveSettings=window.saveAppSettings;
+  if(typeof originalSaveSettings==='function'&&!originalSaveSettings.__hasebniMaskedEmail){
+    const wrappedSaveSettings=function(){
+      const input=$('settingRecoveryEmail');
+      const actual=input?(input.dataset.hasebniFullEmail||boundEmail()):'';
+      if(input)input.value=actual;
+      let result;
+      try{result=originalSaveSettings.apply(this,arguments);}
+      finally{
+        if(input){
+          const current=boundEmail()||actual;
+          input.dataset.hasebniFullEmail=current;
+          input.value=maskEmail(current);
+        }
+      }
+      return result;
+    };
+    wrappedSaveSettings.__hasebniMaskedEmail=true;
+    window.saveAppSettings=wrappedSaveSettings;
+  }
+  const originalRecoveryPrompt=window.openRecoveryPrompt;
+  if(typeof originalRecoveryPrompt==='function'&&!originalRecoveryPrompt.__hasebniMaskedEmail){
+    const wrappedRecoveryPrompt=function(){
+      const result=originalRecoveryPrompt.apply(this,arguments);
+      updateEmailDisplays();
+      return result;
+    };
+    wrappedRecoveryPrompt.__hasebniMaskedEmail=true;
+    window.openRecoveryPrompt=wrappedRecoveryPrompt;
+  }
+
+  // Also mask any email displayed in a Google account confirmation/toast,
+  // without changing the underlying account selection or data-binding rules.
+  const emailPattern=/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
+  for(const method of ['showAppToast','showAppConfirm']){
+    const base=window[method];
+    if(typeof base==='function'&&!base.__hasebniMaskedEmail){
+      const wrapped=function(message){
+        const args=Array.from(arguments);
+        if(typeof args[0]==='string')args[0]=args[0].replace(emailPattern,email=>maskEmail(email));
+        return base.apply(this,args);
+      };
+      wrapped.__hasebniMaskedEmail=true;
+      window[method]=wrapped;
+    }
+  }
+
+  // Use a fresh unrestricted Android document picker. The selected File is then
+  // passed to the existing validated JSON/SQLite importer (not the ERP generic picker).
+  function getExternalInput(){
+    let input=$('hasebniScopedExternalBackupInput');
+    if(!input){
+      input=document.createElement('input');
+      input.type='file';
+      input.id='hasebniScopedExternalBackupInput';
+      input.accept='*/*';
+      input.style.display='none';
+      document.body.appendChild(input);
+      input.addEventListener('change',handleExternalBackupSelection);
+    }
+    return input;
+  }
+  function handleExternalBackupSelection(){
+    const input=$('hasebniScopedExternalBackupInput');
+    const file=input&&input.files&&input.files[0];
+    const expected=input&&input.dataset.expectedKind;
+    if(!file||!['ledger','accounting'].includes(expected))return;
+    const name=String(file.name||'').toLowerCase();
+    const event={target:{files:[file],value:'',dataset:{expectedKind:expected}}};
+
+    if(/\.json$/i.test(name)){
+      if(typeof window.importBackupFile!=='function'){
+        toast('استيراد ملفات النسخ غير متاح في هذه النسخة.','استيراد');
+        return;
+      }
+      window.importBackupFile(event);
+      return;
+    }
+
+    if(/\.(db|sqlite|sqlite3)$/i.test(name)){
+      if(expected!=='ledger'){
+        toast('ملفات قواعد البيانات الخارجية تُستورد من مركز نسخ حاسبني فقط.','نوع ملف غير مدعوم');
+        return;
+      }
+      if(typeof window.openExternalImportModal!=='function'||
+         typeof window.handleExternalImportFile!=='function'){
+        toast('أداة فحص قاعدة البيانات غير متاحة في هذه النسخة.','استيراد');
+        return;
+      }
+      window.openExternalImportModal();
+      window.handleExternalImportFile({target:{files:[file],value:''}});
+      return;
+    }
+
+    toast('اختر نسخة JSON أو قاعدة SQLite بصيغة DB أو SQLITE.','نوع ملف غير مدعوم');
+  }
+  window.openScopedExternalImportPicker=function(kind){
+    if(!['ledger','accounting'].includes(kind))return;
+    const input=getExternalInput();
+    input.value='';
+    input.accept='*/*';
+    input.dataset.expectedKind=kind;
+    input.click();
+  };
+
+  // Email masking is applied after the original settings/recovery functions run.
+  updateEmailDisplays();
+  window.refreshScopedBackupCenterStatus('ledger');
+  window.refreshScopedBackupCenterStatus('accounting');
+
+  // Do not alter the main Settings menu. The requested ERP-only entries
+  // (external data import, Mohaseb Soft import and duplicate settings) are
+  // already absent from the current ERP drawer markup.
 })();
 </script>
