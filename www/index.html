@@ -73,7 +73,7 @@
       window.location.replace('hasebni://oauth' + payload);
     })();
     </script>
-    <title>حاسبني | المنظومة المالية للمتاجر</title>
+    <title>حاسبني</title>
 <meta name="hasebni-release" content="2026-12-09-v7.5-integrated-source-ledger-and-finance">
     <script>(()=>{const c=document.currentScript,s=document.createElement("script");for(const a of c.attributes)s.setAttribute(a.name,a.value);s.text=new TextDecoder("utf-8").decode(Uint8Array.from(atob("KGZ1bmN0aW9uKCl7dHJ5e3ZhciBvPWRvY3VtZW50LmRvY3VtZW50RWxlbWVudCxpPWxvY2FsU3RvcmFnZS5nZXRJdGVtKCJoYXNlYm5pX3RoZW1lIil8fCJsaWdodCIsZj1pPT09ImRhcmsifHxpPT09ImF1dG8iJiZ3aW5kb3cubWF0Y2hNZWRpYSYmbWF0Y2hNZWRpYSgiKHByZWZlcnMtY29sb3Itc2NoZW1lOiBkYXJrKSIpLm1hdGNoZXM7ZiYmby5zZXRBdHRyaWJ1dGUoImRhdGEtdGhlbWUiLCJkYXJrIik7dmFyIGM9bG9jYWxTdG9yYWdlLmdldEl0ZW0oImhhc2VibmlfbWFzdGVyX3N0b3JlX2RiX3NhZmUiKSxhPSExO3RyeXt2YXIgZD1KU09OLnBhcnNlKGxvY2FsU3RvcmFnZS5nZXRJdGVtKCJoYXNlYm5pX2Zhc3RfbG9ja19tZXRhIil8fCJudWxsIik7ZCYmZC5oYXNQaW4mJihhPSEwKX1jYXRjaHt9aWYoIWEmJmMpe3ZhciBuPUpTT04ucGFyc2UoYykscz1uJiZuLnNldHRpbmdzJiYobi5zZXR0aW5ncy5oYXNQaW58fChuLnNldHRpbmdzLnNlY3VyaXR5UGluSGFzaCYmbi5zZXR0aW5ncy5zZWN1cml0eVBpblNhbHQpfHwobi5zZXR0aW5ncy5zZWN1cml0eVBpbiYmU3RyaW5nKG4uc2V0dGluZ3Muc2VjdXJpdHlQaW4pLmxlbmd0aD09PTYpKTtzJiYoYT0hMCl9YSYmIXNlc3Npb25TdG9yYWdlLmdldEl0ZW0oImhhc2VibmlfdW5sb2NrZWQiKSYmby5jbGFzc0xpc3QuYWRkKCJsb2NrZWQtYm9vdCIpO3ZhciB1PWZ1bmN0aW9uKGUpe3ZhciByPWUudGFyZ2V0LGw9ciYmKHIudGFnTmFtZT09PSJJTlBVVCJ8fHIudGFnTmFtZT09PSJURVhUQVJFQSJ8fHIuaXNDb250ZW50RWRpdGFibGUpO2lmKGUudHlwZT09PSJjb250ZXh0bWVudSIpcmV0dXJuIGw/dm9pZCAwOihlLnByZXZlbnREZWZhdWx0KCksITEpO3ZhciB0PShlLmtleXx8IiIpLnRvVXBwZXJDYXNlKCksbT1lLmN0cmxLZXl8fGUubWV0YUtleTtpZihlLmtleUNvZGU9PT0xMjN8fHQ9PT0iRjEyInx8bSYmZS5zaGlmdEtleSYmKHQ9PT0iSSJ8fHQ9PT0iSiJ8fHQ9PT0iQyJ8fHQ9PT0iSyIpfHxtJiYodD09PSJVInx8dD09PSJTIiYmIWwpKXJldHVybiBlLnByZXZlbnREZWZhdWx0KCksZS5zdG9wUHJvcGFnYXRpb24oKSwhMX07ZG9jdW1lbnQuYWRkRXZlbnRMaXN0ZW5lcigiY29udGV4dG1lbnUiLHUsITApLGRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoImtleWRvd24iLHUsITApLHNldEludGVydmFsKGZ1bmN0aW9uKCl7dHJ5eyh3aW5kb3cub3V0ZXJXaWR0aC13aW5kb3cuaW5uZXJXaWR0aD4yMTB8fHdpbmRvdy5vdXRlckhlaWdodC13aW5kb3cuaW5uZXJIZWlnaHQ+MjEwKSYmY29uc29sZS5jbGVhcigpfWNhdGNoe319LDI1MDApfWNhdGNoe319KSgpOw=="),c=>c.charCodeAt(0)));c.replaceWith(s)})();</script>
 
@@ -453,7 +453,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
         <div class="modal-card-box">
             <h3>استعادة رمز الأمان</h3>
             <p class="modal-desc-black" style="font-size:13px;line-height:1.55;">
-                سيتم إرسال رمز PIN الحالي إلى بريد الاستعادة المرتبط بحسابك.
+                سنرسل رمز PIN إلى بريد الاستعادة.
                 <br><strong id="recoveryEmailDisplay" style="color:var(--primary-dark);font-size:14px;"></strong>
             </p>
             <button class="btn-modal-action" id="btnDispatchPin" style="background:var(--primary-dark);color:#FFF;" onclick="dispatchPinToRegisteredEmail()">إرسال الرمز إلى البريد الآن 📨</button>
@@ -465,7 +465,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
     <div class="app-popup-modal" id="nameDisambiguationModal">
         <div class="modal-card-box">
             <h3>🔍 تم العثور على أكثر من حساب</h3>
-            <p class="modal-desc-black">اختر الحساب المطلوب لتسجيل العملية له:</p>
+            <p class="modal-desc-black">اختر الحساب الذي ستُسجّل عليه العملية:</p>
             <div id="duplicateCandidatesList" style="max-height: 220px; overflow-y: auto;"></div>
             <button class="btn-modal-action" style="background: #E2E8F0; color: #000; margin-top: 8px;" onclick="closeModal('nameDisambiguationModal')">إلغاء</button>
         </div>
@@ -496,7 +496,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
     <aside class="side-drawer-box" id="sideDrawer">
         <div class="drawer-header">
             <img id="drawerShopLogo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23990024'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z'/%3E%3C/svg%3E" class="drawer-shop-avatar-large" onclick="openSettings()">
-            <h2 id="drawerShopName">متجري المالي</h2>
+            <h2 id="drawerShopName">متجري</h2>
             <p id="drawerShopPhone">هاتف المتجر</p>
             <p id="drawerShopEmail" style="display:none;"></p>
         </div>
@@ -552,7 +552,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
         </div>
 
         <div class="header-center-box" onclick="openSettings()">
-            <div class="header-title-txt" id="headerShopName">متجري المالي</div>
+            <div class="header-title-txt" id="headerShopName">متجري</div>
             <div class="header-sub-hasbni">تطبيق حاسبني</div>
         </div>
 
@@ -578,7 +578,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
     </div>
 
     <div class="stale-alert-banner" id="staleAlertBanner" onclick="filterStaleAccountsDirect()">
-        <span>⚠️ تنبيه مالي: لديك <strong id="staleCountDisplay">0</strong> حسابات راكدة (+14 يوم)! اضغط لعرضها.</span>
+        <span>⚠️ تنبيه مالي: لديك <strong id="staleCountDisplay">0</strong> حسابات راكدة (+14 يوم)! عرض الحسابات.</span>
         <span>‹</span>
     </div>
 
@@ -680,11 +680,11 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
         </div>
 
         <div id="ledgerMoreMenu" class="ledger-more-menu" onclick="event.stopPropagation()">
-            <button type="button" onclick="hideLedgerMoreMenu(); toggleLedgerSearch(true)">🔍 بحث متقدم في الحركات</button>
-            <button type="button" onclick="hideLedgerMoreMenu(); openLedgerProfileModal()">👤 بطاقة الحساب وتعدد العملات</button>
-            <button type="button" onclick="hideLedgerMoreMenu(); openEditCustomerInfoModal()">✏️ تعديل الاسم والهاتف</button>
+            <button type="button" onclick="hideLedgerMoreMenu(); toggleLedgerSearch(true)">🔍 بحث الحركات</button>
+            <button type="button" onclick="hideLedgerMoreMenu(); openLedgerProfileModal()">👤 بطاقة الحساب</button>
+            <button type="button" onclick="hideLedgerMoreMenu(); openEditCustomerInfoModal()">✏️ تعديل الحساب</button>
             <button type="button" onclick="hideLedgerMoreMenu(); openAccountTransferModal()">⇆ تحويل من حساب إلى حساب</button>
-            <button type="button" onclick="hideLedgerMoreMenu(); sendWhatsAppReminderWithTone()">💬 إرسال رسالة واتساب (تذكير)</button>
+            <button type="button" onclick="hideLedgerMoreMenu(); sendWhatsAppReminderWithTone()">💬 تذكير واتساب</button>
             <button type="button" onclick="hideLedgerMoreMenu(); openPrintPdfFilterModal()">🖨️ طباعة / PDF / إكسل</button>
             <button type="button" onclick="hideLedgerMoreMenu(); consolidateAndCloseAccount()">🔒 إغلاق وتدوير الرصيد</button>
             <button type="button" onclick="hideLedgerMoreMenu(); openArchivedTransactionsModal()">🗂️ الحركات المدورة والأرشيف</button>
@@ -723,7 +723,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
                 <button type="button" class="ledger-bottom-voice-btn" onclick="openVoiceModal(currentActiveCustId)" title="إضافة بالإملاء الصوتي" aria-label="إضافة بالإملاء الصوتي"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#FFFFFF" stroke="#FFFFFF"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3M8.5 22h7"/></svg></button>
             </div>
 
-            <div class="customer-balance-banner" onclick="openLedgerProfileModal()" title="تفاصيل الأرصدة">
+            <div class="customer-balance-banner" onclick="openLedgerProfileModal()" title="الأرصدة">
                 <div style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                     <span id="currentCustStatusTag" style="font-size:13px; font-weight:900; color:#FDE047;"></span>
                     <span class="balance-number-huge" id="currentCustBalanceDisplay">0</span>
@@ -803,7 +803,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
     <!-- نافذة تعديل بيانات العميل -->
     <div class="app-popup-modal" id="editCustomerInfoModal">
         <div class="modal-card-box">
-            <h3>✏️ تعديل بيانات الحساب</h3>
+            <h3>✏️ تعديل الحساب</h3>
             <label style="font-size: 12.5px; font-weight: 900;">الاسم (حتى 4 كلمات):</label>
             <input type="text" class="app-field-input" id="editCustNameInput" placeholder="الاسم من كلمة إلى 4 كلمات">
 
@@ -915,7 +915,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
 
             <label id="txNotifyRow" style="display:none; align-items:center; justify-content:center; gap:7px; font-size:12px; font-weight:900; margin:2px 0 8px; color:#0F172A;">
                 <input type="checkbox" id="txNotifyCheck" style="width:16px; height:16px; accent-color:var(--primary-dark);">
-                <span id="txNotifyLabel">📨 إرسال إشعار للعميل بعد الحفظ</span>
+                <span id="txNotifyLabel">📨 إشعار العميل</span>
             </label>
 
             <div class="direct-save-btn-row">
@@ -1003,10 +1003,10 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
         </div>
     </div>
 
-    <!-- نافذة المساعد الصوتي المالي الذكي (مع إرشادات لسان الدكان بحمود العشاري ومحمد) -->
+    <!-- نافذة المساعد الصوتي (مع إرشادات لسان الدكان بحمود العشاري ومحمد) -->
     <div class="app-popup-modal" id="voiceModal">
         <div class="modal-card-box" style="text-align: center;">
-            <h3 id="voiceModalTitle">🎙️ المساعد الصوتي المالي الذكي</h3>
+            <h3 id="voiceModalTitle">🎙️ المساعد الصوتي</h3>
             <p id="voiceHint" style="font-size: 13px; color: #000000; font-weight: 900; margin-bottom: 8px; line-height: 1.7;">
                 <span id="voiceExamples" style="color: #1E293B; font-size: 12px; font-weight: 800;">
                     • «وصل لعبده 500 رز، ثم 200 سكر»<br>
@@ -1020,7 +1020,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
                     <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
                 </svg>
             </div>
-            <div id="voiceStatusMsg" style="font-size: 13.5px; font-weight: 900; color: #000000; min-height: 22px;">اضغط على المايك للتحدث</div>
+            <div id="voiceStatusMsg" style="font-size: 13.5px; font-weight: 900; color: #000000; min-height: 22px;">اضغط للتحدث</div>
 
             <div class="voice-input-wrap" style="background: #FFFFFF; border: 2px solid var(--border-soft); border-radius: 10px; padding: 10px; margin-top: 12px; text-align: right;">
                 <textarea class="app-field-input" id="voiceSpokenInput" rows="6" maxlength="50000" placeholder="أدخل العمليات والمبالغ هنا..." style="margin-bottom:0;min-height:135px;resize:vertical;line-height:1.8;white-space:pre-wrap"></textarea>
@@ -1052,19 +1052,19 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
             
             <div style="background: transparent; border: 0; padding: 0; border-radius: 0; margin-bottom: 12px; font-size: 13px; font-weight: 900;">
                 <div id="vaultAccountStatusDetails" class="hasebni-vault-account-meta">
-                    <strong>الحساب المربوط (الدفتر + المالية):</strong>
-                    <div id="driveAccountDisplay" style="color: var(--primary-dark); font-size: 14px; margin-top: 3px; display:block;">غير مربوط بعد — اختر حساب Google</div>
-                    <div style="margin-top: 5px; color: #000000;"><strong>آخر نسخة:</strong> <span id="vaultLastSyncTimeText">لا توجد بعد</span></div>
+                    <strong>حساب Google:</strong>
+                    <div id="driveAccountDisplay" style="color: var(--primary-dark); font-size: 14px; margin-top: 3px; display:block;">غير مربوط</div>
+                    <div style="margin-top: 5px; color: #000000;"><strong>آخر نسخة:</strong> <span id="vaultLastSyncTimeText">لا توجد نسخة بعد</span></div>
                 </div>
-                <button type="button" class="btn-modal-action" style="background: #FFFFFF; color: var(--primary-dark); border: 1.5px solid var(--primary-dark); margin-top: 0; padding: 8px 10px; font-size: 12px;" onclick="requestGoogleAccountAccess(() => { if(typeof updateVaultDisplayTime==='function') updateVaultDisplayTime(); if(typeof erpUpdateHomeHeaderAndAlerts==='function') erpUpdateHomeHeaderAndAlerts(); }, true)">ربط / تبديل حساب</button>
+                <button type="button" class="btn-modal-action" style="background: #FFFFFF; color: var(--primary-dark); border: 1.5px solid var(--primary-dark); margin-top: 0; padding: 8px 10px; font-size: 12px;" onclick="requestGoogleAccountAccess(() => { if(typeof updateVaultDisplayTime==='function') updateVaultDisplayTime(); if(typeof erpUpdateHomeHeaderAndAlerts==='function') erpUpdateHomeHeaderAndAlerts(); }, true)">ربط / تبديل الحساب</button>
             </div>
 
             <button class="btn-modal-action" style="background: var(--primary-dark); color: #FFF;" onclick="syncToGoogleDriveNow(false,'ledger')">☁️ رفع نسخة حاسبني</button><button class="btn-modal-action" style="background:#0F766E;color:#FFF;margin-top:8px" onclick="syncToGoogleDriveNow(false,'accounting')">☁️ رفع نسخة حاسبني المحاسبي</button>
             <button class="btn-modal-action" style="background: #0284C7; color: #FFF;" onclick="restoreLatestFromDriveNow('ledger')">استعادة نسخة حاسبني</button><button class="btn-modal-action" style="background: #0F766E; color: #FFF; margin-top:8px" onclick="restoreLatestFromDriveNow('accounting')">استعادة نسخة حاسبني المحاسبي</button>
-            <div style="font-size:11px;line-height:1.7;color:#334155;margin:5px 0 9px">معاينة البيانات قبل الاستعادة.</div>
+            <div style="font-size:11px;line-height:1.7;color:#334155;margin:5px 0 9px">مراجعة البيانات.</div>
             <div style="margin:12px 0 6px;padding:9px 11px;border-radius:10px;background:#F0FDF4;color:#166534;font-weight:900;font-size:12px;">📱 النسخ المحلية</div>
-            <button class="btn-modal-action" style="background:#059669;color:#FFF;" onclick="saveDeviceLocalBackupInstant()">حفظ نسخة محلية الآن</button>
-            <button class="btn-modal-action" style="background:#E0F2FE;color:#075985;border:1px solid #7DD3FC;margin-top:7px;" onclick="restoreDeviceLocalBackupAuto()">استعادة نسخة محلية</button>
+            <button class="btn-modal-action" style="background:#059669;color:#FFF;" onclick="saveDeviceLocalBackupInstant()">حفظ نسخة</button>
+            <button class="btn-modal-action" style="background:#E0F2FE;color:#075985;border:1px solid #7DD3FC;margin-top:7px;" onclick="restoreDeviceLocalBackupAuto()">استعادة نسخة</button>
 
             <div id="rollbackActionArea" style="display: none; margin-top: 6px;">
                 <button class="btn-modal-action" style="background: var(--warning); color: #FFF;" onclick="executeRollbackPrevious()">↩️ تراجع عن الاستعادة</button>
@@ -1078,7 +1078,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
             <button class="btn-modal-action" style="background: #FFFFFF; color: #000; border: 2px solid var(--border-soft); margin-top: 10px;" onclick="downloadBackupFileJSON('ledger')">💾 تنزيل نسخة حاسبني</button><button class="btn-modal-action" style="background:#FFFFFF;color:#0F766E;border:2px solid #0F766E;margin-top:8px" onclick="downloadBackupFileJSON('accounting')">💾 تنزيل نسخة حاسبني المحاسبي</button>
             <button class="btn-modal-action" style="background: #FFFFFF; color: #000; border: 2px solid var(--border-soft); margin-top: 10px;" onclick="document.getElementById('inputImportBackup').click()">📂 استيراد نسخة</button>
             <input type="file" id="inputImportBackup" accept=".json,application/json" style="display:none" onchange="importBackupFile(event)">
-            <button id="vaultUndoImportButton" type="button" class="btn-modal-action" style="display:none;background:#FFF7ED;color:#9A3412;border:1.5px solid #FDBA74;margin-top:8px" onclick="window.hasebniUndoLastImport && window.hasebniUndoLastImport()">↶ تراجع عن آخر استيراد</button>
+            <button id="vaultUndoImportButton" type="button" class="btn-modal-action" style="display:none;background:#FFF7ED;color:#9A3412;border:1.5px solid #FDBA74;margin-top:8px" onclick="window.hasebniUndoLastImport && window.hasebniUndoLastImport()">↶ تراجع عن الاستيراد</button>
             <button class="btn-modal-action" style="background: #F0FDF4; color: #166534; border:2px solid #86EFAC; margin-top: 8px;" onclick="openExternalImportModal()">📥 استيراد من تطبيق آخر</button>
             <button class="btn-modal-action" style="background: #E2E8F0; color: #000; margin-top: 8px;" onclick="popNav()">إلغاء</button>
         </div>
@@ -1092,7 +1092,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
             <input type="file" id="externalImportFile" class="app-field-input" accept=".csv,.txt,.json,.db,.sqlite,.sqlite3,text/csv,application/json,application/octet-stream" onchange="handleExternalImportFile(event)">
             <div id="externalImportMappingBox" style="display:none; margin-top:8px;">
                 <div id="externalImportSqliteBox" style="display:none;margin-bottom:10px;padding:9px;border:1px solid #CBD5E1;border-radius:9px;background:#F8FAFC;">
-                    <label style="font-size:12px;font-weight:900;display:block;margin-bottom:5px;">جدول قاعدة البيانات المراد استيراده</label>
+                    <label style="font-size:12px;font-weight:900;display:block;margin-bottom:5px;">جدول الاستيراد</label>
                     <select id="externalImportSqliteSource" class="app-field-input" onchange="selectExternalImportSqliteSource(this.value)"></select>
                     <div id="externalImportSqliteInfo" style="font-size:11px;line-height:1.6;color:#1E293B;font-weight:800;"></div>
                     <div style="font-size:10.5px;line-height:1.7;color:#1E293B;font-weight:800;margin-top:5px;">تتم قراءة ملف DB داخل التطبيق على جهازك، ولا يُرفع ملف قاعدة البيانات إلى خادم حاسبني. يحتاج تحميل محرك SQLite أول مرة إلى اتصال بالإنترنت. الحد الأقصى للملف 50 MB.</div>
@@ -1114,7 +1114,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
                 <select id="externalImportMapDate" class="app-field-input"></select>
                 <div style="font-size:12px;font-weight:900;margin:7px 0;">معاينة أول خمسة صفوف:</div>
                 <div id="externalImportPreview" style="max-height:150px;overflow:auto;border:1px solid var(--border-soft);border-radius:8px;padding:7px;font-size:11px;"></div>
-                <button class="btn-modal-action" style="background:var(--primary-dark);color:#FFF;" onclick="executeExternalImport()">دمج البيانات في حاسبني</button>
+                <button class="btn-modal-action" style="background:var(--primary-dark);color:#FFF;" onclick="executeExternalImport()">استيراد البيانات</button>
             </div>
             <button class="btn-modal-action" style="background:#E2E8F0;color:#000;" onclick="popNav()">إغلاق</button>
         </div>
@@ -1147,7 +1147,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
                 <label style="font-size: 12.5px; font-weight: 900; color: var(--primary-dark);">حساب Google</label>
                 <input type="email" class="app-field-input" id="settingRecoveryEmail" readonly style="background:#FFF;">
                 <!-- زر ربط وتغيير الحساب يمرر true لإظهار كافة الإيميلات -->
-                <button type="button" class="btn-modal-action" style="background:#0284C7; color:#FFF; padding:8px; font-size:12.5px;" onclick="requestGoogleAccountAccess(null, true)">ربط / تبديل حساب</button>
+                <button type="button" class="btn-modal-action" style="background:#0284C7; color:#FFF; padding:8px; font-size:12.5px;" onclick="requestGoogleAccountAccess(null, true)">ربط / تبديل الحساب</button>
             </div>
 
             <label style="font-size: 12.5px !important; font-weight: 900; line-height:1.25;">رمز القفل (6 أرقام)</label>
@@ -1308,7 +1308,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
                 <div class="quote-total-line"><span>رسوم التوصيل</span><span id="quoteDeliveryDisplay">0</span></div>
                 <div class="quote-total-line" style="border-top:1px solid #CBD5E1;color:var(--primary-dark);font-size:16px;"><span>الإجمالي النهائي</span><span id="quoteGrandTotalDisplay">0</span></div>
             </div>
-            <label style="font-size:12px;font-weight:900;">ملاحظات إضافية (اختياري)</label>
+            <label style="font-size:12px;font-weight:900;">ملاحظات</label>
             <textarea id="quoteNotes" class="app-field-input" rows="2" placeholder="أدخل الملاحظات عند الحاجة فقط..."></textarea>
             <label style="font-size:12px;font-weight:900;">الشروط والأحكام (اختياري)</label>
             <textarea id="quoteTerms" class="app-field-input" rows="3" placeholder="تظهر في العرض فقط عند كتابة شروط..."></textarea>
@@ -1648,7 +1648,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
               <a class="erp-fb-btn" href="https://www.facebook.com/profile.php?id=100014427666412" target="_blank" rel="noopener noreferrer" title="صفحة فيسبوك" aria-label="فيسبوك">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
               </a>
-              <button type="button" class="erp-ms-guide-btn" onclick="erpOpenDailySummaryFromBar()" title="تقرير إغلاق اليومية" aria-label="ملخص اليومية">
+              <button type="button" class="erp-ms-guide-btn" onclick="erpOpenDailySummaryFromBar()" title="إغلاق اليومية" aria-label="ملخص اليومية">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
               </button>
             </div>
@@ -1750,7 +1750,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
               <div class="erp-field" style="grid-column:1/-1"><label>الوحدة</label><input id="erpInvUnit" list="erpUnitOptions" placeholder="حبة / باكت / كرتون" onchange="erpUpdateInvoiceUnitPrice()"><datalist id="erpUnitOptions"></datalist></div>
             </div>
             <details class="erp-optional-fields" style="margin-top:6px">
-              <summary>تفاصيل إضافية (اختياري)</summary>
+              <summary>تفاصيل</summary>
               <div class="erp-grid" style="margin-top:6px">
                 <div class="erp-field"><label>التفاصيل</label><input id="erpInvDetails"></div>
                 <div class="erp-field"><label>المواصفات</label><input id="erpInvSpecs"></div>
@@ -1758,7 +1758,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
               </div>
             </details>
             <div class="erp-actions"><button class="erp-btn" onclick="erpAddInvoiceLine()">＋ إضافة الصنف</button><button class="erp-btn light" onclick="erpStartNewInvoice()">مسح / جديد</button></div>
-            <div class="erp-table-wrap"><table class="erp-table"><thead><tr><th>الصنف</th><th>الوحدة</th><th>العدد</th><th>التفاصيل</th><th>المواصفات</th><th>ملاحظات</th><th>السعر</th><th>الإجمالي</th><th>حذف</th></tr></thead><tbody id="erpInvoiceLines"><tr><td colspan="9">أضف صنفاً للبدء.</td></tr></tbody></table></div>
+            <div class="erp-table-wrap"><table class="erp-table"><thead><tr><th>الصنف</th><th>الوحدة</th><th>العدد</th><th>التفاصيل</th><th>المواصفات</th><th>ملاحظات</th><th>السعر</th><th>الإجمالي</th><th>حذف</th></tr></thead><tbody id="erpInvoiceLines"><tr><td colspan="9">لا توجد أصناف بعد.</td></tr></tbody></table></div>
           </div>
           <div class="erp-card erp-inv-section">
             <details class="erp-optional-fields">
@@ -1961,7 +1961,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
           <div style="padding:8px 9px 14px;">
             <div class="erp-reports-grid" id="erpExtraReportsGrid"></div>
             <div class="erp-card" id="erpChartsCanvasCard" style="margin-top:10px;">
-              <h3 style="font-size:13px!important;">التحليل البياني والاتجاهات المالية</h3>
+              <h3 style="font-size:13px!important;">التحليل المالي</h3>
               <div class="erp-grid">
                 <div class="erp-field"><label>نوع الحركة</label><select id="erpChartMovement" onchange="erpRenderChart()"><option value="all">الكل</option><option value="in">وارد / دائن</option><option value="out">صادر / مدين</option></select></div>
                 <div class="erp-field"><label>الحساب</label><select id="erpChartAccount" onchange="erpRenderChart()"><option value="all">الجميع</option><option value="cash">الصندوق</option><option value="accounts">العملاء</option></select></div>
@@ -2002,7 +2002,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
 
           <div class="erp-form-sheet" id="erpWhOpFormSheet" onclick="if(event.target===this)erpCloseAllFormSheets()">
             <div class="erp-form-sheet-card">
-              <div class="erp-sheet-head"><h3 id="erpWhOpSheetTitle">تنفيذ عملية مخزنية</h3><button type="button" class="erp-sheet-close" onclick="if(typeof erpCloseAllFormSheets==='function')erpCloseAllFormSheets()">إغلاق</button></div>
+              <div class="erp-sheet-head"><h3 id="erpWhOpSheetTitle">عملية مخزنية</h3><button type="button" class="erp-sheet-close" onclick="if(typeof erpCloseAllFormSheets==='function')erpCloseAllFormSheets()">إغلاق</button></div>
               <div id="erpWhOpFormBox">
                 <div class="erp-grid">
                   <div class="erp-field"><label>نوع العملية</label><select id="erpWhOpType" onchange="erpSetWhOpMode(this.value)"><option value="issue">صرف مخزني</option><option value="supply">توريد مخزني</option><option value="transfer">تحويل مخزني</option><option value="adjust">تسوية مخزنية</option></select></div>
@@ -2161,7 +2161,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
 
           <div class="erp-form-sheet" id="erpConvFormSheet" onclick="if(event.target===this)erpCloseAllFormSheets()">
             <div class="erp-form-sheet-card">
-              <div class="erp-sheet-head"><h3>محوّل العملات الفوري</h3><button type="button" class="erp-sheet-close" onclick="if(typeof erpCloseAllFormSheets==='function')erpCloseAllFormSheets()">إغلاق</button></div>
+              <div class="erp-sheet-head"><h3>تحويل العملات</h3><button type="button" class="erp-sheet-close" onclick="if(typeof erpCloseAllFormSheets==='function')erpCloseAllFormSheets()">إغلاق</button></div>
               <div class="erp-grid">
                 <div class="erp-field" style="grid-column:1/-1"><label>المبلغ</label><input id="erpConvAmount" type="number" step="0.01" value="100" oninput="erpRunCurrencyConverter()"></div>
                 <div class="erp-field"><label>من</label><select id="erpConvFrom" onchange="erpRunCurrencyConverter()"><option value="USD">دولار</option><option value="SAR">سعودي</option><option value="YER">يمني</option></select></div>
@@ -2298,7 +2298,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
     <!-- نافذة التنبيهات والملخص المالي -->
     <div class="app-popup-modal" id="erpAlertsModal" style="display:none;z-index:46500;">
       <div class="modal-card-box" style="max-width:460px;border:2px solid var(--primary-dark);">
-        <h3>🔔 الملخص والتنبيهات المالية</h3>
+        <h3>🔔 الملخص والتنبيهات</h3>
         <div class="erp-insights-strip" id="erpSmartInsightsStrip" style="border-radius:9px;margin-bottom:10px;border:1px solid #FECDD3;">
           <div class="erp-insight-box"><small>صافي صندوق اليوم</small><strong id="erpInsightTodayNet">0</strong></div>
           <div class="erp-insight-box"><small>الأصناف / الفواتير</small><strong id="erpInsightProdInv">0 / 0</strong></div>
@@ -2312,8 +2312,8 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
     <!-- نافذة حول البرنامج -->
     <div class="app-popup-modal" id="erpAboutModal" style="display:none;z-index:46500;">
       <div class="modal-card-box" style="max-width:420px;text-align:center;border:2px solid var(--primary-dark);">
-        <h3 style="color:var(--primary-dark);">ℹ️ حاسبني المحاسبي المتكامل</h3>
-        <p style="font-size:12.5px;line-height:1.9;color:#0F172A;margin:10px 0;">نظام متكامل يجمع بساطة دفتر الحسابات وقوة الإدارة المالية والمخزنية: المبيعات، المشتريات، المخازن، القيود المحاسبية، ميزان المراجعة، قائمة الدخل والمركز المالي — مع حفظ آمن في المتجر وGoogle Drive.</p>
+        <h3 style="color:var(--primary-dark);">ℹ️ حاسبني المحاسبي</h3>
+        <p style="font-size:12.5px;line-height:1.9;color:#0F172A;margin:10px 0;">إدارة المبيعات والمشتريات والمخزون والحسابات</p>
         <div class="erp-actions" style="justify-content:center;">
           <button type="button" class="erp-btn" onclick="openWhatsApp('967714344106','مرحباً، أحتاج دعماً في حاسبني المحاسبي')">💬 واتساب الدعم</button>
           <a class="erp-btn blue" href="https://www.facebook.com/profile.php?id=100014427666412" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">📘 فيسبوك</a>
@@ -2322,10 +2322,10 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
       </div>
     </div>
 
-    <!-- نافذة مؤشرات الربح والذكاء التجاري -->
+    <!-- نافذة مؤشرات الربح -->
     <div class="app-popup-modal" id="erpValuePlusModal" style="display:none;z-index:46500;">
       <div class="modal-card-box" style="max-width:460px;border:2px solid var(--primary-dark);">
-        <h3 style="color:var(--primary-dark);">📈 مؤشرات الربح والذكاء التجاري</h3>
+        <h3 style="color:var(--primary-dark);">📈 مؤشرات الربح</h3>
         <div id="erpValuePlusBody" class="erp-list"></div>
         <div class="erp-actions">
           <button type="button" class="erp-btn" onclick="closeModal('erpValuePlusModal');erpShowTab('income')">قائمة الدخل</button>
@@ -2338,7 +2338,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
     <div class="app-popup-modal" id="erpUnitDialog" style="display:none;z-index:41000;">
       <div class="modal-card-box" style="max-width:420px;border:2px solid var(--primary-dark)">
         <h3>وحدات الصنف الفرعية</h3><div id="erpUnitProductName" class="erp-note"></div>
-        <div class="erp-grid"><div class="erp-field"><label>اسم الوحدة (حبة / باكت / كرتون / عروسة / درزن)</label><input id="erpUnitName" placeholder="اسم الوحدة"></div><div class="erp-field"><label>كم وحدة أساسية تحتوي؟</label><input id="erpUnitFactor" type="number" min="0.0001" step="0.0001" value="1"></div><div class="erp-field" style="grid-column:1/-1"><label>رقم الوحدة (اختياري)</label><input id="erpUnitBarcode" placeholder="رقم الباكت أو الكرتون"></div></div>
+        <div class="erp-grid"><div class="erp-field"><label>اسم الوحدة (حبة / باكت / كرتون / عروسة / درزن)</label><input id="erpUnitName" placeholder="اسم الوحدة"></div><div class="erp-field"><label>كم وحدة أساسية تحتوي؟</label><input id="erpUnitFactor" type="number" min="0.0001" step="0.0001" value="1"></div><div class="erp-field" style="grid-column:1/-1"><label>رقم الوحدة</label><input id="erpUnitBarcode" placeholder="رقم الباكت أو الكرتون"></div></div>
         <div id="erpUnitList" class="erp-list" style="margin-top:8px"></div>
         <div class="erp-actions"><button class="erp-btn" onclick="erpSaveUnit()">إضافة الوحدة</button><button class="erp-btn light" onclick="closeModal('erpUnitDialog')">إغلاق</button></div>
       </div>
@@ -2367,16 +2367,16 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
 <!-- 🛑🛑🛑🛑🛑  08 — مركز فواتير البيع والطباعة  🛑🛑🛑🛑🛑 -->
 <div class="app-popup-modal" id="salesInvoiceCenterModal">
   <div class="modal-card-box si-center-card">
-    <div class="si-head"><div><span class="si-eyebrow">إدارة المبيعات</span><h3>فواتير البيع</h3><p>سجل الفواتير النقدية والآجلة بتصميم موحد والطباعة.</p></div><button class="si-close" type="button" onclick="closeModal('salesInvoiceCenterModal')">×</button></div>
+    <div class="si-head"><div><span class="si-eyebrow">المبيعات</span><h3>فواتير البيع</h3><p>سجل الفواتير.</p></div><button class="si-close" type="button" onclick="closeModal('salesInvoiceCenterModal')">×</button></div>
     <button class="btn-modal-action si-primary" type="button" onclick="openSalesInvoiceEditor()">＋ إنشاء فاتورة بيع جديدة</button>
     <div class="si-list-tools"><input id="salesInvoiceSearch" class="app-field-input" type="search" placeholder="ابحث برقم الفاتورة أو اسم العميل..." oninput="renderSalesInvoiceList()"><select id="salesInvoiceFilter" class="app-field-input" onchange="renderSalesInvoiceList()"><option value="all">كل الفواتير</option><option value="cash">نقدي</option><option value="credit">آجل</option></select></div>
-    <div id="salesInvoiceList" class="si-list"><div class="si-empty">لا توجد فواتير محفوظة بعد.</div></div>
+    <div id="salesInvoiceList" class="si-list"><div class="si-empty">لا توجد فواتير بعد.</div></div>
   </div>
 </div>
 
 <div class="app-popup-modal" id="salesInvoiceEditorModal">
   <div class="modal-card-box si-editor-card">
-    <div class="si-head"><div><span class="si-eyebrow">فاتورة مبيعات جديدة</span><h3>بيانات الفاتورة</h3><p>أدخل تفاصيل كل طلب ثم اختر طريقة السداد والعملة.</p></div><button class="si-close" type="button" onclick="closeModal('salesInvoiceEditorModal')">×</button></div>
+    <div class="si-head"><div><span class="si-eyebrow">فاتورة مبيعات جديدة</span><h3>بيانات الفاتورة</h3><p>أدخل الأصناف وحدد السداد والعملة.</p></div><button class="si-close" type="button" onclick="closeModal('salesInvoiceEditorModal')">×</button></div>
     <div class="si-form-grid">
       <div><label class="si-label" for="siCustomerName">اسم العميل</label><input class="app-field-input" id="siCustomerName" type="text" autocomplete="off" placeholder="اسم العميل أو الجهة"></div>
       <div><label class="si-label" for="siCustomerPhone">رقم الهاتف</label><input class="app-field-input" id="siCustomerPhone" type="tel" inputmode="tel" placeholder="اختياري"></div>
@@ -2768,7 +2768,7 @@ body.hasebni-pro-active .erp-pro-tag {
 <input accept=".db,.sqlite,.sqlite3,application/octet-stream" directory="" id="erpSoftFolderFallback" multiple="" onchange="erpHandleSoftFolderFallback(event)" style="display:none" type="file" webkitdirectory=""/>
 <div class="app-popup-modal" id="erpNotesModal" style="display:none;z-index:70000!important">
 <div aria-label="ملاحظات الإدارة" aria-modal="true" class="modal-card-box erp-notes-card" role="dialog">
-<div class="erp-note-head"><div><h3>ملاحظات الإدارة</h3><p>ملاحظات ومهام داخلية محفوظة ضمن بيانات حاسبني.</p></div><button class="erp-note-close" onclick="closeModal('erpNotesModal')" type="button">×</button></div>
+<div class="erp-note-head"><div><h3>ملاحظات الإدارة</h3><p>ملاحظات ومهام داخلية.</p></div><button class="erp-note-close" onclick="closeModal('erpNotesModal')" type="button">×</button></div>
 <input class="app-field-input" id="erpNoteTitle" maxlength="100" placeholder="عنوان الملاحظة أو المهمة"/>
 <textarea class="app-field-input" id="erpNoteBody" maxlength="5000" placeholder="اكتب الملاحظة أو تفاصيل المهمة..." rows="3"></textarea>
 <div class="erp-note-fields"><label>موعد التذكير (اختياري)<input class="app-field-input" id="erpNoteDue" type="date"/></label><label>الأولوية<select class="app-field-input" id="erpNotePriority"><option value="normal">عادية</option><option value="high">مهمة</option><option value="urgent">عاجلة</option></select></label></div>
@@ -3024,13 +3024,13 @@ $("#hasebniCancel").onclick=()=>{sel.clear();paint()};
 $("#hasebniArchive").onclick=()=>{const ids=[...sel];if(!ids.length)return;promptPinDialog("أرشفة الحسابات","سيتم نقل "+ids.length+" حساب إلى سلة المحذوفات. أدخل PIN:",()=>{const now=Date.now();ids.forEach(id=>{const c=appData.customers.find(x=>String(x.id)===id);if(c){c.status="in_trash";c.deletedAt=now}});appData.auditLog||(appData.auditLog=[]);appData.auditLog.unshift({id:generateSecureId("AUD"),action:"bulk_customer_archive",customerIds:ids,timestamp:now});saveStoreData();sel.clear();renderAccountList();paint();showAppToast("تمت أرشفة الحسابات. يمكنك استعادتها من سلة المحذوفات.","الأرشفة")})};}
 list.querySelectorAll(".account-row").forEach(row=>{const center=row.querySelector(".acc-center-main");if(!center)return;const m=(center.getAttribute("onclick")||"").match(/openCustomerFromList\('([^']+)'\)/);if(!m)return;const id=m[1];row.dataset.hid=id;if(center.dataset.bulkBound)return;center.dataset.bulkBound="1";let pressTimer=0,longPressed=false,suppressClick=false;center.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;longPressed=false;suppressClick=false;pressTimer=window.setTimeout(()=>{longPressed=true;suppressClick=true;sel.has(id)?sel.delete(id):sel.add(id);paint();if(navigator.vibrate)navigator.vibrate(25)},550)},{passive:true});const cancelPress=()=>{if(pressTimer){clearTimeout(pressTimer);pressTimer=0}};center.addEventListener("pointerup",cancelPress,{passive:true});center.addEventListener("pointerleave",cancelPress,{passive:true});center.addEventListener("pointercancel",cancelPress,{passive:true});center.addEventListener("contextmenu",e=>{e.preventDefault();cancelPress();if(!longPressed){longPressed=true;suppressClick=true;sel.has(id)?sel.delete(id):sel.add(id);paint()}});center.onclick=e=>{e.preventDefault();e.stopPropagation();if(suppressClick||longPressed){suppressClick=false;longPressed=false;return}if(typeof window.openCustomerFromList==="function")window.openCustomerFromList(id)}});paint()}
 function paint(){const list=$("#accountsListContainer");if(!list||!bar)return;list.querySelectorAll(".account-row").forEach(r=>r.classList.toggle("hasebni-picked",sel.has(r.dataset.hid)));bar.style.display=sel.size?"flex":"none";$("#hasebniBulkCount").textContent=String(sel.size);$("#hasebniEditOne").style.display=sel.size===1?"inline-block":"none";const ids=[...list.querySelectorAll(".account-row")].map(r=>r.dataset.hid).filter(Boolean);const allSelected=ids.length>0&&ids.every(x=>sel.has(x));const selectAll=$("#hasebniSelectAll");selectAll.textContent=allSelected?"☒":"☑";selectAll.title=allSelected?"إلغاء تحديد الكل":"تحديد الكل";selectAll.setAttribute("aria-label",selectAll.title)}
-const undo=document.createElement("button");undo.id="hasebniUndoImport";undo.type="button";undo.setAttribute("aria-label","تراجع عن آخر استيراد");undo.textContent="↶ تراجع عن آخر استيراد";document.body.appendChild(undo);
+const undo=document.createElement("button");undo.id="hasebniUndoImport";undo.type="button";undo.setAttribute("aria-label","تراجع عن الاستيراد");undo.textContent="↶ تراجع عن الاستيراد";document.body.appendChild(undo);
  let undoNoticeTimer=0;
  function hideUndoNotice(){if(undoNoticeTimer)clearTimeout(undoNoticeTimer);undoNoticeTimer=0;undo.style.display="none"}
  function showUndoNotice(){hideUndoNotice();undo.style.display="block";undoNoticeTimer=setTimeout(hideUndoNotice,60000)}
  async function stackGet(){return(await idbGet("hasebni_import_merge_undo_stack"))||[]}
  async function stackRefresh(showNotice=false){const a=await stackGet();const available=a.length>0;const vaultButton=document.getElementById("vaultUndoImportButton");if(vaultButton)vaultButton.style.display=available?"block":"none";if(!available)hideUndoNotice();else if(showNotice)showUndoNotice();return a}
- undo.onclick=async()=>{const a=await stackGet();if(!a.length){hideUndoNotice();return showAppToast("لا توجد عملية استيراد قابلة للتراجع.","التراجع")};if(!hasebniDeviceHasPin())return showAppToast("فعّل رمز PIN أولاً حتى تحمي عملية التراجع.","PIN مطلوب");const x=a[a.length-1];promptPinDialog("تراجع عن آخر استيراد","سيتم حذف الحسابات والحركات التي أضافها آخر استيراد فقط، مع إعادة بيانات الحسابات التي عُدّلت. أدخل PIN:",async()=>{try{const ac=new Set(x.ac),at=new Set(x.at);appData.customers=appData.customers.filter(c=>!ac.has(String(c.id)));appData.transactions=appData.transactions.filter(t=>!at.has(String(t.id)));(x.updated||[]).forEach(o=>{const c=appData.customers.find(z=>String(z.id)===o.id);if(c)Object.assign(c,o.fields)});saveStoreData();await flushStore();const v=await idbGet("master_payload");if(!v||v.customers.length!==appData.customers.length||v.transactions.length!==appData.transactions.length)throw Error("فشل التحقق من الحفظ");a.pop();await idbSet("hasebni_import_merge_undo_stack",a);renderAccountList();updateTotalsDisplay();hideUndoNotice();await stackRefresh(false);showAppToast("تم التراجع عن آخر استيراد دون حذف البيانات التي أُضيفت بعده.","تم")}catch(e){showAppToast("تعذر التراجع: "+e.message,"تنبيه")}})};
+ undo.onclick=async()=>{const a=await stackGet();if(!a.length){hideUndoNotice();return showAppToast("لا توجد عملية استيراد قابلة للتراجع.","التراجع")};if(!hasebniDeviceHasPin())return showAppToast("فعّل رمز PIN أولاً حتى تحمي عملية التراجع.","PIN مطلوب");const x=a[a.length-1];promptPinDialog("تراجع عن الاستيراد","سيتم حذف الحسابات والحركات التي أضافها آخر استيراد فقط، مع إعادة بيانات الحسابات التي عُدّلت. أدخل PIN:",async()=>{try{const ac=new Set(x.ac),at=new Set(x.at);appData.customers=appData.customers.filter(c=>!ac.has(String(c.id)));appData.transactions=appData.transactions.filter(t=>!at.has(String(t.id)));(x.updated||[]).forEach(o=>{const c=appData.customers.find(z=>String(z.id)===o.id);if(c)Object.assign(c,o.fields)});saveStoreData();await flushStore();const v=await idbGet("master_payload");if(!v||v.customers.length!==appData.customers.length||v.transactions.length!==appData.transactions.length)throw Error("فشل التحقق من الحفظ");a.pop();await idbSet("hasebni_import_merge_undo_stack",a);renderAccountList();updateTotalsDisplay();hideUndoNotice();await stackRefresh(false);showAppToast("تم التراجع عن الاستيراد دون حذف البيانات التي أُضيفت بعده.","تم")}catch(e){showAppToast("تعذر التراجع: "+e.message,"تنبيه")}})};
  window.hasebniUndoLastImport=()=>undo.click();
  const old=window.executeExternalImport;if(typeof old==="function"&&!old.__undoImport){const wrapped=async function(){if(typeof externalImportReviewApproved!=="undefined"&&!externalImportReviewApproved)return await old.apply(this,arguments);const before=JSON.parse(JSON.stringify(appData.customers||[])),ids=new Set((appData.transactions||[]).map(t=>String(t.id))),by=new Map(before.map(c=>[String(c.id),c]));const result=await old.apply(this,arguments);if(result===false)return result;const ac=appData.customers.filter(c=>!by.has(String(c.id))).map(c=>String(c.id)),at=appData.transactions.filter(t=>!ids.has(String(t.id))).map(t=>String(t.id)),updated=[];appData.customers.forEach(c=>{const b=by.get(String(c.id));if(!b)return;const fields={};["phone","phones","selectedPhone"].forEach(k=>{if(JSON.stringify(b[k])!==JSON.stringify(c[k])&&Object.prototype.hasOwnProperty.call(b,k))fields[k]=b[k]});if(Object.keys(fields).length)updated.push({id:String(c.id),fields})});if(ac.length||at.length||updated.length){const a=await stackGet();a.push({ac,at,updated,when:Date.now()});if(a.length>50)a.shift();await idbSet("hasebni_import_merge_undo_stack",a);await stackRefresh(true)}return result};wrapped.__undoImport=true;window.executeExternalImport=wrapped}function start(){setup();stackRefresh();const list=$("#accountsListContainer");if(list)new MutationObserver(setup).observe(list,{childList:true,subtree:true})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
@@ -3327,7 +3327,7 @@ if(typeof originalSaveSettings==='function'&&!originalSaveSettings.__hasebniSing
     <div class="hasebni-shared-google-line">
       <div class="hasebni-shared-google-heading">حساب Google المشترك للتطبيقين</div>
       <strong id="backupCenterStatusLedger" class="hasebni-shared-google-status">غير مربوط</strong>
-      <button type="button" class="hasebni-shared-google-button" onclick="hasebniSwitchSharedGoogleAccount()">ربط / تبديل حساب Google</button>
+      <button type="button" class="hasebni-shared-google-button" onclick="hasebniSwitchSharedGoogleAccount()">ربط / تبديل الحساب Google</button>
     </div>
     <div class="hasebni-backup-section-title">النسخ المحلي</div>
     <button type="button" class="btn-modal-action hasebni-backup-action local-save" onclick="saveScopedLocalBackup('ledger')">حفظ نسخة</button>
@@ -3347,7 +3347,7 @@ if(typeof originalSaveSettings==='function'&&!originalSaveSettings.__hasebniSing
     <div class="hasebni-shared-google-line">
       <div class="hasebni-shared-google-heading">حساب Google المشترك للتطبيقين</div>
       <strong id="backupCenterStatusAccounting" class="hasebni-shared-google-status">غير مربوط</strong>
-      <button type="button" class="hasebni-shared-google-button" onclick="hasebniSwitchSharedGoogleAccount()">ربط / تبديل حساب Google</button>
+      <button type="button" class="hasebni-shared-google-button" onclick="hasebniSwitchSharedGoogleAccount()">ربط / تبديل الحساب Google</button>
     </div>
     <div class="hasebni-backup-section-title">النسخ المحلي</div>
     <button type="button" class="btn-modal-action hasebni-backup-action local-save" onclick="saveScopedLocalBackup('accounting')">حفظ نسخة</button>
