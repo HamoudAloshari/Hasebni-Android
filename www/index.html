@@ -405,7 +405,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
         <p style="font-size: 13px; color: var(--pure-black); margin-bottom: 14px;" id="pinLockSubtitle">أدخل رمز PIN أو استخدم البصمة</p>
 
         <button type="button" class="btn-bio-trigger-main" onclick="triggerBiometricUnlock()">
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-inline-end:7px"><path d="M12 11a2 2 0 0 0-2 2c0 3.5-.5 5.5-1.5 7"/><path d="M14 13c0 4-.5 6.5-1.5 8"/><path d="M8 13c0 2-.2 3.8-1 5.5"/><path d="M16 13c0 2.8-.2 5.3-.8 7"/><path d="M7.5 10a4.5 4.5 0 0 1 9 0"/><path d="M5 10a7 7 0 0 1 14 0"/><path d="M12 4a6 6 0 0 0-6 6"/></svg> الفتح ببصمة الإصبع
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-inline-end:7px"><path d="M12 11a2 2 0 0 0-2 2c0 3.5-.5 5.5-1.5 7"/><path d="M14 13c0 4-.5 6.5-1.5 8"/><path d="M8 13c0 2-.2 3.8-1 5.5"/><path d="M16 13c0 2.8-.2 5.3-.8 7"/><path d="M7.5 10a4.5 4.5 0 0 1 9 0"/><path d="M5 10a7 7 0 0 1 14 0"/><path d="M12 4a6 6 0 0 0-6 6"/></svg> <span>الفتح ببصمة الإصبع</span> <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;margin-inline-start:5px;width:17px;height:17px;border-radius:50%;background:#166534;color:#FFFFFF;font-size:11px;font-weight:900;">✓</span>
         </button>
 
         <div class="pin-dots-row">
@@ -523,7 +523,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
                 <div class="drawer-item-content"><span class="icon-badge" style="background:#E11D48;">🗑️</span><span>المحذوفات</span></div>
                 <span id="trashCountBadge" style="background:var(--badge-red);color:#FFF;padding:1px 7px;border-radius:10px;font-size:11.5px;">0</span>
             </div>
-            <div class="drawer-link-item" id="drawerBackupCenterItem" onclick="openVaultModal(); closeDrawerMenu();">
+            <div class="drawer-link-item" id="drawerBackupCenterItem" onclick="openBackupCenterChooser(); closeDrawerMenu();">
                 <div class="drawer-item-content"><span class="icon-badge" style="background:#2563EB;">🗄️</span><span>مركز النسخ والاستعادة</span></div><span>‹</span>
             </div>
             <div class="drawer-link-item" id="drawerSettingsItem" onclick="openSettings(); closeDrawerMenu();">
@@ -614,7 +614,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
             <button type="button" id="searchClearBtn" class="search-clear-btn" onclick="clearAccountSearch();toggleAccountSearch(false)" aria-label="مسح البحث" title="مسح البحث">×</button>
         </div>
         <button type="button" id="voiceBtn" class="btn-voice-quick" onclick="openVoiceModal()" title="المساعد الصوتي" aria-label="المساعد الصوتي">
-            <svg aria-hidden="true" viewBox="0 0 28 28" width="25" height="25" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="hasebniVoiceGradientTop" x1="3" y1="2" x2="25" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset=".48" stop-color="#9333EA"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs><rect x="10" y="3" width="8" height="14" rx="4" fill="url(#hasebniVoiceGradientTop)" stroke="url(#hasebniVoiceGradientTop)" stroke-width="1.8"/><path d="M5.5 13v1a8.5 8.5 0 0 0 17 0v-1M14 22v3M10 25h8" stroke="url(#hasebniVoiceGradientTop)" stroke-width="2.3"/><path d="M3 9v4M25 9v4" stroke="#16A34A" stroke-width="2.3"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#1d4ed8" stroke="#1d4ed8"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3M8.5 22h7"/></svg>
         </button>
         <select class="sort-select" id="sortOption" onchange="renderAccountList()">
             <option value="most_debt">الأعلى ديناً</option>
@@ -641,7 +641,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
         </div>
 
         <div class="center-add-wrapper">
-            <div id="addCustomerBtn" class="center-add-btn" onclick="openAddCustomerModal()" title="إضافة حساب جديد">+</div>
+            <div id="addCustomerBtn" class="center-add-btn" onclick="openAddAccountTypeChooser()" title="إضافة حساب جديد">+</div>
         </div>
 
         <div class="bar-side-left">
@@ -720,7 +720,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
                 <button type="button" class="ledger-call-btn" onclick="callCustomerDirect()" title="اتصال مباشر">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
                 </button>
-                <button type="button" class="ledger-bottom-voice-btn" onclick="openVoiceModal(currentActiveCustId)" title="إضافة بالإملاء الصوتي" aria-label="إضافة بالإملاء الصوتي"><svg aria-hidden="true" viewBox="0 0 28 28" width="23" height="23" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="hasebniVoiceGradientLedger" x1="3" y1="2" x2="25" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#60A5FA"/><stop offset=".48" stop-color="#C084FC"/><stop offset="1" stop-color="#FDBA74"/></linearGradient></defs><rect x="10" y="3" width="8" height="14" rx="4" fill="url(#hasebniVoiceGradientLedger)" stroke="url(#hasebniVoiceGradientLedger)" stroke-width="1.8"/><path d="M5.5 13v1a8.5 8.5 0 0 0 17 0v-1M14 22v3M10 25h8" stroke="url(#hasebniVoiceGradientLedger)" stroke-width="2.3"/><path d="M3 9v4M25 9v4" stroke="#86EFAC" stroke-width="2.3"/></svg></button>
+                <button type="button" class="ledger-bottom-voice-btn" onclick="openVoiceModal(currentActiveCustId)" title="إضافة بالإملاء الصوتي" aria-label="إضافة بالإملاء الصوتي"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#FFFFFF" stroke="#FFFFFF"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3M8.5 22h7"/></svg></button>
             </div>
 
             <div class="customer-balance-banner" onclick="openLedgerProfileModal()" title="تفاصيل الأرصدة">
@@ -1150,10 +1150,10 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
                 <button type="button" class="btn-modal-action" style="background:#0284C7; color:#FFF; padding:8px; font-size:12.5px;" onclick="requestGoogleAccountAccess(null, true)">ربط / تبديل حساب</button>
             </div>
 
-            <label style="font-size: 9px !important; font-weight: 900;">رمز القفل (6 أرقام)</label>
+            <label style="font-size: 12.5px !important; font-weight: 900; line-height:1.25;">رمز القفل (6 أرقام)</label>
             <input type="password" class="app-field-input" id="settingSecurityPIN" maxlength="6" style="text-align: center; font-size: 20px; letter-spacing: 4px;">
 
-            <label style="font-size: 9px !important; font-weight: 900;">تأكيد الرمز</label>
+            <label style="font-size: 12.5px !important; font-weight: 900; line-height:1.25;">تأكيد الرمز</label>
             <input type="password" class="app-field-input" id="settingSecurityPINConfirm" maxlength="6" style="text-align: center; font-size: 20px; letter-spacing: 4px;">
 
             <div style="background: #FFFBEB; border: 1.5px solid #F59E0B; border-radius: 6px; padding: 6px 10px; margin-bottom: 10px; font-size: 11.5px; color: #92400E; font-weight: 900;">
@@ -3020,12 +3020,12 @@ window.toggleAccountSearch=function(force){const box=document.getElementById("ac
 (()=>{const $=s=>document.querySelector(s),sel=new Set();let bar;
 const css=document.createElement("style");css.textContent="#hasebniBulkBar{display:none;position:sticky;top:0;z-index:90;direction:rtl;gap:6px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:8px;margin:6px 0;box-shadow:0 3px 12px #0002}#hasebniBulkBar button{border:0;border-radius:8px;padding:8px 11px;font-weight:900}.hasebni-picked{outline:2px solid #1d4ed8!important;background:#eff6ff!important}.hasebni-picked .acc-name:before{content:'✓';background:#1d4ed8;color:white;border-radius:50%;padding:2px 6px;margin-left:6px}#hasebniUndoImport{display:none;position:fixed;z-index:9999;top:calc(env(safe-area-inset-top,0px) + 8px);left:8px;background:#7c2d12;color:white;border:0;border-radius:22px;padding:9px 12px;font-weight:900}";document.head.appendChild(css);
 function setup(){const list=$("#accountsListContainer");if(!list)return;if(!bar){bar=document.createElement("div");bar.id="hasebniBulkBar";bar.innerHTML='<b id="hasebniBulkCount" style="margin-left:auto">0</b><button id="hasebniSelectAll" type="button" title="تحديد الكل" aria-label="تحديد الكل">☑</button><button id="hasebniEditOne" type="button" title="تعديل" aria-label="تعديل" style="background:#1d4ed8;color:white">✎</button><button id="hasebniArchive" type="button" title="أرشفة" aria-label="أرشفة" style="background:#b91c1c;color:white">▣</button><button id="hasebniCancel" type="button" title="إلغاء" aria-label="إلغاء">×</button>';list.parentNode.insertBefore(bar,list);
-$("#hasebniSelectAll").onclick=()=>{const ids=[...list.querySelectorAll(".account-row")].map(r=>r.dataset.hid).filter(Boolean);ids.forEach(x=>sel.add(x));paint()};
+$("#hasebniSelectAll").onclick=()=>{const ids=[...list.querySelectorAll(".account-row")].map(r=>r.dataset.hid).filter(Boolean);if(!ids.length)return;const allSelected=ids.every(x=>sel.has(x));ids.forEach(x=>allSelected?sel.delete(x):sel.add(x));paint()};
 $("#hasebniEditOne").onclick=()=>{if(sel.size!==1)return;currentActiveCustId=[...sel][0];sel.clear();paint();openEditCustomerInfoModal()};
 $("#hasebniCancel").onclick=()=>{sel.clear();paint()};
 $("#hasebniArchive").onclick=()=>{const ids=[...sel];if(!ids.length)return;promptPinDialog("أرشفة الحسابات","سيتم نقل "+ids.length+" حساب إلى سلة المحذوفات. أدخل PIN:",()=>{const now=Date.now();ids.forEach(id=>{const c=appData.customers.find(x=>String(x.id)===id);if(c){c.status="in_trash";c.deletedAt=now}});appData.auditLog||(appData.auditLog=[]);appData.auditLog.unshift({id:generateSecureId("AUD"),action:"bulk_customer_archive",customerIds:ids,timestamp:now});saveStoreData();sel.clear();renderAccountList();paint();showAppToast("تمت أرشفة الحسابات. يمكنك استعادتها من سلة المحذوفات.","الأرشفة")})};}
 list.querySelectorAll(".account-row").forEach(row=>{const center=row.querySelector(".acc-center-main");if(!center)return;const m=(center.getAttribute("onclick")||"").match(/openCustomerFromList\('([^']+)'\)/);if(!m)return;const id=m[1];row.dataset.hid=id;if(center.dataset.bulkBound)return;center.dataset.bulkBound="1";let pressTimer=0,longPressed=false,suppressClick=false;center.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;longPressed=false;suppressClick=false;pressTimer=window.setTimeout(()=>{longPressed=true;suppressClick=true;sel.has(id)?sel.delete(id):sel.add(id);paint();if(navigator.vibrate)navigator.vibrate(25)},550)},{passive:true});const cancelPress=()=>{if(pressTimer){clearTimeout(pressTimer);pressTimer=0}};center.addEventListener("pointerup",cancelPress,{passive:true});center.addEventListener("pointerleave",cancelPress,{passive:true});center.addEventListener("pointercancel",cancelPress,{passive:true});center.addEventListener("contextmenu",e=>{e.preventDefault();cancelPress();if(!longPressed){longPressed=true;suppressClick=true;sel.has(id)?sel.delete(id):sel.add(id);paint()}});center.onclick=e=>{e.preventDefault();e.stopPropagation();if(suppressClick||longPressed){suppressClick=false;longPressed=false;return}if(typeof window.openCustomerFromList==="function")window.openCustomerFromList(id)}});paint()}
-function paint(){const list=$("#accountsListContainer");if(!list||!bar)return;list.querySelectorAll(".account-row").forEach(r=>r.classList.toggle("hasebni-picked",sel.has(r.dataset.hid)));bar.style.display=sel.size?"flex":"none";$("#hasebniBulkCount").textContent=sel.size+" محدد";$("#hasebniEditOne").style.display=sel.size===1?"inline-block":"none";const ids=[...list.querySelectorAll(".account-row")].map(r=>r.dataset.hid).filter(Boolean);$("#hasebniSelectAll").textContent=ids.length&&ids.every(x=>sel.has(x))?"إلغاء تحديد الكل":"تحديد الكل"}
+function paint(){const list=$("#accountsListContainer");if(!list||!bar)return;list.querySelectorAll(".account-row").forEach(r=>r.classList.toggle("hasebni-picked",sel.has(r.dataset.hid)));bar.style.display=sel.size?"flex":"none";$("#hasebniBulkCount").textContent=String(sel.size);$("#hasebniEditOne").style.display=sel.size===1?"inline-block":"none";const ids=[...list.querySelectorAll(".account-row")].map(r=>r.dataset.hid).filter(Boolean);const allSelected=ids.length>0&&ids.every(x=>sel.has(x));const selectAll=$("#hasebniSelectAll");selectAll.textContent=allSelected?"☒":"☑";selectAll.title=allSelected?"إلغاء تحديد الكل":"تحديد الكل";selectAll.setAttribute("aria-label",selectAll.title)}
 const undo=document.createElement("button");undo.id="hasebniUndoImport";undo.type="button";undo.setAttribute("aria-label","تراجع عن آخر استيراد");undo.textContent="↶ تراجع عن آخر استيراد";document.body.appendChild(undo);
  let undoNoticeTimer=0;
  function hideUndoNotice(){if(undoNoticeTimer)clearTimeout(undoNoticeTimer);undoNoticeTimer=0;undo.style.display="none"}
@@ -3037,6 +3037,339 @@ const undo=document.createElement("button");undo.id="hasebniUndoImport";undo.typ
  const old=window.executeExternalImport;if(typeof old==="function"&&!old.__undoImport){const wrapped=async function(){if(typeof externalImportReviewApproved!=="undefined"&&!externalImportReviewApproved)return await old.apply(this,arguments);const before=JSON.parse(JSON.stringify(appData.customers||[])),ids=new Set((appData.transactions||[]).map(t=>String(t.id))),by=new Map(before.map(c=>[String(c.id),c]));const result=await old.apply(this,arguments);if(result===false)return result;const ac=appData.customers.filter(c=>!by.has(String(c.id))).map(c=>String(c.id)),at=appData.transactions.filter(t=>!ids.has(String(t.id))).map(t=>String(t.id)),updated=[];appData.customers.forEach(c=>{const b=by.get(String(c.id));if(!b)return;const fields={};["phone","phones","selectedPhone"].forEach(k=>{if(JSON.stringify(b[k])!==JSON.stringify(c[k])&&Object.prototype.hasOwnProperty.call(b,k))fields[k]=b[k]});if(Object.keys(fields).length)updated.push({id:String(c.id),fields})});if(ac.length||at.length||updated.length){const a=await stackGet();a.push({ac,at,updated,when:Date.now()});if(a.length>50)a.shift();await idbSet("hasebni_import_merge_undo_stack",a);await stackRefresh(true)}return result};wrapped.__undoImport=true;window.executeExternalImport=wrapped}function start(){setup();stackRefresh();const list=$("#accountsListContainer");if(list)new MutationObserver(setup).observe(list,{childList:true,subtree:true})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 })();</script>
+
+<style id="hasebni-agreed-final-adjustments-style">
+/* Remove the yellow active-sort highlight throughout both tables. Keep solid white direction arrows. */
+.ledger-sort-col-btn,
+.ledger-sort-col-btn.active-sort{
+  background:transparent!important;
+  color:#FFFFFF!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+.ledger-sort-col-btn.active-sort{
+  border-radius:0!important;
+  padding:2px!important;
+}
+#btnFilterColArrow{color:#FFFFFF!important;font-size:14px!important;font-weight:900!important}
+#erpWorkspaceColStrip>span.erp-col-sorted{
+  background:transparent!important;
+  color:#FFFFFF!important;
+  border-radius:0!important;
+  padding:2px 3px!important;
+  box-shadow:none!important;
+}
+/* The empty-state shortcuts are replaced by the single main + action and type chooser. */
+.hasebni-empty-add-btn,.hasebni-empty-add-actions{display:none!important}
+/* Compact, bold and readable settings rows. */
+#settingsModal .modal-card-box{max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain}
+#settingsModal .modal-card-box>label{
+  display:block!important;font-size:12px!important;font-weight:900!important;
+  line-height:1.25!important;margin:4px 0 2px!important;
+}
+#settingsModal .app-field-input{
+  margin-top:1px!important;margin-bottom:4px!important;padding:5px 9px!important;
+  min-height:33px!important;font-size:12px!important;font-weight:900!important;
+}
+#settingsModal .modal-card-box>div{margin-bottom:7px!important}
+#settingsModal .btn-modal-action{margin-top:5px!important;padding:7px 10px!important;font-size:12px!important;font-weight:900!important}
+#settingsModal #settingSecurityPIN,#settingsModal #settingSecurityPINConfirm{font-size:19px!important}
+.hasebni-type-choice-list{display:flex;flex-direction:column;gap:6px;margin:7px 0}
+.hasebni-backup-intro{font-size:11.5px;font-weight:900;line-height:1.45;color:#334155;margin:0 0 5px}
+.hasebni-backup-center-card{max-height:calc(100dvh - 26px);overflow-y:auto;overscroll-behavior:contain}
+.hasebni-backup-center-card .btn-modal-action{margin-top:5px!important;padding:7px 9px!important;min-height:34px;font-size:11.8px!important;font-weight:900!important;line-height:1.25}
+.hasebni-backup-account-box{padding:7px 9px;border:1px solid var(--border-soft);border-radius:8px;margin:0 0 6px;background:#FFFFFF}
+.hasebni-backup-account-caption{font-size:11px;font-weight:900;color:#334155;margin-bottom:2px}
+.hasebni-backup-account-status{font-size:11px;font-weight:900;color:var(--primary-dark);line-height:1.35;overflow-wrap:anywhere}
+.hasebni-backup-link-button{background:#FFFFFF!important;color:var(--primary-dark)!important;border:1px solid var(--primary-dark)!important;margin-top:5px!important}
+.hasebni-backup-section-title{font-size:11.5px;font-weight:900;color:#000000;margin:7px 0 2px;padding:5px 7px;border-radius:6px;background:#F1F5F9}
+.hasebni-backup-file-button{background:#FFFFFF!important;color:#111827!important;border:1.5px solid var(--border-soft)!important}
+.hasebni-backup-local-history{display:flex;flex-direction:column;gap:4px;margin-top:5px}
+.hasebni-local-snapshot-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border:1px solid var(--border-soft);border-radius:7px;background:#FFFFFF}
+.hasebni-local-snapshot-info{font-size:10.8px;line-height:1.35;font-weight:900;color:#111827;min-width:0;overflow-wrap:anywhere}
+.hasebni-local-snapshot-restore{flex:0 0 auto;border:0;border-radius:6px;padding:5px 8px;background:#E0F2FE;color:#075985;font-size:10.5px;font-weight:900}
+#rollbackActionArea{display:none!important}
+@media(max-height:650px){
+  #settingsModal .modal-card-box,.hasebni-backup-center-card{max-height:calc(100dvh - 16px)}
+}
+</style>
+
+<script id="hasebni-agreed-final-implementation-v1">
+(()=> {
+'use strict';
+const $=id=>document.getElementById(id);
+const appKindName=kind=>kind==='accounting'?'حاسبني المحاسبي':'حاسبني';
+
+// The main plus asks for the account category first.
+window.openAddAccountTypeChooser=function(){
+  const modal=$('addAccountTypeChooserModal');
+  if(!modal)return window.openAddCustomerModal&&window.openAddCustomerModal();
+  modal.style.display='flex';
+  if(typeof window.pushNav==='function')window.pushNav('addAccountTypeChooserModal',()=>window.closeModal('addAccountTypeChooserModal'));
+};
+window.chooseAddAccountType=function(kind){
+  if(!['customers','suppliers','general'].includes(kind))return;
+  if(typeof window.popNav==='function')window.popNav();
+  window.setTimeout(function(){
+    if(typeof window.openAddCustomerModal==='function')window.openAddCustomerModal();
+    const field=$('newCustCategory');
+    if(field){field.value=kind;field.dispatchEvent(new Event('change',{bubbles:true}));}
+  },0);
+};
+
+// Both centres share one Google authorization session, but all data actions stay scoped.
+window.openBackupCenterChooser=function(){
+  const modal=$('backupCenterChooserModal');
+  if(!modal)return;
+  modal.style.display='flex';
+  if(typeof window.pushNav==='function')window.pushNav('backupCenterChooserModal',()=>window.closeModal('backupCenterChooserModal'));
+};
+window.openScopedBackupCenter=function(kind){
+  if(!['ledger','accounting'].includes(kind))return;
+  const chooser=$('backupCenterChooserModal');
+  if(chooser&&chooser.style.display==='flex'&&typeof window.popNav==='function')window.popNav();
+  const id=kind==='accounting'?'backupCenterAccountingModal':'backupCenterLedgerModal';
+  const modal=$(id);
+  if(!modal)return;
+  modal.style.display='flex';
+  if(typeof window.pushNav==='function')window.pushNav(id,()=>window.closeModal(id));
+  window.refreshScopedBackupCenterStatus(kind);
+  window.renderScopedBackupLocalHistory(kind);
+};
+window.openVaultModal=function(){window.openBackupCenterChooser();};
+window.refreshScopedBackupCenterStatus=function(kind){
+  const target=$(kind==='accounting'?'backupCenterStatusAccounting':'backupCenterStatusLedger');
+  if(!target)return;
+  let email='';
+  try{email=(typeof activeGoogleSessionEmail!=='undefined'&&activeGoogleSessionEmail)||'';}catch(_){}
+  try{email=email||(appData&&appData.settings&&appData.settings.recoveryEmail)||'';}catch(_){}
+  target.textContent=email||'غير مربوط بعد — اربط حساب Google لاستعمال النسخ السحابي';
+};
+
+// Local snapshots are real, independent IndexedDB entries, using the same scoped export/restore format.
+function getKind(item){
+  if(item&&['ledger','accounting'].includes(item.type))return item.type;
+  const key=String(item&&item.key||'');
+  return key.startsWith('snap_accounting_')?'accounting':key.startsWith('snap_ledger_')?'ledger':'';
+}
+window.saveScopedLocalBackup=async function(kind){
+  if(!['ledger','accounting'].includes(kind))return false;
+  window.__hasebniScopedBackupBusy=window.__hasebniScopedBackupBusy||{};
+  if(window.__hasebniScopedBackupBusy[kind])return false;
+  window.__hasebniScopedBackupBusy[kind]=true;
+  let key='';
+  try{
+    const history=await getLocalSnapshotMeta();
+    const previous=history.filter(x=>getKind(x)===kind).reduce((m,x)=>Math.max(m,Number(x.timestamp||0)),0);
+    const timestamp=Math.max(Date.now(),previous+1);
+    const data=buildExportData(kind);
+    const entry={timestamp,formattedTime:getOfficialTimeStr(timestamp),type:kind,data};
+    try{
+      const raw=new TextEncoder().encode(JSON.stringify(data));
+      const zipped=await gzipBytes(raw);
+      if(zipped&&zipped.length>0&&zipped.length<raw.length){delete entry.data;entry.gzipB64=u8ToB64(zipped);}
+    }catch(_){}
+    key='snap_'+kind+'_'+timestamp;
+    if(!await idbSet(key,entry))throw new Error('تعذر حفظ النسخة المحلية في قاعدة البيانات.');
+    const verify=await idbGet(key);
+    if(!verify||(!verify.data&&!verify.gzipB64))throw new Error('تعذر التحقق من النسخة المحلية بعد حفظها.');
+    const recordCount=kind==='accounting'?HASEBNI_ACCOUNTING_BACKUP_KEYS.reduce((n,k)=>n+((data[k]||[]).length),0):0;
+    const metaItem={key,timestamp,formattedTime:entry.formattedTime,type:kind,cust:kind==='ledger'?appData.customers.filter(c=>c.status!=='in_trash').length:0,tx:kind==='ledger'?appData.transactions.length:0,records:recordCount};
+    const existing=await getLocalSnapshotMeta();
+    const same=existing.filter(x=>getKind(x)===kind).sort((a,b)=>Number(b.timestamp||0)-Number(a.timestamp||0));
+    const keepSame=[metaItem,...same].filter((x,i,a)=>a.findIndex(y=>y.key===x.key)===i).slice(0,6);
+    const keepKeys=new Set(keepSame.map(x=>x.key));
+    const retained=existing.filter(x=>getKind(x)!==kind);
+    const merged=retained.concat(keepSame).sort((a,b)=>Number(b.timestamp||0)-Number(a.timestamp||0));
+    if(!await idbSet('local_snapshots_meta',merged))throw new Error('تعذر تحديث فهرس النسخ المحلية.');
+    for(const old of same)if(old.key!==key&&!keepKeys.has(old.key))await idbDelete(old.key);
+    if(appData&&appData.settings){appData.settings.lastLocalSnapshotTime=timestamp;saveStoreData();}
+    await window.renderScopedBackupLocalHistory(kind);
+    showAppToast('تم حفظ نسخة محلية مستقلة لـ'+appKindName(kind)+'.','النسخ المحلي');
+    return true;
+  }catch(error){
+    if(key){try{await idbDelete(key);}catch(_){}}
+    showAppToast('تعذر حفظ النسخة المحلية: '+String(error&&error.message||error),'خطأ النسخ');
+    return false;
+  }finally{window.__hasebniScopedBackupBusy[kind]=false;}
+};
+window.restoreScopedLocalBackup=async function(kind){
+  if(!['ledger','accounting'].includes(kind))return;
+  try{
+    const items=(await getLocalSnapshotMeta()).filter(x=>getKind(x)===kind).sort((a,b)=>Number(b.timestamp||0)-Number(a.timestamp||0)).slice(0,6);
+    if(!items.length){showAppToast('لا توجد نسخ محلية محفوظة لهذا التطبيق بعد.','النسخ المحلي');return;}
+    const options=items.map((item,index)=>({text:String(index+1),bg:'var(--primary-dark)',color:'#FFFFFF',onClick:()=>confirmRestoreLocal(item.key)}));
+    options.push({text:'إلغاء'});
+    const description=items.map((item,index)=>(index+1)+') '+String(item.formattedTime||'')+' — '+(kind==='ledger'?('حسابات: '+Number(item.cust||0)+' | حركات: '+Number(item.tx||0)):('سجلات محاسبية: '+Number(item.records||0)))).join('\n');
+    showAppDialog('نسخ '+appKindName(kind)+' المحلية','اختر النسخة التي تريد استعادتها:\n\n'+description,options);
+  }catch(error){showAppToast('تعذر قراءة النسخ المحلية: '+String(error&&error.message||error),'خطأ');}
+};
+window.renderScopedBackupLocalHistory=async function(kind){
+  const id=kind==='accounting'?'backupCenterLocalHistoryAccounting':'backupCenterLocalHistoryLedger';
+  const box=$(id);if(!box)return;
+  box.replaceChildren();
+  try{
+    const items=(await getLocalSnapshotMeta()).filter(x=>getKind(x)===kind).sort((a,b)=>Number(b.timestamp||0)-Number(a.timestamp||0)).slice(0,4);
+    if(!items.length){const empty=document.createElement('div');empty.className='hasebni-local-snapshot-info';empty.textContent='لا توجد نسخ محلية لهذا التطبيق بعد.';box.appendChild(empty);return;}
+    items.forEach(item=>{
+      const row=document.createElement('div');row.className='hasebni-local-snapshot-row';
+      const info=document.createElement('div');info.className='hasebni-local-snapshot-info';
+      info.textContent=String(item.formattedTime||'نسخة محلية')+' — '+(kind==='ledger'?('حسابات '+Number(item.cust||0)+' / حركات '+Number(item.tx||0)):('سجلات '+Number(item.records||0)));
+      const button=document.createElement('button');button.type='button';button.className='hasebni-local-snapshot-restore';button.textContent='استعادة';
+      button.addEventListener('click',()=>confirmRestoreLocal(item.key));
+      row.append(info,button);box.appendChild(row);
+    });
+  }catch(error){const empty=document.createElement('div');empty.className='hasebni-local-snapshot-info';empty.textContent='تعذر قراءة سجل النسخ المحلية.';box.appendChild(empty);}
+};
+
+// Prevent importing an accounting backup into the ledger centre or vice versa.
+const baseImport=window.importBackupFile;
+if(typeof baseImport==='function'&&!baseImport.__hasebniScopedImport){
+  const scopedImport=function(event){
+    const input=event&&event.target,expected=input&&input.dataset&&input.dataset.expectedKind;
+    const file=input&&input.files&&input.files[0];
+    if(!expected||!file)return baseImport.apply(this,arguments);
+    const reader=new FileReader();
+    reader.onload=()=>{
+      let actual='';
+      try{
+        const parsed=JSON.parse(reader.result);
+        actual=parsed&&parsed.backupFormat==='hasebni-scoped-backup'?parsed.backupType:(parsed&&parsed.backupType)||'ledger';
+      }catch(_){}
+      if(actual&&actual!==expected){
+        showAppToast('هذا الملف لا يخص مركز '+appKindName(expected)+'. لم يتم استيراده.','نوع نسخة غير مطابق');
+        input.value='';
+        return;
+      }
+      baseImport.call(window,event);
+    };
+    reader.onerror=()=>baseImport.call(window,event);
+    reader.readAsText(file);
+  };
+  scopedImport.__hasebniScopedImport=true;
+  window.importBackupFile=scopedImport;
+}
+
+// Replace only the yellow sort-selection marker; the actual sorting/filtering state remains unchanged.
+if(typeof window.updateLedgerColumnHeadersUI==='function'&&!window.updateLedgerColumnHeadersUI.__hasebniWhiteSortArrows){
+  const baseUpdateHeaders=window.updateLedgerColumnHeadersUI;
+  const updateHeaders=function(){
+    const result=baseUpdateHeaders.apply(this,arguments);
+    ['btnToggleTxSort','btnSortColAmount','btnSortColDetails','btnSortColBalance'].forEach(id=>{
+      const button=$(id);if(!button)return;
+      button.textContent=button.textContent.replace(/[⌄⌃]/g,ch=>ch==='⌄'?' ▼':' ▲');
+      button.style.color='#FFFFFF';
+    });
+    const filter=$('btnFilterColArrow');
+    if(filter){filter.textContent=filter.textContent.replace(/▾/g,'▼');filter.style.color='#FFFFFF';}
+    return result;
+  };
+  updateHeaders.__hasebniWhiteSortArrows=true;
+  window.updateLedgerColumnHeadersUI=updateHeaders;
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>updateHeaders(),{once:true});
+  else updateHeaders();
+}
+
+// Show only one success toast from the settings flow, with the exact requested wording.
+// Validation errors, persistence warnings and the one-time recovery-key notice remain visible.
+const originalSaveSettings=window.saveAppSettings;
+if(typeof originalSaveSettings==='function'&&!originalSaveSettings.__hasebniSingleSaveToast){
+  const wrappedSaveSettings=async function(){
+    const originalToast=window.showAppToast;
+    let successSeen=false,recoverySeen=false;
+    const filteredToast=function(message,title){
+      const text=String(message||'');
+      if(text.includes('تم حفظ الإعدادات')||text.includes('تم تحديث الإعدادات')||text.includes('تعذر تأكيد حفظها محلياً')){
+        if(!text.includes('تعذر'))successSeen=true;
+        return;
+      }
+      if(text.includes('مفتاح الاسترداد'))recoverySeen=true;
+      return originalToast&&originalToast.apply(this,arguments);
+    };
+    if(originalToast)window.showAppToast=filteredToast;
+    let result;
+    try{result=await originalSaveSettings.apply(this,arguments);}
+    finally{if(window.showAppToast===filteredToast)window.showAppToast=originalToast;}
+    if(successSeen||recoverySeen)originalToast&&originalToast.call(window,'تم حفظ الإعدادات');
+    return result;
+  };
+  wrappedSaveSettings.__hasebniSingleSaveToast=true;
+  window.saveAppSettings=wrappedSaveSettings;
+}
+})();
+</script>
+
+<!-- واجهة اختيار نوع الحساب قبل فتح نموذج الإضافة -->
+<div class="app-popup-modal" id="addAccountTypeChooserModal">
+  <div class="modal-card-box">
+    <h3>إضافة حساب جديد</h3>
+    <div class="hasebni-type-choice-list">
+      <button type="button" class="btn-modal-action" onclick="chooseAddAccountType('customers')">👤 عميل</button>
+      <button type="button" class="btn-modal-action" style="background:#0F766E;color:#FFFFFF" onclick="chooseAddAccountType('suppliers')">🏪 مورد</button>
+      <button type="button" class="btn-modal-action" style="background:#475569;color:#FFFFFF" onclick="chooseAddAccountType('general')">📒 عام</button>
+    </div>
+    <button type="button" class="btn-modal-action" style="background:#E2E8F0;color:#000000" onclick="popNav()">إلغاء</button>
+  </div>
+</div>
+
+<!-- اختيار مركز النسخ المستقل -->
+<div class="app-popup-modal" id="backupCenterChooserModal">
+  <div class="modal-card-box">
+    <h3>مركز النسخ والاستعادة</h3>
+    <p class="hasebni-backup-intro">اختر التطبيق الذي تريد إدارة نسخه المحلية والسحابية.</p>
+    <button type="button" class="btn-modal-action" style="background:var(--primary-dark);color:#FFFFFF" onclick="openScopedBackupCenter('ledger')">📒 مركز نسخ حاسبني</button>
+    <button type="button" class="btn-modal-action" style="background:#0F766E;color:#FFFFFF" onclick="openScopedBackupCenter('accounting')">🧾 مركز نسخ حاسبني المحاسبي</button>
+    <button type="button" class="btn-modal-action" style="background:#E2E8F0;color:#000000" onclick="popNav()">إغلاق</button>
+  </div>
+</div>
+
+<!-- مركز مستقل لنسخ دفتر حاسبني -->
+<div class="app-popup-modal" id="backupCenterLedgerModal">
+  <div class="modal-card-box hasebni-backup-center-card">
+    <h3>📒 مركز نسخ حاسبني</h3>
+    <div class="hasebni-backup-account-box">
+      <div class="hasebni-backup-account-caption">حساب Google المشترك للتطبيقين</div>
+      <div id="backupCenterStatusLedger" class="hasebni-backup-account-status">جارٍ فحص الحساب المرتبط...</div>
+      <button type="button" class="btn-modal-action hasebni-backup-link-button" onclick="requestGoogleAccountAccess(function(){refreshScopedBackupCenterStatus('ledger')},true)">ربط / تبديل حساب Google</button>
+    </div>
+    <div class="hasebni-backup-section-title">النسخ السحابي</div>
+    <button type="button" class="btn-modal-action" style="background:var(--primary-dark);color:#FFFFFF" onclick="syncToGoogleDriveNow(false,'ledger')">☁️ رفع نسخة سحابية لحاسبني</button>
+    <button type="button" class="btn-modal-action" style="background:#0284C7;color:#FFFFFF" onclick="restoreLatestFromDriveNow('ledger')">استعادة نسخة سحابية لحاسبني</button>
+    <div class="hasebni-backup-section-title">النسخ المحلي</div>
+    <button type="button" class="btn-modal-action" style="background:#15803D;color:#FFFFFF" onclick="saveScopedLocalBackup('ledger')">حفظ نسخة محلية لحاسبني</button>
+    <button type="button" class="btn-modal-action" style="background:#E0F2FE;color:#075985;border:1px solid #7DD3FC" onclick="restoreScopedLocalBackup('ledger')">استعادة نسخة محلية لحاسبني</button>
+    <div id="backupCenterLocalHistoryLedger" class="hasebni-backup-local-history"></div>
+    <div class="hasebni-backup-section-title">ملف النسخة</div>
+    <button type="button" class="btn-modal-action hasebni-backup-file-button" onclick="downloadBackupFileJSON('ledger')">💾 تنزيل نسخة حاسبني</button>
+    <button type="button" class="btn-modal-action hasebni-backup-file-button" onclick="document.getElementById('backupImportLedger').click()">📂 استيراد نسخة حاسبني</button>
+    <input type="file" id="backupImportLedger" data-expected-kind="ledger" accept=".json,application/json" style="display:none" onchange="importBackupFile(event)">
+    <button type="button" class="btn-modal-action" style="background:#E2E8F0;color:#000000" onclick="popNav();openBackupCenterChooser()">اختيار مركز آخر</button>
+  </div>
+</div>
+
+<!-- مركز مستقل لنسخ حاسبني المحاسبي -->
+<div class="app-popup-modal" id="backupCenterAccountingModal">
+  <div class="modal-card-box hasebni-backup-center-card">
+    <h3>🧾 مركز نسخ حاسبني المحاسبي</h3>
+    <div class="hasebni-backup-account-box">
+      <div class="hasebni-backup-account-caption">حساب Google المشترك للتطبيقين</div>
+      <div id="backupCenterStatusAccounting" class="hasebni-backup-account-status">جارٍ فحص الحساب المرتبط...</div>
+      <button type="button" class="btn-modal-action hasebni-backup-link-button" onclick="requestGoogleAccountAccess(function(){refreshScopedBackupCenterStatus('accounting')},true)">ربط / تبديل حساب Google</button>
+    </div>
+    <div class="hasebni-backup-section-title">النسخ السحابي</div>
+    <button type="button" class="btn-modal-action" style="background:#0F766E;color:#FFFFFF" onclick="syncToGoogleDriveNow(false,'accounting')">☁️ رفع نسخة سحابية للمحاسبي</button>
+    <button type="button" class="btn-modal-action" style="background:#0284C7;color:#FFFFFF" onclick="restoreLatestFromDriveNow('accounting')">استعادة نسخة سحابية للمحاسبي</button>
+    <div class="hasebni-backup-section-title">النسخ المحلي</div>
+    <button type="button" class="btn-modal-action" style="background:#15803D;color:#FFFFFF" onclick="saveScopedLocalBackup('accounting')">حفظ نسخة محلية للمحاسبي</button>
+    <button type="button" class="btn-modal-action" style="background:#E0F2FE;color:#075985;border:1px solid #7DD3FC" onclick="restoreScopedLocalBackup('accounting')">استعادة نسخة محلية للمحاسبي</button>
+    <div id="backupCenterLocalHistoryAccounting" class="hasebni-backup-local-history"></div>
+    <div class="hasebni-backup-section-title">ملف النسخة</div>
+    <button type="button" class="btn-modal-action hasebni-backup-file-button" onclick="downloadBackupFileJSON('accounting')">💾 تنزيل نسخة حاسبني المحاسبي</button>
+    <button type="button" class="btn-modal-action hasebni-backup-file-button" onclick="document.getElementById('backupImportAccounting').click()">📂 استيراد نسخة المحاسبي</button>
+    <input type="file" id="backupImportAccounting" data-expected-kind="accounting" accept=".json,application/json" style="display:none" onchange="importBackupFile(event)">
+    <button type="button" class="btn-modal-action" style="background:#E2E8F0;color:#000000" onclick="popNav();openBackupCenterChooser()">اختيار مركز آخر</button>
+  </div>
+</div>
 </body>
 </html>
 
