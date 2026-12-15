@@ -3367,14 +3367,14 @@ if(typeof originalSaveSettings==='function'&&!originalSaveSettings.__hasebniSing
   'use strict';
   function clean(){
     const proText=document.getElementById('drawerProText');
-    if(proText) proText.textContent='حاسبني PRO';
+    if(proText && proText.textContent!=='حاسبني PRO') proText.textContent='حاسبني PRO';
     const list=document.getElementById('accountsListContainer');
     if(!list)return;
     const walker=document.createTreeWalker(list,NodeFilter.SHOW_TEXT);
     const nodes=[];
     while(walker.nextNode())nodes.push(walker.currentNode);
     for(const node of nodes){
-      node.nodeValue=node.nodeValue.replace(/n\\\\n\\\\?/g,'');
+      node.nodeValue=node.nodeValue.replace(/n\\n\\?/g,'');
     }
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean,{once:true});
