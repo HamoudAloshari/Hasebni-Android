@@ -4632,3 +4632,48 @@ html[data-theme="dark"] .hasebni-v7611-empty-action{background:#172033!important
   #addCustomerModal #newCustPicPreview{width:36px!important;height:36px!important}
 }
 </style>
+
+
+<style id="hasebni-global-compact-actions">
+/* توحيد حجم أزرار الإجراءات والأيقونات في جميع صفحات التطبيق */
+button:not(.center-add-btn):not(.num-key):not(.menu-trigger-btn):not(.hdr-icon-btn):not(.tx-calc-btn):not(.tx-entry-close-x){
+  min-height:32px!important;
+  padding:6px 9px!important;
+  font-size:13px!important;
+  line-height:1.25!important;
+  border-radius:8px;
+}
+.btn-modal-action,
+.custom-dialog-btns button,
+.btn-save-direct-debit,
+.btn-save-direct-credit{
+  min-height:34px!important;
+  height:auto!important;
+  padding:6px 9px!important;
+  font-size:13px!important;
+  line-height:1.2!important;
+}
+button svg,
+button img{
+  max-width:19px;
+  max-height:19px;
+}
+button:has(>svg:only-child),
+button:has(>img:only-child){
+  width:34px!important;
+  min-width:34px!important;
+  height:34px!important;
+  min-height:34px!important;
+  padding:5px!important;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+button:has(>svg:only-child) svg,
+button:has(>img:only-child) img{
+  width:18px!important;
+  height:18px!important;
+}
+/* إبقاء أزرار الإضافة الرئيسية ولوحة PIN بحجمها المخصص */
+.center-add-btn,.num-key{min-height:initial!important;padding:initial!important;font-size:initial!important}
+</style>
