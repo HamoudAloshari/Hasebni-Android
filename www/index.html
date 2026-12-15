@@ -3324,11 +3324,6 @@ if(typeof originalSaveSettings==='function'&&!originalSaveSettings.__hasebniSing
     <div class="hasebni-backup-section-title">النسخ السحابي</div>
     <button type="button" class="btn-modal-action hasebni-backup-action cloud" onclick="syncToGoogleDriveNow(false,'ledger')">رفع نسخة</button>
     <button type="button" class="btn-modal-action hasebni-backup-action cloud-restore" onclick="restoreScopedCloudBackup('ledger')">استعادة نسخة</button>
-    <div class="hasebni-shared-google-line">
-      <div class="hasebni-shared-google-heading">حساب Google المشترك للتطبيقين</div>
-      <strong id="backupCenterStatusLedger" class="hasebni-shared-google-status">غير مربوط</strong>
-      <button type="button" class="hasebni-shared-google-button" onclick="hasebniSwitchSharedGoogleAccount()">ربط / تبديل حساب Google</button>
-    </div>
     <div class="hasebni-backup-section-title">النسخ المحلي</div>
     <button type="button" class="btn-modal-action hasebni-backup-action local-save" onclick="saveScopedLocalBackup('ledger')">حفظ نسخة</button>
     <button type="button" class="btn-modal-action hasebni-backup-action local-restore" onclick="restoreScopedLocalBackup('ledger')">استيراد نسخة</button>
@@ -3344,11 +3339,6 @@ if(typeof originalSaveSettings==='function'&&!originalSaveSettings.__hasebniSing
     <div class="hasebni-backup-section-title">النسخ السحابي</div>
     <button type="button" class="btn-modal-action hasebni-backup-action cloud" onclick="syncToGoogleDriveNow(false,'accounting')">رفع نسخة</button>
     <button type="button" class="btn-modal-action hasebni-backup-action cloud-restore" onclick="restoreScopedCloudBackup('accounting')">استعادة نسخة</button>
-    <div class="hasebni-shared-google-line">
-      <div class="hasebni-shared-google-heading">حساب Google المشترك للتطبيقين</div>
-      <strong id="backupCenterStatusAccounting" class="hasebni-shared-google-status">غير مربوط</strong>
-      <button type="button" class="hasebni-shared-google-button" onclick="hasebniSwitchSharedGoogleAccount()">ربط / تبديل حساب Google</button>
-    </div>
     <div class="hasebni-backup-section-title">النسخ المحلي</div>
     <button type="button" class="btn-modal-action hasebni-backup-action local-save" onclick="saveScopedLocalBackup('accounting')">حفظ نسخة</button>
     <button type="button" class="btn-modal-action hasebni-backup-action local-restore" onclick="restoreScopedLocalBackup('accounting')">استيراد نسخة</button>
