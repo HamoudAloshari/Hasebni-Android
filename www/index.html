@@ -4677,3 +4677,42 @@ button:has(>img:only-child) img{
 /* إبقاء أزرار الإضافة الرئيسية ولوحة PIN بحجمها المخصص */
 .center-add-btn,.num-key{min-height:initial!important;padding:initial!important;font-size:initial!important}
 </style>
+
+<style id="hasebni-final-requested-ui-fixes">
+/* Hide only the duplicate settings entry in the side drawer; header settings remain available. */
+#drawerSettingsItem{display:none!important}
+/* Keep the backup centre compact and make local restore clearly distinct from importing another app. */
+.hasebni-backup-center-card{width:min(88vw,304px)!important;max-width:304px!important;padding:8px!important}
+.hasebni-backup-center-card .hasebni-backup-action{min-height:29px!important;padding:4px 7px!important;margin:2px 0!important;font-size:10.5px!important}
+#accountsListContainer .hasebni-empty-account-action{border:0!important;background:transparent!important;box-shadow:none!important;color:#111827!important}
+</style>
+<script id="hasebni-final-requested-ui-fixes-js">
+(()=> {
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ // Rename the local-history action only; the existing IndexedDB restore flow is unchanged.
+ ['backupCenterLedgerModal','backupCenterAccountingModal'].forEach(id=>{
+   const modal=$(id); if(!modal)return;
+   const button=modal.querySelector('.hasebni-backup-action.local-restore');
+   if(button)button.textContent='استعادة نسخة';
+ });
+ // The plus is the only empty-state action; category selection remains in the existing top filters.
+ const original=window.renderAccountList;
+ if(typeof original==='function'&&!original.__hasebniFinalPlainEmpty){
+   const wrapped=function(){
+     const result=original.apply(this,arguments);
+     const box=$('accountsListContainer');
+     if(box&&!box.querySelector('.account-row')&&/لا توجد/.test(box.textContent)){
+       const line=document.createElement('div');
+       line.className='hasebni-empty-account-action';
+       line.setAttribute('role','status');
+       line.innerHTML='<span>لا توجد حسابات مسجلة بعد</span><button type="button" aria-label="إضافة حساب" onclick="openAddAccountTypeChooser()">+</button>';
+       box.replaceChildren(line);
+     }
+     return result;
+   };
+   wrapped.__hasebniFinalPlainEmpty=true;
+   window.renderAccountList=wrapped;
+ }
+})();
+</script>
