@@ -24,6 +24,8 @@ jobs:
         run: python3 scripts/prepare-native.py
       - name: Verify embedded V7.5 code and financial formulas
         run: node scripts/verify-embedded-js.mjs
+      - name: Verify independent accounting storage and broken glyph regression
+        run: node scripts/verify-accounting-isolation.mjs
       - name: Build web assets
         run: npm run build
       - name: Package OAuth callback and verify native bundle
