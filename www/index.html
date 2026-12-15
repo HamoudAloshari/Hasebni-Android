@@ -3341,6 +3341,21 @@ if(typeof originalSaveSettings==='function'&&!originalSaveSettings.__hasebniSing
     <button type="button" class="btn-modal-action hasebni-backup-action download" onclick="downloadScopedBackupToDownloads('accounting')">تنزيل نسخة</button>
   </div>
 </div>
+
+<!-- V7.6.11: compact add-account modal spacing and action buttons only -->
+<style id="hasebni-v7611-compact-add-account">
+#addCustomerModal .modal-card-box{padding:12px 14px!important}
+#addCustomerModal .modal-card-box h3{margin:0 0 7px!important;line-height:1.35}
+#addCustomerModal .modal-card-box>div:first-of-type{margin-bottom:6px!important}
+#addCustomerModal #newCustPicPreview{width:48px!important;height:48px!important}
+#addCustomerModal .modal-card-box>label{display:block;margin:4px 0 2px!important;line-height:1.35}
+#addCustomerModal .app-field-input{min-height:36px!important;height:36px!important;padding:6px 9px!important;margin:2px 0 5px!important;font-size:13px!important}
+#addCustomerModal .modal-card-box>div[style*="display: flex"]{gap:5px!important;margin-bottom:5px!important}
+#addCustomerModal .modal-card-box>div[style*="display: flex"] button{padding:0 9px!important;font-size:16px!important}
+#addCustomerModal .btn-modal-action{min-height:36px!important;height:36px!important;padding:6px 10px!important;margin-top:5px!important;font-size:13px!important;line-height:1.2!important;border-radius:8px!important}
+#addCustomerModal .btn-modal-action:last-child{min-height:32px!important;height:32px!important;padding:5px 10px!important;margin-top:4px!important}
+</style>
+
 </body>
 </html>
 
