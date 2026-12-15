@@ -501,6 +501,11 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
             <p id="drawerShopEmail" style="display:none;"></p>
         </div>
         <div class="drawer-items-list">
+            <div class="drawer-link-item" id="drawerProItem" onclick="openActivationModal(); closeDrawerMenu();" style="border:2px solid #F59E0B;background:#FFFBEB;color:#78350F;padding:10px 10px;">
+                <div class="drawer-item-content" style="gap:8px;min-width:0;flex:1;"><span class="icon-badge" style="background:#D97706;width:34px;height:34px;font-size:17px;">👑</span><span id="drawerProText" style="font-size:12.5px;line-height:1.25;font-weight:900;color:#78350F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">حاسبني PRO</span><span id="drawerProFreeTag" style="display:inline-flex;flex-direction:column;justify-content:center;font-size:7.8px;line-height:1.15;font-weight:900;color:#990024;text-align:center;white-space:nowrap;flex-shrink:0;border-right:1.5px solid #F59E0B;padding-right:6px;">مجاناً لمدة<br>6 أشهر</span></div>
+                <span id="drawerProStatus" style="font-size:11px;font-weight:900;color:#92400E;flex-shrink:0;margin-right:4px;">ترقية</span>
+            </div>
+
             <div class="drawer-section-label drawer-link-item unified-primary-link" aria-label="الإدارة المالية" role="button" tabindex="0" onclick="erpOpen('home');closeDrawerMenu();" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();erpOpen('home');closeDrawerMenu();}" style="margin:6px 0;border-radius:10px;padding:10px 12px !important;background:#fff8fa !important;border:1.5px solid #990024 !important;color:#990024 !important;"><span>💼 الإدارة المالية</span> <span aria-hidden="true">‹</span></div>
             <div class="drawer-link-item" onclick="openAuditLogModal(); closeDrawerMenu();">
                 <div class="drawer-item-content"><span class="icon-badge" style="background:#475569;">🧾</span><span>سجل التدقيق</span></div><span>‹</span>
