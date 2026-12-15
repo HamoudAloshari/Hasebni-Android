@@ -9,6 +9,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(HasebniPdfOpenerPlugin.class);
         registerPlugin(HasebniWhatsAppPlugin.class);
         registerPlugin(HasebniGoogleAuthPlugin.class);
+        registerPlugin(HasebniDownloadPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }
