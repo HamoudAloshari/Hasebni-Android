@@ -3363,24 +3363,50 @@ if(typeof originalSaveSettings==='function'&&!originalSaveSettings.__hasebniSing
 
 
 <script id="hasebni-exact-sidebar-and-empty-artifact-cleanup">
-(()=> {
+(()=>{
   'use strict';
+  let observer=null;
+  let observedList=null;
+
   function clean(){
     const proText=document.getElementById('drawerProText');
-    if(proText && proText.textContent!=='حاسبني PRO') proText.textContent='حاسبني PRO';
+    if(proText && proText.textContent!=='حاسبني PRO'){
+      proText.textContent='حاسبني PRO';
+    }
+
     const list=document.getElementById('accountsListContainer');
     if(!list)return;
+
     const walker=document.createTreeWalker(list,NodeFilter.SHOW_TEXT);
     const nodes=[];
     while(walker.nextNode())nodes.push(walker.currentNode);
+
     for(const node of nodes){
-      node.nodeValue=node.nodeValue.replace(/n\\n\\?/g,'');
+      const original=node.nodeValue||'';
+      const cleaned=original
+        .replace(/n\/n\//g,'')
+        .replace(/n\\n\\?/g,'');
+      // Never write an unchanged text node: doing so retriggers observers.
+      if(cleaned!==original)node.nodeValue=cleaned;
     }
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean,{once:true});
-  else clean();
-  const observer=new MutationObserver(clean);
-  observer.observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+
+  function attachListObserver(){
+    const list=document.getElementById('accountsListContainer');
+    clean();
+    if(!list || observedList===list)return;
+
+    if(observer)observer.disconnect();
+    observer=new MutationObserver(()=>clean());
+    observer.observe(list,{childList:true,subtree:true,characterData:true});
+    observedList=list;
+  }
+
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',attachListObserver,{once:true});
+  }else{
+    attachListObserver();
+  }
 })();
 </script>
 </body>
