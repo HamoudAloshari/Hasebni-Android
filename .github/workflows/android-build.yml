@@ -28,6 +28,8 @@ jobs:
         run: node scripts/verify-market-ledger-direction.mjs
       - name: Verify independent accounting storage and broken glyph regression
         run: node scripts/verify-accounting-isolation.mjs
+      - name: Verify automatic six-month first-install PRO trial and preserve HPRO2
+        run: node scripts/verify-first-install-pro-trial.mjs
       - name: Verify direct backup-centre routing and wording
         run: node scripts/verify-backup-center-routing.mjs
       - name: Build web assets
