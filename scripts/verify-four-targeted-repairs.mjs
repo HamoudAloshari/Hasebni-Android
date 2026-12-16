@@ -8,24 +8,24 @@ const patch=match[1];
 
 assert.equal((html.match(/window\.hasebniOpenBackupCenterFromDrawer\s*=/g)||[]).length,1,
   'exactly one global drawer opener must remain');
-assert.ok(patch.includes("target.closest('#erpBackupCenterAccountingItem')"),
-  'accounting drawer is handled through the stable button ID');
-assert.ok(patch.includes("document.addEventListener('click',event=>")&&patch.includes('},true);'),
-  'delegated click listener must capture the click before inline/legacy handlers');
+assert.ok(html.includes(`onclick="return window.hasebniOpenBackupCenterFromDrawer('accounting')`),
+  'accounting drawer must use a direct click handler');
+assert.ok(!patch.includes("target.closest('#erpBackupCenterAccountingItem')"),
+  'accounting button must not have a competing delegated click path');
 const detach=patch.indexOf("if(kind==='accounting'&&modal.parentElement!==document.body)document.body.appendChild(modal);");
 const close=patch.indexOf("if(typeof window.erpCloseDrawer==='function')window.erpCloseDrawer();");
 const open=patch.indexOf("modal.style.setProperty('display','flex','important');");
 const nav=patch.indexOf('window.pushNav(id,()=>closeCentreVisual(kind,modal))');
 assert.ok(detach>=0&&close>detach&&open>close&&nav>close,
   'accounting modal is detached before ERP closes, then opened with back navigation');
-assert.ok(patch.includes('transition-duration:70ms!important')&&
+assert.ok(patch.includes('transition-duration:50ms!important')&&
           patch.includes('.side-drawer-box,.erp-drawer{')&&
           patch.includes('.erp-acc-chev'),
   'drawer and accordion movement must use the faster timing');
 
 const settings=(html.match(/<style id="hasebni-settings-tight-layout-final">([\s\S]*?)<\/style>/)||[])[1];
-assert.ok(settings&&settings.includes('height:27px!important')&&
-          settings.includes('height:30px!important')&&
+assert.ok(settings&&settings.includes('height:24px!important')&&
+          settings.includes('height:27px!important')&&
           settings.includes('width:34px!important'),
   'settings vertical dimensions must be reduced');
 
