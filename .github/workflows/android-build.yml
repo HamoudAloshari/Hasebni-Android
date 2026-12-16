@@ -8,7 +8,7 @@ permissions:
 
 # Avoid parallel duplicate builds; they trigger Maven Central 429 rate limits.
 concurrency:
-  group: hasebni-android-${{ github.ref }}
+  group: hasebni-android-external-picker-fix-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   android-debug:
