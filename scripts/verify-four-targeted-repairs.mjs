@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 const html = fs.readFileSync('www/index.html', 'utf8');
-const match = html.match(/<script id="hasebni-four-targeted-repairs-v1">([\\s\\S]*?)<\\/script>/);
+const match = html.match(/<script id="hasebni-four-targeted-repairs-v1">([\s\S]*?)<\/script>/);
 assert.ok(match, 'the final four-targeted-repairs layer must exist');
 const patch = match[1];
 assert.ok(html.lastIndexOf('hasebni-four-targeted-repairs-v1') > html.lastIndexOf('hasebni-direct-scoped-backup-centres'),
@@ -15,7 +15,7 @@ assert.ok(patch.includes('.side-drawer-box,.erp-drawer{'),
 assert.ok(patch.includes('.erp-acc-chev{transition-duration:75ms!important}'),
   'ERP accordion arrow motion must use the same faster timing');
 
-const hadithRule = patch.match(/hadithColor\\.textContent='([^']+)'/);
+const hadithRule = patch.match(/hadithColor\.textContent='([^']+)'/);
 assert.ok(hadithRule, 'the hadith color override must exist');
 assert.equal(hadithRule[1], '#hadithTextContent{color:#000000!important}',
   'the hadith patch must change only the text color, not typography or layout');
