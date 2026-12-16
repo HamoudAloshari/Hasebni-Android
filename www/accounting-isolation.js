@@ -452,26 +452,27 @@
 
   // Remove the exact broken glyph from visible text, including dynamically
   // inserted text. Writes occur only when the token exists, avoiding observer loops.
-  const normalizeBrokenGlyph = value => String(value == null ? '' : value).replace(/n\/n\//g, '');
+  const normalizeBrokenGlyph = value => String(value == null ? '' : value)
+    .replace(/n\/n\//gi, '')
+    .replace(/n\\n\\?/g, '');
   window.__hasebniNormalizeBrokenGlyph = normalizeBrokenGlyph;
+  function cleanTextNode(node) {
+    if (!node || typeof node.nodeValue !== 'string') return false;
+    const before = node.nodeValue;
+    const after = normalizeBrokenGlyph(before);
+    if (after === before) return false;
+    node.nodeValue = after;
+    return true;
+  }
   function cleanVisibleText(root) {
     if (!root || !document.createTreeWalker) return 0;
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    const nodes = [];
+    let removed = 0;
     let node;
     while ((node = walker.nextNode())) {
       const parent = node.parentElement;
       if (parent && /^(SCRIPT|STYLE|TEXTAREA|INPUT)$/i.test(parent.tagName)) continue;
-      if (node.nodeValue && node.nodeValue.includes('n/n/')) nodes.push(node);
-    }
-    let removed = 0;
-    for (const textNode of nodes) {
-      const before = textNode.nodeValue;
-      const after = normalizeBrokenGlyph(before);
-      if (after !== before) {
-        textNode.nodeValue = after;
-        removed += 1;
-      }
+      if (cleanTextNode(node)) removed += 1;
     }
     return removed;
   }
@@ -480,20 +481,10 @@
     const initial = cleanVisibleText(document.body);
     const observer = new MutationObserver(records => {
       for (const record of records) {
-        if (record.type === 'characterData') {
-          const node = record.target;
-          if (node && node.nodeValue && node.nodeValue.includes('n/n/')) {
-            node.nodeValue = normalizeBrokenGlyph(node.nodeValue);
-          }
-        }
+        if (record.type === 'characterData') cleanTextNode(record.target);
         for (const added of Array.from(record.addedNodes || [])) {
-          if (added.nodeType === Node.TEXT_NODE) {
-            if (added.nodeValue && added.nodeValue.includes('n/n/')) {
-              added.nodeValue = normalizeBrokenGlyph(added.nodeValue);
-            }
-          } else if (added.nodeType === Node.ELEMENT_NODE) {
-            cleanVisibleText(added);
-          }
+          if (added.nodeType === Node.TEXT_NODE) cleanTextNode(added);
+          else if (added.nodeType === Node.ELEMENT_NODE) cleanVisibleText(added);
         }
       }
     });
