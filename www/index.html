@@ -1205,7 +1205,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
             </select>
             <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 900; margin: 10px 0; color: #000000;">
                 <input type="checkbox" id="settingShowHadithToggle" checked style="width: 18px; height: 18px; accent-color: var(--primary-dark);">
-                <span>أحاديث البركة</span>
+                <span>إشعار الأحاديث</span>
             </label>
 
             <button class="btn-modal-action" style="background: var(--primary-dark); color: #FFF;" onclick="saveAppSettings()">حفظ الإعدادات</button>
@@ -5339,7 +5339,8 @@ button:has(>img:only-child) img{
  const clean=()=>{
   for(const id of ['settingSecurityPIN','settingSecurityPINConfirm']){
    const el=document.getElementById(id); if(!el)continue;
-   if(/6\s*أرقام\s*\(اختياري\)/.test(el.getAttribute('placeholder')||''))el.removeAttribute('placeholder');
+   const placeholder=el.getAttribute('placeholder')||'';
+   if(/6\s*أرقام\s*\(اختياري\)|تأكيد الرمز/.test(placeholder))el.removeAttribute('placeholder');
    if((el.value||'').trim()==='6 أرقام (اختياري)'||(el.value||'').trim()==='تأكيد الرمز')el.value='';
   }
  };
@@ -5565,19 +5566,32 @@ const oldExternalFileHandler=window.erpHandleExternalAppsFile;
 if(typeof oldExternalFileHandler==='function'&&!oldExternalFileHandler.__hasebniExternalUndo){
  const wrappedExternalFileHandler=function(event){
   const file=event&&event.target&&event.target.files&&event.target.files[0];
+  if(file)window.__hasebniExternalAppRestorePending={fileName:String(file.name||''),startedAt:Date.now()};
+  // Let the established importer read the selected File and open its PIN/review
+  // prompt first. Then dismiss the ERP shell that otherwise remains above it.
+  const result=oldExternalFileHandler.apply(this,arguments);
   if(file){
-   window.__hasebniExternalAppRestorePending={fileName:String(file.name||''),startedAt:Date.now()};
-   // The file is already in memory. Close the accounting drawer before the
-   // established ERP importer opens its next review/confirmation screen.
    try{
     if(typeof window.erpCloseDrawer==='function')window.erpCloseDrawer();
     else{
      document.getElementById('erpInternalDrawer')?.classList.remove('open');
      document.getElementById('erpDrawerOverlay')?.classList.remove('open');
     }
-   }catch(error){console.warn('[Hasebni] Could not close ERP drawer after file selection',error);}
+    const suite=document.getElementById('erpSuiteModal');
+    if(suite&&getComputedStyle(suite).display!=='none'){
+     if(typeof window.closeModal==='function')window.closeModal('erpSuiteModal');
+     else{
+      suite.style.setProperty('display','none','important');
+      suite.setAttribute('aria-hidden','true');
+     }
+    }
+    if(suite&&getComputedStyle(suite).display!=='none'){
+     suite.style.setProperty('display','none','important');
+     suite.setAttribute('aria-hidden','true');
+    }
+   }catch(error){console.warn('[Hasebni] Could not dismiss ERP shell after file selection',error);}
   }
-  return oldExternalFileHandler.apply(this,arguments);
+  return result;
  };
  wrappedExternalFileHandler.__hasebniExternalUndo=true;
  window.erpHandleExternalAppsFile=wrappedExternalFileHandler;
