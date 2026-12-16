@@ -34,6 +34,8 @@ jobs:
         run: node scripts/verify-backup-center-routing.mjs
       - name: Verify scoped backup history, rollback, retry and privacy policy
         run: node scripts/verify-scoped-backup-v2.mjs
+      - name: Verify four requested UI and import-undo repairs
+        run: node scripts/verify-four-targeted-repairs.mjs
       - name: Build web assets
         run: npm run build
       - name: Copy independent accounting storage into the Android web bundle
