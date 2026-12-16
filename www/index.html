@@ -5565,7 +5565,18 @@ const oldExternalFileHandler=window.erpHandleExternalAppsFile;
 if(typeof oldExternalFileHandler==='function'&&!oldExternalFileHandler.__hasebniExternalUndo){
  const wrappedExternalFileHandler=function(event){
   const file=event&&event.target&&event.target.files&&event.target.files[0];
-  if(file)window.__hasebniExternalAppRestorePending={fileName:String(file.name||''),startedAt:Date.now()};
+  if(file){
+   window.__hasebniExternalAppRestorePending={fileName:String(file.name||''),startedAt:Date.now()};
+   // The file is already in memory. Close the accounting drawer before the
+   // established ERP importer opens its next review/confirmation screen.
+   try{
+    if(typeof window.erpCloseDrawer==='function')window.erpCloseDrawer();
+    else{
+     document.getElementById('erpInternalDrawer')?.classList.remove('open');
+     document.getElementById('erpDrawerOverlay')?.classList.remove('open');
+    }
+   }catch(error){console.warn('[Hasebni] Could not close ERP drawer after file selection',error);}
+  }
   return oldExternalFileHandler.apply(this,arguments);
  };
  wrappedExternalFileHandler.__hasebniExternalUndo=true;
