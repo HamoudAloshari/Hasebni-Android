@@ -1473,7 +1473,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
             </div>
             <div class="erp-drawer-list">
 <button type="button" class="erp-drawer-row" onclick="erpCloseDrawer(); erpOpenNotes();"><span><span class="erp-drw-ico" style="color:#7C3AED;">📝</span> ملاحظات الإدارة</span><span>‹</span></button>
-<button id="erpBackupCenterAccountingItem" type="button" class="erp-drawer-row"><span><span class="erp-drw-ico" style="color:#0D9488;">🗄️</span> مركز النسخ والاستعادة</span><span>‹</span></button>
+<button id="erpBackupCenterAccountingItem" type="button" class="erp-drawer-row" onclick="return window.hasebniOpenBackupCenterFromDrawer('accounting')"><span><span class="erp-drw-ico" style="color:#0D9488;">🗄️</span> مركز النسخ والاستعادة</span><span>‹</span></button>
 <button type="button" class="erp-drawer-row" onclick="erpCloseDrawer(); erpOpenSection('purchaseOrders','create');"><span><span class="erp-drw-ico" style="color:#D97706;">🛒</span> إنشاء طلب شراء</span><span>‹</span></button>
               <button type="button" class="erp-drawer-row" onclick="erpCloseDrawer(); erpOpenValuePlusModal();"><span><span class="erp-drw-ico" style="color:#990024;">📈</span> الربح والنمو</span><span>‹</span></button>
               <button type="button" class="erp-drawer-row" onclick="erpCloseDrawer(); erpOpenSection('journal','coa');"><span><span class="erp-drw-ico" style="color:#7C3AED;">📒</span> دليل الحسابات</span><span>‹</span></button>
@@ -5305,19 +5305,19 @@ button:has(>img:only-child) img{
 
 
 <style id="hasebni-settings-tight-layout-final">
-#settingsModal{padding:2px!important;align-items:center!important}
-#settingsModal .modal-card-box{box-sizing:border-box!important;width:calc(100% - 12px)!important;max-width:560px!important;max-height:calc(100dvh - 4px)!important;overflow-y:auto!important;padding:6px 8px!important;font-size:11px!important;line-height:1.15!important}
-#settingsModal .modal-card-box h3{font-size:15px!important;margin:0 0 2px!important;line-height:1.15!important}
-#settingsModal #settingsLogoPreview{width:34px!important;height:34px!important;border-width:2px!important}
-#settingsModal .modal-card-box>div[style*="text-align: center"]{margin-bottom:2px!important}
-#settingsModal label{font-size:11px!important;line-height:1.1!important;margin:1px 0 0!important}
-#settingsModal .app-field-input{box-sizing:border-box!important;min-height:27px!important;height:27px!important;padding:2px 6px!important;margin:0 0 1px!important;font-size:11.5px!important;line-height:1.1!important}
-#settingsModal #settingSecurityPIN,#settingsModal #settingSecurityPINConfirm{height:30px!important;min-height:30px!important;padding:2px 6px!important}
-#settingsModal .btn-modal-action{min-height:30px!important;padding:3px 7px!important;margin:2px 0 0!important;font-size:11.5px!important;line-height:1.15!important}
-#settingsModal hr{margin:2px 0!important}
-#settingsModal .modal-card-box>div[style*="background: var(--primary-soft)"]{padding:3px!important;margin:2px 0!important}
-#settingsModal .modal-card-box>div[style*="background: #FFFBEB"]{padding:3px 5px!important;margin:2px 0!important;font-size:10px!important;line-height:1.1!important}
-#settingsModal .modal-card-box>label[style*="display: flex"]{margin:2px 0!important}
+#settingsModal{padding:1px!important;align-items:center!important}
+#settingsModal .modal-card-box{box-sizing:border-box!important;width:calc(100% - 10px)!important;max-width:560px!important;max-height:calc(100dvh - 2px)!important;overflow-y:auto!important;padding:3px 5px!important;font-size:10.5px!important;line-height:1.05!important}
+#settingsModal .modal-card-box h3{font-size:13.5px!important;margin:0 0 1px!important;line-height:1.05!important}
+#settingsModal #settingsLogoPreview{width:28px!important;height:28px!important;border-width:1.5px!important}
+#settingsModal .modal-card-box>div[style*="text-align: center"]{margin-bottom:1px!important}
+#settingsModal label{font-size:10px!important;line-height:1!important;margin:0!important}
+#settingsModal .app-field-input{box-sizing:border-box!important;min-height:24px!important;height:24px!important;padding:1px 5px!important;margin:0!important;font-size:10.5px!important;line-height:1!important}
+#settingsModal #settingSecurityPIN,#settingsModal #settingSecurityPINConfirm{height:27px!important;min-height:27px!important;padding:1px 5px!important}
+#settingsModal .btn-modal-action{min-height:27px!important;padding:2px 6px!important;margin:1px 0 0!important;font-size:10.5px!important;line-height:1.05!important}
+#settingsModal hr{margin:1px 0!important}
+#settingsModal .modal-card-box>div[style*="background: var(--primary-soft)"]{padding:2px!important;margin:1px 0!important}
+#settingsModal .modal-card-box>div[style*="background: #FFFBEB"]{padding:2px 4px!important;margin:1px 0!important;font-size:9.5px!important;line-height:1!important}
+#settingsModal .modal-card-box>label[style*="display: flex"]{margin:1px 0!important}
 </style>
 <script id="hasebni-pin-placeholder-cleanup">
 (()=> {
@@ -5370,7 +5370,7 @@ window.__hasebniFourTargetedRepairsInstalled=true;
 /* 1) Faster movement for both app drawers and their accordion arrows. */
 const motion=document.createElement('style');
 motion.id='hasebni-four-targeted-motion';
-motion.textContent='.side-drawer-box,.erp-drawer{transition-property:right,left,transform!important;transition-duration:70ms!important;transition-timing-function:cubic-bezier(.2,.8,.2,1)!important;will-change:right,left}.side-drawer-overlay,.erp-drawer-overlay{transition:opacity 70ms ease!important}.drawer-link-item,.erp-drawer-row,.erp-acc-head,.erp-acc-chev,.btn-modal-action{transition-duration:70ms!important}';
+motion.textContent='.side-drawer-box,.erp-drawer{transition-property:right,left,transform!important;transition-duration:50ms!important;transition-timing-function:cubic-bezier(.2,.8,.2,1)!important;will-change:right,left}.side-drawer-overlay,.erp-drawer-overlay{transition:opacity 50ms ease!important}.drawer-link-item,.erp-drawer-row,.erp-acc-head,.erp-acc-chev,.btn-modal-action{transition-duration:50ms!important}';
 document.head.appendChild(motion);
 
 /* 2) Hadith text: color only. No font, size, weight, spacing or background changes. */
@@ -5442,14 +5442,6 @@ window.hasebniOpenBackupCenterFromDrawer=openCentre;
 // One capture-phase event handler handles both app drawers before inline/legacy handlers.
 document.addEventListener('click',event=>{
  const target=event.target&&event.target.nodeType===3?event.target.parentElement:event.target;
- const accountingRow=target&&target.closest?target.closest('#erpBackupCenterAccountingItem'):null;
- if(accountingRow){
-  event.preventDefault();
-  event.stopPropagation();
-  if(typeof event.stopImmediatePropagation==='function')event.stopImmediatePropagation();
-  openCentre('accounting');
-  return;
- }
  const ledgerRow=target&&target.closest?target.closest('#drawerBackupCenterItem'):null;
  if(ledgerRow){
   event.preventDefault();
