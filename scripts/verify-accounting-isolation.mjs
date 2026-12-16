@@ -67,7 +67,7 @@ function makeIndexedDB() {
 function createContext(indexedDB, initialAppData) {
   const textNode = {
     nodeType: 3,
-    nodeValue: 'broken glyph n/n/ must disappear',
+    nodeValue: 'broken glyph n/n/ and ' + brokenBackslashToken + ' must disappear',
     parentElement: { tagName: 'SPAN' }
   };
   const body = { _nodes: [textNode] };
@@ -138,6 +138,7 @@ function createContext(indexedDB, initialAppData) {
   return { window, document, observer: () => observerInstance, textNode };
 }
 
+const brokenBackslashToken = 'n' + '\\' + 'n' + '\\';
 const indexedDB = makeIndexedDB();
 const appData = {
   customers: [{ id: 'ledger-customer' }],
@@ -207,22 +208,22 @@ assert.equal(secondAppData.products[0].id, 'legacy-product',
   'main Hasebni payload must not overwrite the independent accounting database');
 assert.equal(secondAppData.settings.activeErpWarehouseId, 'WH-LEGACY');
 
-// Verify the actual text cleanup helper and its MutationObserver path.
+// Verify the exact screenshot glyphs in initial and dynamically inserted text.
 assert.equal(second.window.__hasebniNormalizeBrokenGlyph('n/n/Account'), 'Account');
-assert.equal(second.window.__hasebniNormalizeBrokenGlyph('n\\\\n\\\\Account'), 'Account');
+assert.equal(second.window.__hasebniNormalizeBrokenGlyph(brokenBackslashToken + 'Account'), 'Account');
 assert.equal(second.textNode.nodeValue.includes('n/n/'), false,
   'initial visible text scan must remove n/n/');
-assert.equal(second.textNode.nodeValue.includes('n\\\\n\\\\'), false,
+assert.equal(second.textNode.nodeValue.includes(brokenBackslashToken), false,
   'initial visible text scan must remove the backslash-corrupted token');
 const dynamicText = {
   nodeType: 3,
-  nodeValue: 'Late text n/n/ and n\\\\n\\\\ glyph',
+  nodeValue: 'Late text n/n/ and ' + brokenBackslashToken + ' glyph',
   parentElement: { tagName: 'SPAN' }
 };
 second.observer().callback([{ type: 'childList', addedNodes: [dynamicText] }]);
 assert.equal(dynamicText.nodeValue.includes('n/n/'), false,
   'dynamically inserted text must also remove n/n/');
-assert.equal(dynamicText.nodeValue.includes('n\\\\n\\\\'), false,
+assert.equal(dynamicText.nodeValue.includes(brokenBackslashToken), false,
   'dynamically inserted text must also remove the backslash-corrupted token');
 
 console.log('PASS: accounting database is separate, encrypted, migrated, and restored independently.');
