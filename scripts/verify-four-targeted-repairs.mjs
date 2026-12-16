@@ -39,6 +39,21 @@ assert.ok(patch.includes('window.erpHandleExternalAppsFile=wrappedExternalFileHa
           patch.includes("type:'external-merge-v2'"),
   'the agreed external-app restore and merge undo functionality must be preserved');
 
+const finalPickerStart=html.lastIndexOf('window.openScopedExternalImportPicker=function(kind){');
+assert.ok(finalPickerStart>=0,'final shared external-app picker must be present');
+const pickerLayer=html.slice(finalPickerStart,finalPickerStart+9000);
+assert.ok(pickerLayer.includes('const input=getExternalInput();')&&
+          pickerLayer.includes('input.dataset.expectedKind=kind;')&&
+          pickerLayer.includes('input.click();'),
+  'both backup centres must use the dedicated scoped document picker');
+assert.ok(pickerLayer.includes('closeBackupCenterAfterExternalSelection(expected);')&&
+          pickerLayer.includes('window.importBackupFile(event);')&&
+          pickerLayer.includes('window.handleExternalImportFile({target:{files:[file],value:\'\'}});'),
+  'the selected file must close its source centre before entering the existing JSON/SQLite importer');
+assert.ok(!pickerLayer.includes("const input=$('externalImportFile');")&&
+          !pickerLayer.includes('window.openExternalImportModal();\n    }else{'),
+  'the generic import modal must not be opened over the document picker');
+
 console.log('PASS: settings dimensions reduced.');
 console.log('PASS: accounting sidebar has a single consolidated opener.');
 console.log('PASS: both drawer transitions are faster.');
