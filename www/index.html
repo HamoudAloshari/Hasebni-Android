@@ -4108,6 +4108,7 @@ function bindBackupDrawerButtons(){
   if(button.dataset.hasebniFourBackupBound==='1')return;
   const attr=button.getAttribute('onclick')||'';
   const kind=attr.includes("'accounting'")||attr.includes('"accounting"')?'accounting':'ledger';
+  button.onclick=null;
   button.removeAttribute('onclick');
   button.dataset.hasebniFourBackupBound='1';
   button.addEventListener('click',event=>{
@@ -4186,8 +4187,7 @@ if(typeof baseExternalMerge==='function'&&!baseExternalMerge.__hasebniFourUndo){
     const currentStack=await getUndoStack();
     const preserved=currentStack.slice(0,stackBefore.length);
     preserved.push({type:'external-merge-v2',ac:addedCustomerIds,at:addedTransactionIds,newCustomers,changedCustomers,when:Date.now()});
-    await saveUndoStack(preserved);
-    showUndoButton();
+    try{await saveUndoStack(preserved);showUndoButton();}catch(error){console.warn('[Hasebni] Could not save enriched import undo; the previous undo record remains available',error);}
    }
    window.__hasebniExternalAppRestorePending=null;
    return result;
@@ -4242,11 +4242,12 @@ async function performImportUndo(){
    if(typeof window.showAppToast==='function')window.showAppToast('انتهت نقطة التراجع.','التراجع');
    return;
   }
-  if(typeof window.executeRollbackPrevious!=='function'){
+  const rollback=window.executeRollbackPrevious||(typeof executeRollbackPrevious==='function'?executeRollbackPrevious:null);
+  if(typeof rollback!=='function'){
    if(typeof window.showAppToast==='function')window.showAppToast('التراجع غير متاح.','تنبيه');
    return;
   }
-  window.executeRollbackPrevious();
+  rollback();
   return;
  }
  if(!(typeof window.hasebniHasPin==='function'&&window.hasebniHasPin())){
@@ -4328,14 +4329,18 @@ if(document.body)undoObserver.observe(document.body,{childList:true,subtree:true
 window.hasebniUndoLastImport=performImportUndo;
 async function syncExternalRestoreUndoVisibility(){
  try{
-  const stack=await getUndoStack();
-  if(stack.some(item=>item&&item.type==='external-app-restore')&&
-     localStorage.getItem('hasebni_vault_emergency_rollback')!=='1'){
-   const clean=stack.filter(item=>!item||item.type!=='external-app-restore');
-   await saveUndoStack(clean);
+  let stack=await getUndoStack();
+  const rollbackReady=localStorage.getItem('hasebni_vault_emergency_rollback')==='1';
+  const hasExternalMarker=stack.some(item=>item&&item.type==='external-app-restore');
+  if(rollbackReady&&!hasExternalMarker){
+   stack.push({type:'external-app-restore',when:Date.now(),fileName:'restore'});
+   await saveUndoStack(stack);
+  }else if(!rollbackReady&&hasExternalMarker){
+   stack=stack.filter(item=>!item||item.type!=='external-app-restore');
+   await saveUndoStack(stack);
   }
   const latest=(await getUndoStack()).slice(-1)[0];
-  if(latest&&latest.type==='external-app-restore'&&localStorage.getItem('hasebni_vault_emergency_rollback')==='1')showUndoButton();
+  if(latest&&latest.type==='external-app-restore'&&rollbackReady)showUndoButton();
  }catch(error){console.warn('[Hasebni] Undo visibility refresh',error);}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncExternalRestoreUndoVisibility,{once:true});
