@@ -3145,6 +3145,19 @@ function getKind(item){
   const key=String(item&&item.key||'');
   return key.startsWith('snap_accounting_')?'accounting':key.startsWith('snap_ledger_')?'ledger':'';
 }
+function hasebniShowBackupSuccessMark(){
+  const old=document.getElementById('hasebniBackupSuccessMark');
+  if(old)old.remove();
+  const mark=document.createElement('div');
+  mark.id='hasebniBackupSuccessMark';
+  mark.setAttribute('role','status');
+  mark.setAttribute('aria-label','تم');
+  mark.textContent='✓';
+  Object.assign(mark.style,{position:'fixed',left:'50%',top:'50%',transform:'translate(-50%,-50%) scale(.65)',width:'58px',height:'58px',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',background:'#16A34A',color:'#fff',font:'900 36px/1 Arial,sans-serif',boxShadow:'0 8px 28px #0003',zIndex:'999999',opacity:'0',transition:'transform .22s ease,opacity .22s ease',pointerEvents:'none'});
+  document.body.appendChild(mark);
+  requestAnimationFrame(()=>{mark.style.opacity='1';mark.style.transform='translate(-50%,-50%) scale(1)';});
+  setTimeout(()=>{mark.style.opacity='0';mark.style.transform='translate(-50%,-50%) scale(.85)';setTimeout(()=>mark.remove(),240);},850);
+}
 window.saveScopedLocalBackup=async function(kind){
   if(!['ledger','accounting'].includes(kind))return false;
   window.__hasebniScopedBackupBusy=window.__hasebniScopedBackupBusy||{};
@@ -3178,7 +3191,7 @@ window.saveScopedLocalBackup=async function(kind){
     for(const old of same)if(old.key!==key&&!keepKeys.has(old.key))await idbDelete(old.key);
     if(appData&&appData.settings){appData.settings.lastLocalSnapshotTime=timestamp;saveStoreData();}
     await window.renderScopedBackupLocalHistory(kind);
-    showAppToast('تم حفظ نسخة محلية مستقلة لـ'+appKindName(kind)+'.','النسخ المحلي');
+    hasebniShowBackupSuccessMark();
     return true;
   }catch(error){
     if(key){try{await idbDelete(key);}catch(_){}}
@@ -4752,7 +4765,7 @@ button:has(>img:only-child) img{
     console.error('Could not open scoped backup centre:',kind,error);
     const id=kind==='ledger'?'backupCenterLedgerModal':'backupCenterAccountingModal';
     const modal=document.getElementById(id);
-    if(modal)modal.style.display='flex';
+    if(modal){modal.style.display='flex';modal.classList.add('open');modal.setAttribute('aria-hidden','false');}
    }
   },60);
   return true;
