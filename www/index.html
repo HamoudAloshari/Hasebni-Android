@@ -405,7 +405,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
         <p style="font-size: 13px; color: var(--pure-black); margin-bottom: 14px;" id="pinLockSubtitle">أدخل رمز PIN أو استخدم البصمة</p>
 
         <button type="button" class="btn-bio-trigger-main" onclick="triggerBiometricUnlock()">
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-inline-end:7px"><path d="M12 11a2 2 0 0 0-2 2c0 3.5-.5 5.5-1.5 7"/><path d="M14 13c0 4-.5 6.5-1.5 8"/><path d="M8 13c0 2-.2 3.8-1 5.5"/><path d="M16 13c0 2.8-.2 5.3-.8 7"/><path d="M7.5 10a4.5 4.5 0 0 1 9 0"/><path d="M5 10a7 7 0 0 1 14 0"/><path d="M12 4a6 6 0 0 0-6 6"/></svg> <span>الفتح ببصمة الإصبع</span> <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;margin-inline-start:5px;width:17px;height:17px;border-radius:50%;background:#166534;color:#FFFFFF;font-size:11px;font-weight:900;">✓</span>
+            <span aria-hidden="true" style="font-size:31px;line-height:1;vertical-align:middle;margin-inline-end:7px;color:#0D9488;filter:drop-shadow(0 1px 2px #0D948855);">🫆</span><span>الفتح بالبصمة</span>
         </button>
 
         <div class="pin-dots-row">
@@ -1088,14 +1088,14 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
     <div class="app-popup-modal" id="externalImportModal">
         <div class="modal-card-box">
             <h3>📥 استيراد من تطبيق آخر</h3>
-            <p class="modal-desc-black">يدعم CSV وJSON وقواعد SQLite. اختر ملف النسخة وراجع معاينة البيانات قبل الاستيراد. لن تُحذف بياناتك الحالية.</p>
+            <p class="modal-desc-black">اختر ملف النسخة، ثم راجع البيانات قبل الاستيراد.</p>
             <input type="file" id="externalImportFile" class="app-field-input" accept=".csv,.txt,.json,.db,.sqlite,.sqlite3,text/csv,application/json,application/octet-stream" onchange="handleExternalImportFile(event)">
             <div id="externalImportMappingBox" style="display:none; margin-top:8px;">
                 <div id="externalImportSqliteBox" style="display:none;margin-bottom:10px;padding:9px;border:1px solid #CBD5E1;border-radius:9px;background:#F8FAFC;">
                     <label style="font-size:12px;font-weight:900;display:block;margin-bottom:5px;">جدول الاستيراد</label>
                     <select id="externalImportSqliteSource" class="app-field-input" onchange="selectExternalImportSqliteSource(this.value)"></select>
                     <div id="externalImportSqliteInfo" style="font-size:11px;line-height:1.6;color:#1E293B;font-weight:800;"></div>
-                    <div style="font-size:10.5px;line-height:1.7;color:#1E293B;font-weight:800;margin-top:5px;">تتم قراءة ملف DB داخل التطبيق على جهازك، ولا يُرفع ملف قاعدة البيانات إلى خادم حاسبني. يحتاج تحميل محرك SQLite أول مرة إلى اتصال بالإنترنت. الحد الأقصى للملف 50 MB.</div>
+                    <div style="font-size:10.5px;line-height:1.7;color:#1E293B;font-weight:800;margin-top:5px;">تُقرأ القاعدة على جهازك ولا تُرفع. يلزم الإنترنت لتحميل SQLite أول مرة. الحد الأقصى 50 MB.</div>
                 </div>
                 <div id="externalImportRowsCount" style="font-size:12px; font-weight:900; margin-bottom:8px; color:var(--primary-dark);"></div>
                 <label style="font-size:12px;font-weight:900;">عمود اسم الحساب (مطلوب)</label>
@@ -4770,5 +4770,122 @@ button:has(>img:only-child) img{
   },60);
   return true;
  };
+})();
+</script>
+
+<style id="hasebni-import-mode-and-biometric-ui">
+#externalImportModeActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+#externalImportModeActions button{min-height:42px!important;font-size:13px!important;font-weight:900!important}
+#hasebniImportMergeBtn{background:#0F766E!important;color:#fff!important}
+#hasebniImportReplaceBtn{background:#9F1239!important;color:#fff!important}
+#pinLockScreen .btn-bio-trigger-main [aria-hidden="true"]{font-size:31px!important}
+</style>
+<script id="hasebni-import-merge-replace-real-actions">
+(()=>{
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ let mode='merge',busy=false;
+ const labelMode=()=>mode==='replace'?'استبدال بالكامل':'دمج مع الحالي';
+ function installImportButtons(){
+  const box=$('externalImportMappingBox');
+  if(!box)return;
+  const old=box.querySelector('button[onclick="executeExternalImport()"]');
+  if(!old)return;
+  if($('externalImportModeActions')){old.remove();return;}
+  const actions=document.createElement('div');
+  actions.id='externalImportModeActions';
+  actions.innerHTML='<button id="hasebniImportMergeBtn" type="button">دمج مع الحالي</button><button id="hasebniImportReplaceBtn" type="button">استبدال بالكامل</button>';
+  old.replaceWith(actions);
+  $('hasebniImportMergeBtn').addEventListener('click',()=>start('merge'));
+  $('hasebniImportReplaceBtn').addEventListener('click',()=>start('replace'));
+ }
+ async function start(next){
+  if(busy)return;
+  mode=next;
+  if(typeof window.executeExternalImport!=='function'){
+   window.showAppToast?.('الاستيراد غير متاح حالياً.','تنبيه');return;
+  }
+  busy=true;
+  try{
+   const result=window.executeExternalImport();
+   if(result&&typeof result.then==='function')await result;
+  }catch(error){
+   window.showAppToast?.('تعذر الاستيراد: '+String(error?.message||error),'خطأ');
+  }finally{
+   busy=false;
+  }
+ }
+ // Short, human wording for the preview and the final confirmation.
+ const baseConfirm=window.showAppConfirm;
+ if(typeof baseConfirm==='function'&&!baseConfirm.__hasebniShortImportCopy){
+  const wrappedConfirm=function(message,onYes,onNo,title){
+   let msg=String(message||'');
+   if(msg.includes('مراجعة قبل الدمج:')){
+    msg=msg.replace('مراجعة قبل الدمج:','مراجعة الاستيراد:')
+      .replace('أسماء الحسابات الفريدة تقريبًا:','حسابات فريدة:')
+      .replace('صفوف يحتمل مطابقتها لحساب موجود:','مطابقات محتملة:')
+      .replace('صفوف مكررة داخل الملف تقريبًا:','صفوف مكررة:')
+      .replace('الصفوف التي تحتوي مبالغ:','صفوف بمبالغ:')
+      .replace('الصفوف بلا اسم:','بلا اسم:')
+      .replace('التواريخ المكتوبة غير المفهومة وسيتم تجاهل صفوفها:','تواريخ غير صالحة:')
+      .replace('لن تُحذف بيانات حاسبني الحالية. راجع الأعمدة قبل تأكيد الدمج. هل تريد المتابعة؟',
+        mode==='replace'?'سيُستبدل دفتر حاسبني بالكامل ببيانات الملف.':'ستُضاف البيانات الجديدة دون حذف بياناتك الحالية.');
+   }
+   const yes=typeof onYes==='function'?async function(){
+    if(mode!=='replace')return onYes.apply(this,arguments);
+    let backup=null;
+    try{
+     // Preserve a verified recovery copy before any destructive replacement.
+     backup={customers:JSON.parse(JSON.stringify(appData.customers||[])),transactions:JSON.parse(JSON.stringify(appData.transactions||[])),savedAt:Date.now()};
+     if(typeof idbSet!=='function'||!await idbSet('hasebni_before_full_import_replace',backup))
+      throw new Error('تعذر حفظ نسخة أمان قبل الاستبدال؛ لم تتغير بياناتك.');
+     const check=await idbGet('hasebni_before_full_import_replace');
+     if(!check||!Array.isArray(check.customers)||!Array.isArray(check.transactions))
+      throw new Error('تعذر التحقق من نسخة الأمان؛ لم تتغير بياناتك.');
+     appData.customers=[];
+     appData.transactions=[];
+     saveStoreData();
+     const result=await onYes.apply(this,arguments);
+     if(typeof flushStore==='function')await flushStore();
+     const persisted=await idbGet('master_payload');
+     if(!persisted||!Array.isArray(persisted.customers)||!Array.isArray(persisted.transactions))
+      throw new Error('لم يكتمل حفظ البيانات المستوردة.');
+     if(!appData.customers.length&&!appData.transactions.length)
+      throw new Error('لم ينتج عن الملف أي حساب أو حركة؛ أُعيدت بياناتك السابقة.');
+     window.renderAccountList?.();
+     window.updateTotalsDisplay?.();
+     mode='merge';
+     return result;
+    }catch(error){
+     if(backup){
+      appData.customers=backup.customers;
+      appData.transactions=backup.transactions;
+      saveStoreData();
+      try{if(typeof flushStore==='function')await flushStore();}catch(_){}
+     }
+     mode='merge';
+     window.showAppToast?.(String(error?.message||error),'لم يتم الاستبدال');
+     return false;
+    }
+   }:onYes;
+   return baseConfirm.call(this,msg,yes,onNo,title);
+  };
+  wrappedConfirm.__hasebniShortImportCopy=true;
+  window.showAppConfirm=wrappedConfirm;
+ }
+ const count=$('externalImportRowsCount');
+ if(count&&!count.dataset.hasebniShortCopy){
+  const shorten=()=>{
+   const raw=count.textContent||'';
+   const m=raw.match(/(\d[\d,]*)\s*صف[اً]?[ًا]?\s*و\s*(\d+)\s*عمود/);
+   if(m)count.textContent=m[1]+' صفوف • '+m[2]+' أعمدة'+(/تلقائي/.test(raw)?' • تعرّف تلقائي':'');
+  };
+  new MutationObserver(shorten).observe(count,{childList:true,characterData:true,subtree:true});
+  count.dataset.hasebniShortCopy='1';
+  shorten();
+ }
+ const mapping=$('externalImportMappingBox');
+ if(mapping)new MutationObserver(installImportButtons).observe(mapping,{childList:true,subtree:true});
+ installImportButtons();
 })();
 </script>
