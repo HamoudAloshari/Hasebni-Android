@@ -5105,6 +5105,20 @@ html[data-theme="dark"] .hasebni-v7611-empty-action{background:#172033!important
     }
     return input;
   }
+  function closeBackupCenterAfterExternalSelection(kind){
+    const id=kind==='accounting'?'backupCenterAccountingModal':'backupCenterLedgerModal';
+    const modal=$(id);
+    if(!modal)return;
+    try{if(typeof window.closeModal==='function')window.closeModal(id);}catch(error){
+      console.warn('[Hasebni] Could not close backup centre after file selection',error);
+    }
+    modal.style.setProperty('display','none','important');
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+    modal.dataset.hasebniNavOpen='0';
+    if(kind==='accounting')document.body.classList.remove('hasebni-accounting-backup-open');
+  }
+
   function handleExternalBackupSelection(){
     const input=$('hasebniScopedExternalBackupInput');
     const file=input&&input.files&&input.files[0];
@@ -5118,13 +5132,16 @@ html[data-theme="dark"] .hasebni-v7611-empty-action{background:#172033!important
         toast('استيراد ملفات النسخ غير متاح في هذه النسخة.','استيراد');
         return;
       }
+      closeBackupCenterAfterExternalSelection(expected);
       window.importBackupFile(event);
+      input.value='';
       return;
     }
 
     if(/\.(db|sqlite|sqlite3)$/i.test(name)){
       if(expected!=='ledger'){
         toast('ملفات قواعد البيانات الخارجية تُستورد من مركز نسخ حاسبني فقط.','نوع ملف غير مدعوم');
+        input.value='';
         return;
       }
       if(typeof window.openExternalImportModal!=='function'||
@@ -5132,28 +5149,26 @@ html[data-theme="dark"] .hasebni-v7611-empty-action{background:#172033!important
         toast('أداة فحص قاعدة البيانات غير متاحة في هذه النسخة.','استيراد');
         return;
       }
+      closeBackupCenterAfterExternalSelection(expected);
       window.openExternalImportModal();
       window.handleExternalImportFile({target:{files:[file],value:''}});
+      input.value='';
       return;
     }
 
     toast('اختر ملف JSON أو SQLite أو DB','نوع ملف غير مدعوم');
+    input.value='';
   }
   window.openScopedExternalImportPicker=function(kind){
     if(!['ledger','accounting'].includes(kind))return;
-    const input=$('externalImportFile');
+    const input=getExternalInput();
     if(!input){
       toast('تعذر فتح اختيار الملف.','استيراد');
       return;
     }
-    if(typeof window.openExternalImportModal==='function'){
-      window.openExternalImportModal();
-    }else{
-      const modal=$('externalImportModal');
-      if(modal)modal.style.display='flex';
-    }
     input.value='';
     input.accept='*/*';
+    input.dataset.expectedKind=kind;
     input.click();
   };
 
