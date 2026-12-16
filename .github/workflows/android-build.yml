@@ -32,7 +32,7 @@ jobs:
         run: node scripts/verify-first-install-pro-trial.mjs
       - name: Verify direct backup-centre routing and wording
         run: node scripts/verify-backup-center-routing.mjs
-      - name: Build web assets
+      - name: Verify scoped backup history, rollback, retry and privacy policy\n        run: node scripts/verify-scoped-backup-v2.mjs\n      - name: Build web assets
         run: npm run build
       - name: Copy independent accounting storage into the Android web bundle
         run: |
