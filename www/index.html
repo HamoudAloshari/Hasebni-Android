@@ -1235,11 +1235,11 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
                 <div><label>اسم المنتج</label><input id="bizProductName" class="app-field-input" placeholder="اسم المنتج"></div>
                 <div><label>الباركود</label><input id="bizProductBarcode" class="app-field-input" placeholder="امسح أو اكتب الرمز"></div>
-                <div><label>تكلفة الشراء</label><input id="bizProductCost" type="number" min="0" step="0.01" class="app-field-input" value="0"></div>
-                <div><label>سعر البيع</label><input id="bizProductPrice" type="number" min="0" step="0.01" class="app-field-input" value="0"></div>
+                <div><label>تكلفة الشراء</label><input id="bizProductCost" type="number" min="0" step="0.01" class="app-field-input" value=""></div>
+                <div><label>سعر البيع</label><input id="bizProductPrice" type="number" min="0" step="0.01" class="app-field-input" value=""></div>
                 <div><label>عملة المنتج</label><select id="bizProductCurrency" class="app-field-input"><option value="YER">ريال يمني</option><option value="SAR">ريال سعودي</option><option value="USD">دولار أمريكي</option></select></div>
-                <div><label>الكمية الافتتاحية</label><input id="bizProductStock" type="number" min="0" step="0.01" class="app-field-input" value="0"></div>
-                <div><label>حد التنبيه</label><input id="bizProductMinStock" type="number" min="0" step="0.01" class="app-field-input" value="0"></div>
+                <div><label>الكمية الافتتاحية</label><input id="bizProductStock" type="number" min="0" step="0.01" class="app-field-input" value=""></div>
+                <div><label>حد التنبيه</label><input id="bizProductMinStock" type="number" min="0" step="0.01" class="app-field-input" value=""></div>
             </div>
             <label style="display:flex;align-items:center;gap:8px;margin:5px 0;"><input type="checkbox" id="bizProductUnlimited" style="width:18px;height:18px;"> مخزون غير محدود</label>
             <button class="btn-modal-action" style="background:var(--primary-dark);color:#FFF;" onclick="addBusinessProduct()">＋ إضافة المنتج</button>
@@ -1314,7 +1314,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
             <label style="font-size:12px;font-weight:900;">قيمة الخصم</label>
             <input type="text" id="quoteDiscount" class="app-field-input" inputmode="decimal" value="0" oninput="updateQuoteTotals()" onfocus="unformatMoneyInput(this)" onblur="formatMoneyInput(this);updateQuoteTotals()">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
-                <div><label style="font-size:12px;font-weight:900;">ضريبة VAT %</label><input type="number" min="0" max="100" step="0.01" id="quoteTaxRate" class="app-field-input" value="0" oninput="updateQuoteTotals()"></div>
+                <div><label style="font-size:12px;font-weight:900;">ضريبة VAT %</label><input type="number" min="0" max="100" step="0.01" id="quoteTaxRate" class="app-field-input" value="" oninput="updateQuoteTotals()"></div>
                 <div><label style="font-size:12px;font-weight:900;">رسوم التوصيل</label><input type="text" inputmode="decimal" id="quoteDeliveryFee" class="app-field-input" value="0" oninput="updateQuoteTotals()" onfocus="unformatMoneyInput(this)" onblur="formatMoneyInput(this);updateQuoteTotals()"></div>
             </div>
             <label style="font-size:12px;font-weight:900;">حالة العرض</label>
@@ -1782,9 +1782,9 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
             <details class="erp-optional-fields">
               <summary>الضريبة والخصم والنقل (اختياري)</summary>
               <div class="erp-grid three" style="margin-top:6px">
-                <div class="erp-field"><label>ضريبة %</label><input id="erpInvTaxRate" type="number" min="0" max="100" step="0.01" value="0" oninput="erpRenderInvoiceTotals()"></div>
-                <div class="erp-field"><label>الخصم</label><input id="erpInvDiscount" type="number" min="0" step="0.01" value="0" oninput="erpRenderInvoiceTotals()"></div>
-                <div class="erp-field"><label>النقل</label><input id="erpInvShipping" type="number" min="0" step="0.01" value="0" oninput="erpRenderInvoiceTotals()"></div>
+                <div class="erp-field"><label>ضريبة %</label><input id="erpInvTaxRate" type="number" min="0" max="100" step="0.01" value="" oninput="erpRenderInvoiceTotals()"></div>
+                <div class="erp-field"><label>الخصم</label><input id="erpInvDiscount" type="number" min="0" step="0.01" value="" oninput="erpRenderInvoiceTotals()"></div>
+                <div class="erp-field"><label>النقل</label><input id="erpInvShipping" type="number" min="0" step="0.01" value="" oninput="erpRenderInvoiceTotals()"></div>
               </div>
             </details>
             <div class="erp-stat-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="erp-stat"><small>الأصناف</small><strong id="erpInvItemsCount">0</strong></div><div class="erp-stat"><small>الإجمالي</small><strong id="erpInvNet">0 ريال يمني</strong></div></div>
@@ -1831,10 +1831,10 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
                 <div class="erp-field erp-barcode-field" style="grid-column:1/-1"><label>الباركود</label><div class="erp-barcode-entry"><input id="erpProductBarcode" inputmode="numeric" autocomplete="off" placeholder="رقم الباركود" oninput="window.erpHandleProductBarcode()" onchange="window.erpHandleProductBarcode()" onkeydown="window.erpHandleProductBarcode(event)"><button type="button" class="erp-btn dark" onclick="window.erpOpenBarcodeScanner('product')" title="مسح باركود الصنف بالكاميرا">📷</button></div></div>
                 <div class="erp-field"><label>الوحدة الأساسية</label><input id="erpProductUnit" placeholder="حبة / كرتون" value="حبة"></div>
                 <div class="erp-field"><label>العملة</label><select id="erpProductCurrency"><option value="YER">ريال يمني</option><option value="SAR">ريال سعودي</option><option value="USD">دولار أمريكي</option></select></div>
-                <div class="erp-field"><label>سعر التكلفة</label><input id="erpProductCost" type="number" min="0" step="0.01" value="0"></div>
-                <div class="erp-field"><label>سعر البيع</label><input id="erpProductPrice" type="number" min="0" step="0.01" value="0"></div>
-                <div class="erp-field"><label>الرصيد الافتتاحي</label><input id="erpProductStock" type="number" min="0" step="0.01" value="0"></div>
-                <div class="erp-field"><label>حد التنبيه</label><input id="erpProductMin" type="number" min="0" step="0.01" value="0"></div>
+                <div class="erp-field"><label>سعر التكلفة</label><input id="erpProductCost" type="number" min="0" step="0.01" value=""></div>
+                <div class="erp-field"><label>سعر البيع</label><input id="erpProductPrice" type="number" min="0" step="0.01" value=""></div>
+                <div class="erp-field"><label>الرصيد الافتتاحي</label><input id="erpProductStock" type="number" min="0" step="0.01" value=""></div>
+                <div class="erp-field"><label>حد التنبيه</label><input id="erpProductMin" type="number" min="0" step="0.01" value=""></div>
                 <div class="erp-field" style="grid-column:1/-1"><label class="erp-check"><input id="erpProductUnlimited" type="checkbox"> مخزون غير محدود (خدمة)</label></div>
               </div>
               <div id="erpProductBarcodeMatchNotice" class="erp-note" style="display:none;border-right-color:#D97706;background:#FFFBEB"><span id="erpProductBarcodeMatchText">هذا الصنف مسجل بالفعل.</span><div class="erp-actions" style="margin-top:6px"><button type="button" class="erp-btn" onclick="window.erpStartPurchaseForScannedProduct()">إضافة كمية عبر فاتورة شراء</button></div></div>
@@ -1919,7 +1919,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
                 <div class="erp-field"><label>اسم الحساب</label><input id="erpFinancialAccountName" placeholder="الصندوق / البنك"></div>
                 <div class="erp-field"><label>النوع</label><select id="erpFinancialAccountType"><option value="cash">صندوق</option><option value="bank">بنك</option><option value="wallet">محفظة</option><option value="other">أخرى</option></select></div>
                 <div class="erp-field"><label>العملة</label><select id="erpFinancialAccountCurrency"><option value="YER">ريال يمني</option><option value="SAR">ريال سعودي</option><option value="USD">دولار أمريكي</option></select></div>
-                <div class="erp-field"><label>الرصيد الافتتاحي</label><input id="erpFinancialAccountOpening" type="number" min="0" step="0.01" value="0"></div>
+                <div class="erp-field"><label>الرصيد الافتتاحي</label><input id="erpFinancialAccountOpening" type="number" min="0" step="0.01" value=""></div>
               </div>
               <div class="erp-actions"><button class="erp-btn green" onclick="erpSaveFinancialAccount()">✓ حفظ الحساب</button></div>
             </div>
@@ -2073,8 +2073,8 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
               </div>
               <div class="erp-grid" style="margin-top:7px;padding-top:7px;border-top:1px solid #E2E8F0;">
                 <div class="erp-field" style="grid-column:1/-1"><label>الحساب</label><input id="erpJrAddAccount" list="erpJournalAccOptions" placeholder="عميل/مورد/صندوق"><datalist id="erpJournalAccOptions"></datalist></div>
-                <div class="erp-field"><label>مدين</label><input id="erpJrAddDebit" type="number" min="0" step="0.01" value="0"></div>
-                <div class="erp-field"><label>دائن</label><input id="erpJrAddCredit" type="number" min="0" step="0.01" value="0"></div>
+                <div class="erp-field"><label>مدين</label><input id="erpJrAddDebit" type="number" min="0" step="0.01" value=""></div>
+                <div class="erp-field"><label>دائن</label><input id="erpJrAddCredit" type="number" min="0" step="0.01" value=""></div>
               </div>
               <div class="erp-actions"><button type="button" class="erp-btn" onclick="erpAddJournalLine()">＋ سطر</button></div>
               <div class="erp-table-wrap"><table class="erp-table"><thead><tr><th>الحساب</th><th>مدين</th><th>دائن</th><th>العملة</th><th>حذف</th></tr></thead><tbody id="erpJrLines"><tr><td colspan="5">أضف أسطر القيد.</td></tr></tbody></table></div>
@@ -2090,7 +2090,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
                 <div class="erp-field" style="grid-column:1/-1"><label>اسم الحساب</label><input id="erpNewFinAccName" placeholder="اسم العميل أو المورد أو الصندوق"></div>
                 <div class="erp-field"><label>التصنيف</label><select id="erpNewFinAccType"><option value="customers">عملاء</option><option value="suppliers">موردين</option><option value="general">حساب عام</option><option value="cash">صندوق</option><option value="bank">بنك</option></select></div>
                 <div class="erp-field"><label>العملة</label><select id="erpNewFinAccCur"><option value="YER">ريال يمني</option><option value="SAR">ريال سعودي</option><option value="USD">دولار أمريكي</option></select></div>
-                <div class="erp-field" style="grid-column:1/-1"><label>رصيد افتتاحي</label><input id="erpNewFinAccOpen" type="number" min="0" step="0.01" value="0"></div>
+                <div class="erp-field" style="grid-column:1/-1"><label>رصيد افتتاحي</label><input id="erpNewFinAccOpen" type="number" min="0" step="0.01" value=""></div>
               </div>
               <div class="erp-actions"><button type="button" class="erp-btn green" onclick="erpCreateUnifiedAccount()">✓ حفظ الحساب</button></div>
             </div>
@@ -2152,7 +2152,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
               <div class="erp-grid" style="margin-top:7px;border-top:1px solid #E2E8F0;padding-top:7px;">
                 <div class="erp-field" style="grid-column:1/-1"><label>الصنف</label><input id="erpPoProduct" list="erpProductOptions" placeholder="اسم الصنف"></div>
                 <div class="erp-field"><label>الكمية</label><input id="erpPoQty" type="number" min="0.01" step="0.01" value="1"></div>
-                <div class="erp-field"><label>السعر</label><input id="erpPoPrice" type="number" min="0" step="0.01" value="0"></div>
+                <div class="erp-field"><label>السعر</label><input id="erpPoPrice" type="number" min="0" step="0.01" value=""></div>
               </div>
               <div class="erp-actions"><button type="button" class="erp-btn" onclick="erpAddPurchaseOrderLine()">＋ إضافة صنف</button></div>
               <div class="erp-table-wrap"><table class="erp-table"><thead><tr><th>الصنف</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th><th>حذف</th></tr></thead><tbody id="erpPoDraftRows"><tr><td colspan="5">أضف الأصناف المطلوبة.</td></tr></tbody></table></div>
@@ -3827,6 +3827,228 @@ setInterval(()=>{if(!document.hidden)scheduledCloudTick()},60000);
 })();
 </script>
 
+
+<style id="hasebni-hide-backup-history-extra">#hsb_history_ledger,#hsb_history_accounting,.hsb-history{display:none!important}</style>
+<script id="hasebni-compact-restore-import-numeric-v1">
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const kinds=['ledger','accounting'];
+function showMark(ok){
+ const old=$('hasebniSimpleResultMark');if(old)old.remove();
+ const mark=document.createElement('div');mark.id='hasebniSimpleResultMark';
+ mark.setAttribute('role','status');mark.setAttribute('aria-label',ok?'نجاح':'فشل');
+ mark.textContent=ok?'✓':'×';
+ Object.assign(mark.style,{position:'fixed',left:'50%',top:'50%',transform:'translate(-50%,-50%) scale(.65)',width:'64px',height:'64px',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',background:ok?'#16A34A':'#B91C1C',color:'#fff',font:'900 40px/1 Arial,sans-serif',boxShadow:'0 8px 28px #0003',zIndex:'2147483647',opacity:'0',transition:'transform .2s ease,opacity .2s ease',pointerEvents:'none'});
+ document.body.appendChild(mark);
+ requestAnimationFrame(()=>{mark.style.opacity='1';mark.style.transform='translate(-50%,-50%) scale(1)';});
+ setTimeout(()=>{mark.style.opacity='0';mark.style.transform='translate(-50%,-50%) scale(.9)';setTimeout(()=>mark.remove(),220);},850);
+}
+window.hasebniShowSimpleResultMark=showMark;
+
+/* Keep backup data internally, but remove the permanent backup lists from both centres. */
+const historyStyle=document.createElement('style');
+historyStyle.id='hasebni-hide-backup-history-lists';
+historyStyle.textContent='#hsb_history_ledger,#hsb_history_accounting,.hsb-history{display:none!important} .hasebni-backup-undo-slot{margin-top:8px} .hasebni-backup-undo-slot button{width:100%;min-height:38px;border-radius:9px;font-weight:900}';
+document.head.appendChild(historyStyle);
+function moveUndoAction(kind){
+ const button=$('hsb_undo_'+kind),modal=$(kind==='accounting'?'backupCenterAccountingModal':'backupCenterLedgerModal');
+ if(!button||!modal||button.dataset.hasebniMoved==='1')return;
+ const card=modal.querySelector('.hasebni-backup-center-card');if(!card)return;
+ const slot=document.createElement('div');slot.className='hasebni-backup-undo-slot';
+ slot.dataset.kind=kind;card.appendChild(slot);slot.appendChild(button);
+ button.dataset.hasebniMoved='1';
+}
+function prepareUndoActions(){kinds.forEach(moveUndoAction);}
+window.addEventListener('load',()=>setTimeout(prepareUndoActions,0),{once:true});
+const bodyObserver=new MutationObserver(()=>prepareUndoActions());
+if(document.body)bodyObserver.observe(document.body,{childList:true,subtree:true});
+
+/* Restore the latest scoped local snapshot only after the existing PIN dialog accepts the PIN. */
+window.restoreScopedLocalBackup=async function(kind){
+ if(!kinds.includes(kind))return false;
+ try{
+  const prefix='snap_'+kind+'_';
+  const meta=(await getLocalSnapshotMeta()).filter(x=>x&&(x.type===kind||String(x.key||'').startsWith(prefix)))
+    .sort((a,b)=>Number(b.timestamp||0)-Number(a.timestamp||0));
+  if(!meta.length){if(typeof showAppToast==='function')showAppToast('لا توجد نسخة.','تنبيه');return false;}
+  if(typeof promptPinDialog!=='function')throw new Error('PIN');
+  promptPinDialog('استعادة نسخة','أدخل PIN المستخدم عند حفظ النسخة',async()=>{
+   try{
+    const entry=await idbGet(meta[0].key);if(!entry)throw new Error('MISSING');
+    let data=entry.data;
+    if(!data&&entry.gzipB64){
+     const bytes=b64ToU8(entry.gzipB64);
+     data=JSON.parse(new TextDecoder().decode(await gunzipBytes(bytes)));
+    }
+    if(typeof data==='string')data=JSON.parse(data);
+    if(!data||data.backupType!==kind)throw new Error('INVALID');
+    if(kind==='ledger'&&(!Array.isArray(data.customers)||!Array.isArray(data.transactions)))throw new Error('INVALID');
+    if(kind==='accounting'&&!Object.keys(data).some(k=>Array.isArray(data[k])))throw new Error('INVALID');
+    if(typeof window.applyScopedBackup!=='function')throw new Error('APPLY');
+    const result=await window.applyScopedBackup(data);
+    if(result===false)throw new Error('APPLY');
+    showMark(true);
+    prepareUndoActions();
+    const undo=$('hsb_undo_'+kind);if(undo)undo.style.display='block';
+    setTimeout(()=>location.reload(),1000);
+   }catch(error){
+    showMark(false);
+    if(typeof showAppToast==='function')showAppToast('النسخة غير صالحة.','فشل الاستعادة');
+    console.warn('[Hasebni] Scoped local restore validation failed',error);
+   }
+  });
+  return true;
+ }catch(error){
+  if(typeof showAppToast==='function')showAppToast('تعذر فتح الاستعادة.','تنبيه');
+  console.error('[Hasebni] Local restore failed',error);return false;
+ }
+};
+
+/* Cloud restore is scoped to the correct Drive folder and validates the decrypted payload before applying. */
+window.restoreScopedCloudBackup=function(kind){
+ if(!kinds.includes(kind))return;
+ if(typeof promptBackupPinInput!=='function'){if(typeof showAppToast==='function')showAppToast('PIN غير متاح.','تنبيه');return;}
+ promptBackupPinInput('استعادة نسخة','أدخل PIN المستخدم عند حفظ النسخة',pin=>{
+  if(!pin)return;
+  const restore=async()=>{
+   try{
+    if(!navigator.onLine)throw new Error('OFFLINE');
+    if(typeof currentGoogleAccessToken==='undefined'||!currentGoogleAccessToken)throw new Error('AUTH');
+    if(typeof window.hasebniGetScopedDriveFolderId!=='function')throw new Error('FOLDER');
+    const folder=await window.hasebniGetScopedDriveFolderId(kind);
+    const prefix='Hasebni_Vault_Encrypted_'+kind+'_';
+    const q="mimeType='application/json' and name contains '"+prefix+"' and '"+folder+"' in parents and trashed=false";
+    const query=new URLSearchParams({q,orderBy:'createdTime desc',pageSize:'5',fields:'files(id,name,createdTime)'});
+    const list=await fetch('https://www.googleapis.com/drive/v3/files?'+query.toString(),{headers:{Authorization:'Bearer '+currentGoogleAccessToken}});
+    if(!list.ok)throw new Error('LIST');
+    const files=(await list.json()).files||[];
+    if(!files.length)throw new Error('EMPTY');
+    let validData=null;
+    for(const file of files){
+     try{
+      const response=await fetch('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(file.id)+'?alt=media',{headers:{Authorization:'Bearer '+currentGoogleAccessToken}});
+      if(!response.ok)continue;
+      const encrypted=await response.json();
+      const data=await decryptDataWithPin(encrypted,String(pin).trim());
+      if(!data||data.backupFormat!=='hasebni-scoped-backup'||data.backupType!==kind)continue;
+      if(kind==='ledger'&&(!Array.isArray(data.customers)||!Array.isArray(data.transactions)))continue;
+      if(kind==='accounting'&&!Object.keys(data).some(k=>Array.isArray(data[k])))continue;
+      validData=data;break;
+     }catch(_){}
+    }
+    if(!validData)throw new Error('INVALID');
+    if(typeof window.applyScopedBackup!=='function')throw new Error('APPLY');
+    const result=await window.applyScopedBackup(validData);if(result===false)throw new Error('APPLY');
+    showMark(true);prepareUndoActions();
+    const undo=$('hsb_undo_'+kind);if(undo)undo.style.display='block';
+    setTimeout(()=>location.reload(),1000);
+   }catch(error){
+    showMark(false);
+    const message=error&&error.message==='EMPTY'?'لا توجد نسخة.':error&&error.message==='INVALID'?'النسخة غير صالحة أو PIN غير صحيح.':'تعذر الاستعادة.';
+    if(typeof showAppToast==='function')showAppToast(message,'فشل الاستعادة');
+    console.warn('[Hasebni] Scoped cloud restore failed',error);
+   }
+  };
+  if(typeof ensureGoogleToken==='function')ensureGoogleToken(()=>restore());
+  else restore();
+ });
+};
+
+/* The accounting drawer button opens its own modal after ERP closes, with the modal detached from ERP. */
+window.hasebniOpenBackupCenterFromDrawer=function(kind){
+ if(!kinds.includes(kind))return false;
+ if(kind==='ledger'){
+  try{if(typeof window.closeDrawerMenu==='function')window.closeDrawerMenu();}catch(_){}
+  setTimeout(()=>{if(typeof window.openScopedBackupCenter==='function')window.openScopedBackupCenter('ledger');},90);
+  return true;
+ }
+ const modal=$('backupCenterAccountingModal');if(!modal)return false;
+ if(modal.parentElement!==document.body)document.body.appendChild(modal);
+ try{if(typeof window.erpCloseDrawer==='function')window.erpCloseDrawer();}catch(error){console.warn('ERP drawer close',error);}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  modal.style.setProperty('display','flex','important');
+  modal.style.setProperty('visibility','visible','important');
+  modal.style.setProperty('opacity','1','important');
+  modal.style.setProperty('z-index','2147483000','important');
+  modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+  document.body.classList.add('hasebni-accounting-backup-open');
+  try{window.refreshScopedBackupCenterStatus&&window.refreshScopedBackupCenterStatus('accounting');}catch(_){}
+ }));
+ return true;
+};
+function bindAccountingDrawerButton(){
+ document.querySelectorAll('.erp-drawer-row[onclick*="hasebniOpenBackupCenterFromDrawer"]').forEach(button=>{
+  if(button.dataset.hasebniAccountingBackupBound==='1')return;
+  const onclick=button.getAttribute('onclick')||'';
+  if(!onclick.includes("'accounting'")&&!onclick.includes('"accounting"'))return;
+  button.dataset.hasebniAccountingBackupBound='1';
+  button.onclick=function(event){if(event){event.preventDefault();event.stopPropagation();}window.hasebniOpenBackupCenterFromDrawer('accounting');return false;};
+ });
+}
+bindAccountingDrawerButton();
+const drawerObserver=new MutationObserver(bindAccountingDrawerButton);
+if(document.body)drawerObserver.observe(document.body,{childList:true,subtree:true});
+
+/* Import messages: keep the original mapping/merge logic, but shorten every visible explanation. */
+const originalConfirm=window.showAppConfirm;
+if(typeof originalConfirm==='function'&&!originalConfirm.__hasebniCompactImport){
+ const wrappedConfirm=function(message,onConfirm,onCancel,title){
+  const combined=String(message||'')+' '+String(title||'');
+  if(/مراجعة قبل الدمج|تأكيد استيراد البيانات|الصفوف التي تحتوي مبالغ|الصفوف بلا اسم/.test(combined)){
+   message='دمج دون حذف بياناتك؟';
+   title='تأكيد الدمج';
+  }
+  return originalConfirm.call(this,message,onConfirm,onCancel,title);
+ };
+ wrappedConfirm.__hasebniCompactImport=true;window.showAppConfirm=wrappedConfirm;
+}
+const originalToast=window.showAppToast;
+if(typeof originalToast==='function'&&!originalToast.__hasebniImportMark){
+ const wrappedToast=function(message,title){
+  const combined=String(message||'')+' '+String(title||'');
+  if(/اكتمل الدمج:|تم الاستيراد/.test(combined)){showMark(true);return;}
+  if(/دفتر الحسابات/.test(combined)&&/استيراد|SQLite|قاعدة/.test(combined)){return originalToast.call(this,'تعذر قراءة الملف.','استيراد');}
+  return originalToast.apply(this,arguments);
+ };
+ wrappedToast.__hasebniImportMark=true;window.showAppToast=wrappedToast;
+}
+function compactImportUI(){
+ const modal=$('externalImportModal');if(!modal)return;
+ const info=$('externalImportSqliteInfo');
+ if(info&&info.textContent.trim()!=='تم التعرف على البيانات.')info.textContent='تم التعرف على البيانات.';
+ const count=$('externalImportRowsCount');
+ if(count){
+  const match=String(count.textContent||'').match(/\d[\d,]*/);
+  const short=match?match[0]+' صفوف':'تم التعرف على الملف.';
+  if(count.textContent!==short)count.textContent=short;
+ }
+ modal.querySelectorAll('*').forEach(el=>{
+  if(el.children.length===0&&/دفتر الحسابات/.test(el.textContent||''))el.textContent='تم التعرف على البيانات.';
+  if(el.children.length===0&&/قاعدة البيانات على جهازك|يلزم الإنترنت لأول تحميل/.test(el.textContent||''))el.textContent='تم فحص الملف.';
+ });
+}
+compactImportUI();
+const importObserver=new MutationObserver(compactImportUI);
+const importModal=$('externalImportModal');
+if(importModal)importObserver.observe(importModal,{childList:true,subtree:true,characterData:true});
+
+/* Invoice item price starts empty; zero remains a valid numeric value after entry. */
+const oldInvoiceRender=window.erpRenderInvoiceLines;
+if(typeof oldInvoiceRender==='function'&&!oldInvoiceRender.__hasebniBlankDefaultPrice){
+ const invoiceRender=function(){
+  const result=oldInvoiceRender.apply(this,arguments);
+  requestAnimationFrame(()=>{
+   document.querySelectorAll('#erpInvoiceLines input[type="number"][aria-label="price"]').forEach(input=>{
+    if(input.value==='0'&&input.dataset.hasebniPriceBlanked!=='1'){input.value='';input.dataset.hasebniPriceBlanked='1';}
+   });
+  });
+  return result;
+ };
+ invoiceRender.__hasebniBlankDefaultPrice=true;window.erpRenderInvoiceLines=invoiceRender;
+}
+})();
+</script>
 </body>
 </html>
 
