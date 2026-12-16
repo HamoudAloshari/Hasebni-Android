@@ -19,12 +19,12 @@ assert.equal((html.match(/استعادة نسخة من تطبيق آخر/g) || [
   'both centres must use the agreed external restore wording');
 assert.ok(!html.includes('استيراد خارجي'),
   'the old vague external import label must be absent');
-assert.ok(html.includes('اختر ملف النسخة، ثم راجع البيانات قبل الاستيراد. في وضع الدمج، تبقى بياناتك الحالية.'),
-  'external import help must be concise and retain the merge no-delete assurance');
-assert.ok(html.includes('استبدال بالكامل') && html.includes('دمج مع الحالي'),
-  'external import must expose both real merge and full-replacement actions');
-assert.ok(html.includes('hasebni_before_full_import_replace'),
-  'full replacement must save a recovery copy before clearing current data');
+assert.ok(html.includes('اختر الملف ثم راجع البيانات.'),
+  'external import help must use the short agreed wording');
+assert.ok(html.includes("const input=$('externalImportFile');") && html.includes('input.click();'),
+  'external import picker must use the existing visible file input and established importer');
+assert.ok(!html.includes('hasebni-import-merge-replace-real-actions'),
+  'experimental merge/replace wrapper must not intercept the stable import flow');
 assert.ok(html.includes('الفتح بالبصمة') && html.includes('🫆'),
   'biometric button must use the agreed fingerprint icon and concise label');
 
