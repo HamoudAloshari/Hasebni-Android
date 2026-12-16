@@ -14,8 +14,8 @@ android {
     defaultConfig {
         applicationId "app.netlify.hasebni.twa"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "1.0.1"
                 buildConfigField "String", "HASEBNI_GOOGLE_WEB_CLIENT_ID", '"' + providers.environmentVariable("HASEBNI_GOOGLE_WEB_CLIENT_ID").orElse("").get() + '"'
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
