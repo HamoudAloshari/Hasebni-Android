@@ -28,6 +28,8 @@ jobs:
         run: node scripts/verify-market-ledger-direction.mjs
       - name: Verify independent accounting storage and broken glyph regression
         run: node scripts/verify-accounting-isolation.mjs
+      - name: Verify direct backup-centre routing and wording
+        run: node scripts/verify-backup-center-routing.mjs
       - name: Build web assets
         run: npm run build
       - name: Copy independent accounting storage into the Android web bundle
