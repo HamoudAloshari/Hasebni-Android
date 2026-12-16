@@ -26,7 +26,7 @@ assert.ok(patch.includes('transition-duration:50ms!important')&&
 const settings=(html.match(/<style id="hasebni-settings-tight-layout-final">([\s\S]*?)<\/style>/)||[])[1];
 assert.ok(settings&&settings.includes('height:24px!important')&&
           settings.includes('height:27px!important')&&
-          settings.includes('width:34px!important'),
+          settings.includes('width:28px!important'),
   'settings vertical dimensions must be reduced');
 
 const hadith=patch.match(/hadithColor\.textContent='([^']+)'/);
