@@ -56,6 +56,17 @@ assert.ok(!pickerLayer.includes("const input=$('externalImportFile');")&&
           !pickerLayer.includes('window.openExternalImportModal();\n    }else{'),
   'the generic import modal must not be opened over the document picker');
 
+
+assert.ok(html.includes('<span>إشعار الأحاديث</span>')&&!html.includes('<span>أحاديث البركة</span>'),
+  'the hadith setting must use the agreed concise label');
+assert.ok(html.includes("/6\\s*أرقام\\s*\\(اختياري\\)|تأكيد الرمز/.test(placeholder)") &&
+          html.includes("el.removeAttribute('placeholder')"),
+  'the confirmation phrase must be removed from the PIN input placeholder');
+assert.ok(patch.includes("document.getElementById('erpSuiteModal')")&&
+          patch.includes("window.closeModal('erpSuiteModal')")&&
+          patch.includes("getComputedStyle(suite).display!=='none'"),
+  'after importing the selected file from the ERP drawer, close the full ERP shell as well as its drawer');
+
 console.log('PASS: settings dimensions reduced.');
 console.log('PASS: accounting sidebar has a single consolidated opener.');
 console.log('PASS: both drawer transitions are faster.');
