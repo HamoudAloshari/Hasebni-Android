@@ -4050,304 +4050,7 @@ if(typeof oldInvoiceRender==='function'&&!oldInvoiceRender.__hasebniBlankDefault
 })();
 </script>
 
-<script id="hasebni-four-targeted-repairs-v1">
-(()=>{
-'use strict';
-if(window.__hasebniFourTargetedRepairsInstalled)return;
-window.__hasebniFourTargetedRepairsInstalled=true;
 
-/* 1) Faster movement for both app drawers and their accordion arrows. */
-const motion=document.createElement('style');
-motion.id='hasebni-four-targeted-motion';
-motion.textContent='.side-drawer-box,.erp-drawer{transition-property:right,left,transform!important;transition-duration:75ms!important;transition-timing-function:cubic-bezier(.2,.8,.2,1)!important}.side-drawer-overlay,.erp-drawer-overlay{transition-property:opacity!important;transition-duration:75ms!important}.erp-acc-chev{transition-duration:75ms!important}';
-document.head.appendChild(motion);
-
-/* 2) Hadith text: color only. No font, size, weight, spacing or background changes. */
-const hadithColor=document.createElement('style');
-hadithColor.id='hasebni-hadith-text-color-only';
-hadithColor.textContent='#hadithTextContent{color:#000000!important}';
-document.head.appendChild(hadithColor);
-
-/* 3) The accounting backup modal must leave the ERP shell before it closes. */
-const kinds=['ledger','accounting'];
-function openCentre(kind){
- if(!kinds.includes(kind))return false;
- const id=kind==='accounting'?'backupCenterAccountingModal':'backupCenterLedgerModal';
- const modal=document.getElementById(id);
- if(!modal)return false;
- if(kind==='accounting'&&modal.parentElement!==document.body)document.body.appendChild(modal);
- if(kind==='ledger'){
-  try{if(typeof window.closeDrawerMenu==='function')window.closeDrawerMenu();}catch(error){console.warn('[Hasebni] Close ledger drawer',error);}
- }else{
-  try{if(typeof window.erpCloseDrawer==='function')window.erpCloseDrawer();}catch(error){console.warn('[Hasebni] Close ERP drawer',error);}
- }
- window.setTimeout(()=>{
-  try{
-   if(kind==='accounting'&&modal.parentElement!==document.body)document.body.appendChild(modal);
-   if(typeof window.openScopedBackupCenter==='function')window.openScopedBackupCenter(kind);
-   else{
-    modal.style.display='flex';
-    if(typeof window.pushNav==='function')window.pushNav(id,()=>window.closeModal&&window.closeModal(id));
-   }
-   modal.style.setProperty('display','flex','important');
-   modal.style.setProperty('visibility','visible','important');
-   modal.style.setProperty('opacity','1','important');
-   modal.style.setProperty('z-index','2147483000','important');
-   modal.classList.add('open');
-   modal.setAttribute('aria-hidden','false');
-   if(kind==='accounting')document.body.classList.add('hasebni-accounting-backup-open');
-   if(typeof window.refreshScopedBackupCenterStatus==='function')window.refreshScopedBackupCenterStatus(kind);
-   if(typeof window.renderScopedBackupLocalHistory==='function')window.renderScopedBackupLocalHistory(kind);
-  }catch(error){console.error('[Hasebni] Could not open scoped backup centre',kind,error);}
- },85);
- return true;
-}
-window.hasebniOpenBackupCenterFromDrawer=openCentre;
-function bindBackupDrawerButtons(){
- document.querySelectorAll('.erp-drawer-row[onclick*="hasebniOpenBackupCenterFromDrawer"],#drawerBackupCenterItem[onclick*="hasebniOpenBackupCenterFromDrawer"]').forEach(button=>{
-  if(button.dataset.hasebniFourBackupBound==='1')return;
-  const attr=button.getAttribute('onclick')||'';
-  const kind=attr.includes("'accounting'")||attr.includes('"accounting"')?'accounting':'ledger';
-  button.onclick=null;
-  button.removeAttribute('onclick');
-  button.dataset.hasebniFourBackupBound='1';
-  button.addEventListener('click',event=>{
-   event.preventDefault();event.stopPropagation();
-   window.hasebniOpenBackupCenterFromDrawer(kind);
-  });
- });
-}
-bindBackupDrawerButtons();
-const drawerObserver=new MutationObserver(bindBackupDrawerButtons);
-if(document.body)drawerObserver.observe(document.body,{childList:true,subtree:true});
-
-/* 4) One Undo action now covers:
-      - external-app CSV/SQLite/DB merge (delta undo, preserving later user changes);
-      - external-app JSON backup restore (the existing verified emergency rollback). */
-const STACK_KEY='hasebni_import_merge_undo_stack';
-const clone=value=>JSON.parse(JSON.stringify(value==null?null:value));
-const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-const missing={__hasebniMissingField:true};
-function encodeField(obj,key){return Object.prototype.hasOwnProperty.call(obj,key)?clone(obj[key]):missing;}
-function isMissing(value){return !!(value&&value.__hasebniMissingField===true);}
-async function getUndoStack(){const value=await idbGet(STACK_KEY);return Array.isArray(value)?value:[];}
-async function saveUndoStack(stack){
- if(!await idbSet(STACK_KEY,stack))throw new Error('STACK_SAVE');
- const check=await idbGet(STACK_KEY);
- if(!Array.isArray(check)||check.length!==stack.length)throw new Error('STACK_VERIFY');
-}
-function showUndoButton(){
- const button=document.getElementById('hasebniUndoImport');
- if(button)button.style.display='block';
- const vault=document.getElementById('vaultUndoImportButton');
- if(vault)vault.style.display='block';
-}
-function showUndoSuccess(){
- if(typeof window.hasebniShowSimpleResultMark==='function')window.hasebniShowSimpleResultMark(true);
- else if(typeof window.showAppToast==='function')window.showAppToast('تم التراجع.','تم');
-}
-let mergeCaptureBusy=false;
-const baseExternalMerge=window.executeExternalImport;
-if(typeof baseExternalMerge==='function'&&!baseExternalMerge.__hasebniFourUndo){
- const wrappedExternalMerge=async function(){
-  let approved=true;
-  try{if(typeof externalImportReviewApproved!=='undefined')approved=!!externalImportReviewApproved;}catch(_){}
-  if(!approved||mergeCaptureBusy)return baseExternalMerge.apply(this,arguments);
-  mergeCaptureBusy=true;
-  try{
-   const beforeCustomers=clone(appData.customers||[]);
-   const beforeTransactions=clone(appData.transactions||[]);
-   const stackBefore=await getUndoStack();
-   const result=await baseExternalMerge.apply(this,arguments);
-   if(result===false)return result;
-   const oldById=new Map(beforeCustomers.map(customer=>[String(customer.id),customer]));
-   const newById=new Map((appData.customers||[]).map(customer=>[String(customer.id),customer]));
-   const oldTxIds=new Set(beforeTransactions.map(tx=>String(tx.id)));
-   const newTxIds=new Set((appData.transactions||[]).map(tx=>String(tx.id)));
-   const addedCustomerIds=[...newById.keys()].filter(id=>!oldById.has(id));
-   const addedTransactionIds=[...newTxIds].filter(id=>!oldTxIds.has(id));
-   const newCustomers=addedCustomerIds.map(id=>({id,after:clone(newById.get(id))}));
-   const changedCustomers=[];
-   for(const [id,current] of newById){
-    const before=oldById.get(id);if(!before)continue;
-    const keys=new Set([...Object.keys(before),...Object.keys(current)]);
-    const beforeFields={},afterFields={};
-    for(const key of keys){
-     const oldHas=Object.prototype.hasOwnProperty.call(before,key);
-     const newHas=Object.prototype.hasOwnProperty.call(current,key);
-     const oldValue=oldHas?before[key]:missing;
-     const newValue=newHas?current[key]:missing;
-     if(!equal(oldValue,newValue)){
-      beforeFields[key]=clone(oldValue);afterFields[key]=clone(newValue);
-     }
-    }
-    if(Object.keys(beforeFields).length)changedCustomers.push({id,before:beforeFields,after:afterFields});
-   }
-   if(addedCustomerIds.length||addedTransactionIds.length||changedCustomers.length){
-    const currentStack=await getUndoStack();
-    const preserved=currentStack.slice(0,stackBefore.length);
-    preserved.push({type:'external-merge-v2',ac:addedCustomerIds,at:addedTransactionIds,newCustomers,changedCustomers,when:Date.now()});
-    try{await saveUndoStack(preserved);showUndoButton();}catch(error){console.warn('[Hasebni] Could not save enriched import undo; the previous undo record remains available',error);}
-   }
-   window.__hasebniExternalAppRestorePending=null;
-   return result;
-  }finally{mergeCaptureBusy=false;}
- };
- wrappedExternalMerge.__hasebniFourUndo=true;
- window.executeExternalImport=wrappedExternalMerge;
-}
-
-/* Mark only imports that enter through the explicit external-app restore picker. */
-const oldExternalFileHandler=window.erpHandleExternalAppsFile;
-if(typeof oldExternalFileHandler==='function'&&!oldExternalFileHandler.__hasebniExternalUndo){
- const wrappedExternalFileHandler=function(event){
-  const file=event&&event.target&&event.target.files&&event.target.files[0];
-  if(file)window.__hasebniExternalAppRestorePending={fileName:String(file.name||''),startedAt:Date.now()};
-  return oldExternalFileHandler.apply(this,arguments);
- };
- wrappedExternalFileHandler.__hasebniExternalUndo=true;
- window.erpHandleExternalAppsFile=wrappedExternalFileHandler;
-}
-const oldApplyRestoredData=window.applyRestoredData;
-if(typeof oldApplyRestoredData==='function'&&!oldApplyRestoredData.__hasebniExternalUndo){
- const wrappedApplyRestoredData=async function(data){
-  const pending=window.__hasebniExternalAppRestorePending;
-  const isExternalLegacy=!!(pending&&Date.now()-Number(pending.startedAt||0)<15*60*1000&&
-   data&&data.backupFormat!=='hasebni-scoped-backup'&&
-   Array.isArray(data.customers)&&Array.isArray(data.transactions));
-  const result=await oldApplyRestoredData.apply(this,arguments);
-  if(isExternalLegacy){
-   try{
-    const stack=await getUndoStack();
-    stack.push({type:'external-app-restore',when:Date.now(),fileName:String(pending.fileName||'')});
-    await saveUndoStack(stack);
-    window.__hasebniExternalAppRestorePending=null;
-    showUndoButton();
-   }catch(error){console.error('[Hasebni] Could not register external restore undo',error);}
-  }
-  return result;
- };
- wrappedApplyRestoredData.__hasebniExternalUndo=true;
- window.applyRestoredData=wrappedApplyRestoredData;
-}
-
-/* Preserve pre-existing undo history formats while adding the two new record types. */
-async function performImportUndo(){
- const stack=await getUndoStack();
- if(!stack.length){if(typeof window.showAppToast==='function')window.showAppToast('لا توجد عملية قابلة للتراجع.','التراجع');return;}
- const record=stack[stack.length-1];
- if(record.type==='external-app-restore'){
-  if(localStorage.getItem('hasebni_vault_emergency_rollback')!=='1'){
-   stack.pop();await saveUndoStack(stack);
-   if(typeof window.showAppToast==='function')window.showAppToast('انتهت نقطة التراجع.','التراجع');
-   return;
-  }
-  const rollback=window.executeRollbackPrevious||(typeof executeRollbackPrevious==='function'?executeRollbackPrevious:null);
-  if(typeof rollback!=='function'){
-   if(typeof window.showAppToast==='function')window.showAppToast('التراجع غير متاح.','تنبيه');
-   return;
-  }
-  rollback();
-  return;
- }
- if(!(typeof window.hasebniHasPin==='function'&&window.hasebniHasPin())){
-  if(typeof window.showAppToast==='function')window.showAppToast('فعّل PIN أولاً.','PIN مطلوب');
-  return;
- }
- if(typeof window.promptPinDialog!=='function')return;
- window.promptPinDialog('تراجع عن الاستيراد','أدخل PIN للتراجع عن آخر استيراد',async()=>{
-  try{
-   const beforeCustomers=clone(appData.customers||[]);
-   const beforeTransactions=clone(appData.transactions||[]);
-   const importedTxIds=new Set((record.at||[]).map(String));
-   appData.transactions=(appData.transactions||[]).filter(tx=>!importedTxIds.has(String(tx.id)));
-   if(record.type==='external-merge-v2'){
-    for(const change of (record.changedCustomers||[])){
-     const customer=(appData.customers||[]).find(item=>String(item.id)===String(change.id));
-     if(!customer)continue;
-     for(const key of Object.keys(change.before||{})){
-      const current=encodeField(customer,key),expected=change.after[key];
-      if(!equal(current,expected))continue;
-      const prior=change.before[key];
-      if(isMissing(prior))delete customer[key];else customer[key]=clone(prior);
-     }
-    }
-    const currentTxCustomers=new Set((appData.transactions||[]).map(tx=>String(tx.customerId)));
-    const importedById=new Map((record.newCustomers||[]).map(item=>[String(item.id),item.after]));
-    appData.customers=(appData.customers||[]).filter(customer=>{
-     const id=String(customer.id);
-     if(!importedById.has(id))return true;
-     return currentTxCustomers.has(id)||!equal(customer,importedById.get(id));
-    });
-   }else{
-    const importedCustomerIds=new Set((record.ac||[]).map(String));
-    appData.customers=(appData.customers||[]).filter(customer=>!importedCustomerIds.has(String(customer.id)));
-    (record.updated||[]).forEach(change=>{
-     const customer=(appData.customers||[]).find(item=>String(item.id)===String(change.id));
-     if(customer)Object.assign(customer,change.fields||{});
-    });
-   }
-   const saved=typeof window.saveStoreData==='function'?window.saveStoreData():false;
-   const flushed=typeof window.flushStore==='function'?await window.flushStore():false;
-   const persisted=await idbGet('master_payload');
-   if(saved===false||flushed!==true||!persisted||
-      !Array.isArray(persisted.customers)||persisted.customers.length!==appData.customers.length||
-      !Array.isArray(persisted.transactions)||persisted.transactions.length!==appData.transactions.length){
-    appData.customers=beforeCustomers;appData.transactions=beforeTransactions;
-    if(typeof window.saveStoreData==='function')window.saveStoreData();
-    if(typeof window.flushStore==='function')await window.flushStore();
-    throw new Error('VERIFY');
-   }
-   stack.pop();await saveUndoStack(stack);
-   try{if(typeof window.renderAccountList==='function')window.renderAccountList();}catch(_){}
-   try{if(typeof window.updateTotalsDisplay==='function')window.updateTotalsDisplay();}catch(_){}
-   try{if(typeof window.checkProLicenseExpiry==='function')window.checkProLicenseExpiry();}catch(_){}
-   showUndoSuccess();
-   const button=document.getElementById('hasebniUndoImport');if(button)button.style.display=stack.length?'block':'none';
-   const vault=document.getElementById('vaultUndoImportButton');if(vault)vault.style.display=stack.length?'block':'none';
-  }catch(error){
-   console.error('[Hasebni] Import undo failed',error);
-   if(typeof window.showAppToast==='function')window.showAppToast('تعذر التراجع؛ بقيت البيانات كما هي.','خطأ');
-  }
- });
-}
-function bindUndoButtons(){
- const undo=document.getElementById('hasebniUndoImport');
- if(undo&&undo.dataset.hasebniFourUndoBound!=='1'){
-  undo.dataset.hasebniFourUndoBound='1';
-  undo.onclick=event=>{if(event){event.preventDefault();event.stopPropagation();}performImportUndo();};
- }
- const vault=document.getElementById('vaultUndoImportButton');
- if(vault&&vault.dataset.hasebniFourUndoBound!=='1'){
-  vault.dataset.hasebniFourUndoBound='1';
-  vault.onclick=event=>{if(event){event.preventDefault();event.stopPropagation();}performImportUndo();};
- }
-}
-bindUndoButtons();
-const undoObserver=new MutationObserver(bindUndoButtons);
-if(document.body)undoObserver.observe(document.body,{childList:true,subtree:true});
-window.hasebniUndoLastImport=performImportUndo;
-async function syncExternalRestoreUndoVisibility(){
- try{
-  let stack=await getUndoStack();
-  const rollbackReady=localStorage.getItem('hasebni_vault_emergency_rollback')==='1';
-  const hasExternalMarker=stack.some(item=>item&&item.type==='external-app-restore');
-  if(rollbackReady&&!hasExternalMarker){
-   stack.push({type:'external-app-restore',when:Date.now(),fileName:'restore'});
-   await saveUndoStack(stack);
-  }else if(!rollbackReady&&hasExternalMarker){
-   stack=stack.filter(item=>!item||item.type!=='external-app-restore');
-   await saveUndoStack(stack);
-  }
-  const latest=(await getUndoStack()).slice(-1)[0];
-  if(latest&&latest.type==='external-app-restore'&&rollbackReady)showUndoButton();
- }catch(error){console.warn('[Hasebni] Undo visibility refresh',error);}
-}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncExternalRestoreUndoVisibility,{once:true});
-else syncExternalRestoreUndoVisibility();
-window.addEventListener('load',()=>setTimeout(syncExternalRestoreUndoVisibility,0),{once:true});
-})();
-</script>
 </body>
 </html>
 
@@ -5784,5 +5487,303 @@ button:has(>img:only-child) img{
   clean();new MutationObserver(clean).observe(list,{childList:true,subtree:true,characterData:true});
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',attach,{once:true});else attach();
+})();
+</script>
+<script id="hasebni-four-targeted-repairs-v1">
+(()=>{
+'use strict';
+if(window.__hasebniFourTargetedRepairsInstalled)return;
+window.__hasebniFourTargetedRepairsInstalled=true;
+
+/* 1) Faster movement for both app drawers and their accordion arrows. */
+const motion=document.createElement('style');
+motion.id='hasebni-four-targeted-motion';
+motion.textContent='.side-drawer-box,.erp-drawer{transition-property:right,left,transform!important;transition-duration:75ms!important;transition-timing-function:cubic-bezier(.2,.8,.2,1)!important}.side-drawer-overlay,.erp-drawer-overlay{transition-property:opacity!important;transition-duration:75ms!important}.erp-acc-chev{transition-duration:75ms!important}';
+document.head.appendChild(motion);
+
+/* 2) Hadith text: color only. No font, size, weight, spacing or background changes. */
+const hadithColor=document.createElement('style');
+hadithColor.id='hasebni-hadith-text-color-only';
+hadithColor.textContent='#hadithTextContent{color:#000000!important}';
+document.head.appendChild(hadithColor);
+
+/* 3) The accounting backup modal must leave the ERP shell before it closes. */
+const kinds=['ledger','accounting'];
+function openCentre(kind){
+ if(!kinds.includes(kind))return false;
+ const id=kind==='accounting'?'backupCenterAccountingModal':'backupCenterLedgerModal';
+ const modal=document.getElementById(id);
+ if(!modal)return false;
+ if(kind==='accounting'&&modal.parentElement!==document.body)document.body.appendChild(modal);
+ if(kind==='ledger'){
+  try{if(typeof window.closeDrawerMenu==='function')window.closeDrawerMenu();}catch(error){console.warn('[Hasebni] Close ledger drawer',error);}
+ }else{
+  try{if(typeof window.erpCloseDrawer==='function')window.erpCloseDrawer();}catch(error){console.warn('[Hasebni] Close ERP drawer',error);}
+ }
+ window.setTimeout(()=>{
+  try{
+   if(kind==='accounting'&&modal.parentElement!==document.body)document.body.appendChild(modal);
+   if(typeof window.openScopedBackupCenter==='function')window.openScopedBackupCenter(kind);
+   else{
+    modal.style.display='flex';
+    if(typeof window.pushNav==='function')window.pushNav(id,()=>window.closeModal&&window.closeModal(id));
+   }
+   modal.style.setProperty('display','flex','important');
+   modal.style.setProperty('visibility','visible','important');
+   modal.style.setProperty('opacity','1','important');
+   modal.style.setProperty('z-index','2147483000','important');
+   modal.classList.add('open');
+   modal.setAttribute('aria-hidden','false');
+   if(kind==='accounting')document.body.classList.add('hasebni-accounting-backup-open');
+   if(typeof window.refreshScopedBackupCenterStatus==='function')window.refreshScopedBackupCenterStatus(kind);
+   if(typeof window.renderScopedBackupLocalHistory==='function')window.renderScopedBackupLocalHistory(kind);
+  }catch(error){console.error('[Hasebni] Could not open scoped backup centre',kind,error);}
+ },85);
+ return true;
+}
+window.hasebniOpenBackupCenterFromDrawer=openCentre;
+function bindBackupDrawerButtons(){
+ document.querySelectorAll('.erp-drawer-row[onclick*="hasebniOpenBackupCenterFromDrawer"],#drawerBackupCenterItem[onclick*="hasebniOpenBackupCenterFromDrawer"]').forEach(button=>{
+  if(button.dataset.hasebniFourBackupBound==='1')return;
+  const attr=button.getAttribute('onclick')||'';
+  const kind=attr.includes("'accounting'")||attr.includes('"accounting"')?'accounting':'ledger';
+  button.onclick=null;
+  button.removeAttribute('onclick');
+  button.dataset.hasebniFourBackupBound='1';
+  button.addEventListener('click',event=>{
+   event.preventDefault();event.stopPropagation();
+   window.hasebniOpenBackupCenterFromDrawer(kind);
+  });
+ });
+}
+bindBackupDrawerButtons();
+const drawerObserver=new MutationObserver(bindBackupDrawerButtons);
+if(document.body)drawerObserver.observe(document.body,{childList:true,subtree:true});
+
+/* 4) One Undo action now covers:
+      - external-app CSV/SQLite/DB merge (delta undo, preserving later user changes);
+      - external-app JSON backup restore (the existing verified emergency rollback). */
+const STACK_KEY='hasebni_import_merge_undo_stack';
+const clone=value=>JSON.parse(JSON.stringify(value==null?null:value));
+const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const missing={__hasebniMissingField:true};
+function encodeField(obj,key){return Object.prototype.hasOwnProperty.call(obj,key)?clone(obj[key]):missing;}
+function isMissing(value){return !!(value&&value.__hasebniMissingField===true);}
+async function getUndoStack(){const value=await idbGet(STACK_KEY);return Array.isArray(value)?value:[];}
+async function saveUndoStack(stack){
+ if(!await idbSet(STACK_KEY,stack))throw new Error('STACK_SAVE');
+ const check=await idbGet(STACK_KEY);
+ if(!Array.isArray(check)||check.length!==stack.length)throw new Error('STACK_VERIFY');
+}
+function showUndoButton(){
+ const button=document.getElementById('hasebniUndoImport');
+ if(button)button.style.display='block';
+ const vault=document.getElementById('vaultUndoImportButton');
+ if(vault)vault.style.display='block';
+}
+function showUndoSuccess(){
+ if(typeof window.hasebniShowSimpleResultMark==='function')window.hasebniShowSimpleResultMark(true);
+ else if(typeof window.showAppToast==='function')window.showAppToast('تم التراجع.','تم');
+}
+let mergeCaptureBusy=false;
+const baseExternalMerge=window.executeExternalImport;
+if(typeof baseExternalMerge==='function'&&!baseExternalMerge.__hasebniFourUndo){
+ const wrappedExternalMerge=async function(){
+  let approved=true;
+  try{if(typeof externalImportReviewApproved!=='undefined')approved=!!externalImportReviewApproved;}catch(_){}
+  if(!approved||mergeCaptureBusy)return baseExternalMerge.apply(this,arguments);
+  mergeCaptureBusy=true;
+  try{
+   const beforeCustomers=clone(appData.customers||[]);
+   const beforeTransactions=clone(appData.transactions||[]);
+   const stackBefore=await getUndoStack();
+   const result=await baseExternalMerge.apply(this,arguments);
+   if(result===false)return result;
+   const oldById=new Map(beforeCustomers.map(customer=>[String(customer.id),customer]));
+   const newById=new Map((appData.customers||[]).map(customer=>[String(customer.id),customer]));
+   const oldTxIds=new Set(beforeTransactions.map(tx=>String(tx.id)));
+   const newTxIds=new Set((appData.transactions||[]).map(tx=>String(tx.id)));
+   const addedCustomerIds=[...newById.keys()].filter(id=>!oldById.has(id));
+   const addedTransactionIds=[...newTxIds].filter(id=>!oldTxIds.has(id));
+   const newCustomers=addedCustomerIds.map(id=>({id,after:clone(newById.get(id))}));
+   const changedCustomers=[];
+   for(const [id,current] of newById){
+    const before=oldById.get(id);if(!before)continue;
+    const keys=new Set([...Object.keys(before),...Object.keys(current)]);
+    const beforeFields={},afterFields={};
+    for(const key of keys){
+     const oldHas=Object.prototype.hasOwnProperty.call(before,key);
+     const newHas=Object.prototype.hasOwnProperty.call(current,key);
+     const oldValue=oldHas?before[key]:missing;
+     const newValue=newHas?current[key]:missing;
+     if(!equal(oldValue,newValue)){
+      beforeFields[key]=clone(oldValue);afterFields[key]=clone(newValue);
+     }
+    }
+    if(Object.keys(beforeFields).length)changedCustomers.push({id,before:beforeFields,after:afterFields});
+   }
+   if(addedCustomerIds.length||addedTransactionIds.length||changedCustomers.length){
+    const currentStack=await getUndoStack();
+    const preserved=currentStack.slice(0,stackBefore.length);
+    preserved.push({type:'external-merge-v2',ac:addedCustomerIds,at:addedTransactionIds,newCustomers,changedCustomers,when:Date.now()});
+    try{await saveUndoStack(preserved);showUndoButton();}catch(error){console.warn('[Hasebni] Could not save enriched import undo; the previous undo record remains available',error);}
+   }
+   window.__hasebniExternalAppRestorePending=null;
+   return result;
+  }finally{mergeCaptureBusy=false;}
+ };
+ wrappedExternalMerge.__hasebniFourUndo=true;
+ window.executeExternalImport=wrappedExternalMerge;
+}
+
+/* Mark only imports that enter through the explicit external-app restore picker. */
+const oldExternalFileHandler=window.erpHandleExternalAppsFile;
+if(typeof oldExternalFileHandler==='function'&&!oldExternalFileHandler.__hasebniExternalUndo){
+ const wrappedExternalFileHandler=function(event){
+  const file=event&&event.target&&event.target.files&&event.target.files[0];
+  if(file)window.__hasebniExternalAppRestorePending={fileName:String(file.name||''),startedAt:Date.now()};
+  return oldExternalFileHandler.apply(this,arguments);
+ };
+ wrappedExternalFileHandler.__hasebniExternalUndo=true;
+ window.erpHandleExternalAppsFile=wrappedExternalFileHandler;
+}
+const oldApplyRestoredData=window.applyRestoredData;
+if(typeof oldApplyRestoredData==='function'&&!oldApplyRestoredData.__hasebniExternalUndo){
+ const wrappedApplyRestoredData=async function(data){
+  const pending=window.__hasebniExternalAppRestorePending;
+  const isExternalLegacy=!!(pending&&Date.now()-Number(pending.startedAt||0)<15*60*1000&&
+   data&&data.backupFormat!=='hasebni-scoped-backup'&&
+   Array.isArray(data.customers)&&Array.isArray(data.transactions));
+  const result=await oldApplyRestoredData.apply(this,arguments);
+  if(isExternalLegacy){
+   try{
+    const stack=await getUndoStack();
+    stack.push({type:'external-app-restore',when:Date.now(),fileName:String(pending.fileName||'')});
+    await saveUndoStack(stack);
+    window.__hasebniExternalAppRestorePending=null;
+    showUndoButton();
+   }catch(error){console.error('[Hasebni] Could not register external restore undo',error);}
+  }
+  return result;
+ };
+ wrappedApplyRestoredData.__hasebniExternalUndo=true;
+ window.applyRestoredData=wrappedApplyRestoredData;
+}
+
+/* Preserve pre-existing undo history formats while adding the two new record types. */
+async function performImportUndo(){
+ const stack=await getUndoStack();
+ if(!stack.length){if(typeof window.showAppToast==='function')window.showAppToast('لا توجد عملية قابلة للتراجع.','التراجع');return;}
+ const record=stack[stack.length-1];
+ if(record.type==='external-app-restore'){
+  if(localStorage.getItem('hasebni_vault_emergency_rollback')!=='1'){
+   stack.pop();await saveUndoStack(stack);
+   if(typeof window.showAppToast==='function')window.showAppToast('انتهت نقطة التراجع.','التراجع');
+   return;
+  }
+  const rollback=window.executeRollbackPrevious||(typeof executeRollbackPrevious==='function'?executeRollbackPrevious:null);
+  if(typeof rollback!=='function'){
+   if(typeof window.showAppToast==='function')window.showAppToast('التراجع غير متاح.','تنبيه');
+   return;
+  }
+  rollback();
+  return;
+ }
+ if(!(typeof window.hasebniHasPin==='function'&&window.hasebniHasPin())){
+  if(typeof window.showAppToast==='function')window.showAppToast('فعّل PIN أولاً.','PIN مطلوب');
+  return;
+ }
+ if(typeof window.promptPinDialog!=='function')return;
+ window.promptPinDialog('تراجع عن الاستيراد','أدخل PIN للتراجع عن آخر استيراد',async()=>{
+  try{
+   const beforeCustomers=clone(appData.customers||[]);
+   const beforeTransactions=clone(appData.transactions||[]);
+   const importedTxIds=new Set((record.at||[]).map(String));
+   appData.transactions=(appData.transactions||[]).filter(tx=>!importedTxIds.has(String(tx.id)));
+   if(record.type==='external-merge-v2'){
+    for(const change of (record.changedCustomers||[])){
+     const customer=(appData.customers||[]).find(item=>String(item.id)===String(change.id));
+     if(!customer)continue;
+     for(const key of Object.keys(change.before||{})){
+      const current=encodeField(customer,key),expected=change.after[key];
+      if(!equal(current,expected))continue;
+      const prior=change.before[key];
+      if(isMissing(prior))delete customer[key];else customer[key]=clone(prior);
+     }
+    }
+    const currentTxCustomers=new Set((appData.transactions||[]).map(tx=>String(tx.customerId)));
+    const importedById=new Map((record.newCustomers||[]).map(item=>[String(item.id),item.after]));
+    appData.customers=(appData.customers||[]).filter(customer=>{
+     const id=String(customer.id);
+     if(!importedById.has(id))return true;
+     return currentTxCustomers.has(id)||!equal(customer,importedById.get(id));
+    });
+   }else{
+    const importedCustomerIds=new Set((record.ac||[]).map(String));
+    appData.customers=(appData.customers||[]).filter(customer=>!importedCustomerIds.has(String(customer.id)));
+    (record.updated||[]).forEach(change=>{
+     const customer=(appData.customers||[]).find(item=>String(item.id)===String(change.id));
+     if(customer)Object.assign(customer,change.fields||{});
+    });
+   }
+   const saved=typeof window.saveStoreData==='function'?window.saveStoreData():false;
+   const flushed=typeof window.flushStore==='function'?await window.flushStore():false;
+   const persisted=await idbGet('master_payload');
+   if(saved===false||flushed!==true||!persisted||
+      !Array.isArray(persisted.customers)||persisted.customers.length!==appData.customers.length||
+      !Array.isArray(persisted.transactions)||persisted.transactions.length!==appData.transactions.length){
+    appData.customers=beforeCustomers;appData.transactions=beforeTransactions;
+    if(typeof window.saveStoreData==='function')window.saveStoreData();
+    if(typeof window.flushStore==='function')await window.flushStore();
+    throw new Error('VERIFY');
+   }
+   stack.pop();await saveUndoStack(stack);
+   try{if(typeof window.renderAccountList==='function')window.renderAccountList();}catch(_){}
+   try{if(typeof window.updateTotalsDisplay==='function')window.updateTotalsDisplay();}catch(_){}
+   try{if(typeof window.checkProLicenseExpiry==='function')window.checkProLicenseExpiry();}catch(_){}
+   showUndoSuccess();
+   const button=document.getElementById('hasebniUndoImport');if(button)button.style.display=stack.length?'block':'none';
+   const vault=document.getElementById('vaultUndoImportButton');if(vault)vault.style.display=stack.length?'block':'none';
+  }catch(error){
+   console.error('[Hasebni] Import undo failed',error);
+   if(typeof window.showAppToast==='function')window.showAppToast('تعذر التراجع؛ بقيت البيانات كما هي.','خطأ');
+  }
+ });
+}
+function bindUndoButtons(){
+ const undo=document.getElementById('hasebniUndoImport');
+ if(undo&&undo.dataset.hasebniFourUndoBound!=='1'){
+  undo.dataset.hasebniFourUndoBound='1';
+  undo.onclick=event=>{if(event){event.preventDefault();event.stopPropagation();}performImportUndo();};
+ }
+ const vault=document.getElementById('vaultUndoImportButton');
+ if(vault&&vault.dataset.hasebniFourUndoBound!=='1'){
+  vault.dataset.hasebniFourUndoBound='1';
+  vault.onclick=event=>{if(event){event.preventDefault();event.stopPropagation();}performImportUndo();};
+ }
+}
+bindUndoButtons();
+const undoObserver=new MutationObserver(bindUndoButtons);
+if(document.body)undoObserver.observe(document.body,{childList:true,subtree:true});
+window.hasebniUndoLastImport=performImportUndo;
+async function syncExternalRestoreUndoVisibility(){
+ try{
+  let stack=await getUndoStack();
+  const rollbackReady=localStorage.getItem('hasebni_vault_emergency_rollback')==='1';
+  const hasExternalMarker=stack.some(item=>item&&item.type==='external-app-restore');
+  if(rollbackReady&&!hasExternalMarker){
+   stack.push({type:'external-app-restore',when:Date.now(),fileName:'restore'});
+   await saveUndoStack(stack);
+  }else if(!rollbackReady&&hasExternalMarker){
+   stack=stack.filter(item=>!item||item.type!=='external-app-restore');
+   await saveUndoStack(stack);
+  }
+  const latest=(await getUndoStack()).slice(-1)[0];
+  if(latest&&latest.type==='external-app-restore'&&rollbackReady)showUndoButton();
+ }catch(error){console.warn('[Hasebni] Undo visibility refresh',error);}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncExternalRestoreUndoVisibility,{once:true});
+else syncExternalRestoreUndoVisibility();
+window.addEventListener('load',()=>setTimeout(syncExternalRestoreUndoVisibility,0),{once:true});
 })();
 </script>
