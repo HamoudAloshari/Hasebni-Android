@@ -5,10 +5,8 @@ const html = fs.readFileSync(new URL('../www/index.html', import.meta.url), 'utf
 
 assert.ok(html.includes('onclick="hasebniOpenBackupCenterFromDrawer(\'ledger\')"'),
   'main Hasebni drawer must continue to open the ledger centre');
-assert.ok(html.includes('<button id="erpBackupCenterAccountingItem" type="button" class="erp-drawer-row">'),
-  'accounting drawer must expose the stable delegated click target');
-assert.ok(!/<button id="erpBackupCenterAccountingItem"[^>]*onclick=/.test(html),
-  'accounting button must not retain a competing inline click handler');
+assert.ok(html.includes(`<button id="erpBackupCenterAccountingItem" type="button" class="erp-drawer-row" onclick="return window.hasebniOpenBackupCenterFromDrawer('accounting')">`),
+  'accounting drawer must call its one stable opener directly');
 assert.ok(!html.includes('id="backupCenterChooserModal"'),
   'the old two-choice intermediate centre must remain removed');
 assert.ok(html.includes('window.openBackupCenterChooser=function(){\n  window.openScopedBackupCenter(\'ledger\');\n};'),
