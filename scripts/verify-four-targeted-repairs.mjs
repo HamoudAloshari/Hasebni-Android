@@ -34,19 +34,21 @@ assert.ok(hadith);
 assert.equal(hadith[1],'#hadithTextContent{color:#000000!important}',
   'the existing hadith text color-only adjustment must be preserved');
 assert.ok(patch.includes('window.erpHandleExternalAppsFile=wrappedExternalFileHandler')&&
+          patch.includes('window.erpCloseDrawer')&&
           patch.includes('window.applyRestoredData=wrappedApplyRestoredData')&&
           patch.includes("type:'external-app-restore'")&&
           patch.includes("type:'external-merge-v2'"),
   'the agreed external-app restore and merge undo functionality must be preserved');
 
-const finalPickerStart=html.lastIndexOf('window.openScopedExternalImportPicker=function(kind){');
+const finalPickerStart=html.lastIndexOf('function closeBackupCenterAfterExternalSelection(kind){');
 assert.ok(finalPickerStart>=0,'final shared external-app picker must be present');
 const pickerLayer=html.slice(finalPickerStart,finalPickerStart+9000);
 assert.ok(pickerLayer.includes('const input=getExternalInput();')&&
           pickerLayer.includes('input.dataset.expectedKind=kind;')&&
           pickerLayer.includes('input.click();'),
   'both backup centres must use the dedicated scoped document picker');
-assert.ok(pickerLayer.includes('closeBackupCenterAfterExternalSelection(expected);')&&
+assert.ok(pickerLayer.includes('window.openScopedExternalImportPicker=function(kind){')&&
+          pickerLayer.includes('closeBackupCenterAfterExternalSelection(expected);')&&
           pickerLayer.includes('window.importBackupFile(event);')&&
           pickerLayer.includes('window.handleExternalImportFile({target:{files:[file],value:\'\'}});'),
   'the selected file must close its source centre before entering the existing JSON/SQLite importer');
