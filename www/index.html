@@ -5566,11 +5566,10 @@ const oldExternalFileHandler=window.erpHandleExternalAppsFile;
 if(typeof oldExternalFileHandler==='function'&&!oldExternalFileHandler.__hasebniExternalUndo){
  const wrappedExternalFileHandler=function(event){
   const file=event&&event.target&&event.target.files&&event.target.files[0];
-  if(file)window.__hasebniExternalAppRestorePending={fileName:String(file.name||''),startedAt:Date.now()};
-  // Let the established importer read the selected File and open its PIN/review
-  // prompt first. Then dismiss the ERP shell that otherwise remains above it.
-  const result=oldExternalFileHandler.apply(this,arguments);
   if(file){
+   window.__hasebniExternalAppRestorePending={fileName:String(file.name||''),startedAt:Date.now()};
+   // Close the ERP host screen before the existing importer displays its own
+   // PIN/confirmation or SQLite review UI. The File object remains readable.
    try{
     if(typeof window.erpCloseDrawer==='function')window.erpCloseDrawer();
     else{
@@ -5580,18 +5579,14 @@ if(typeof oldExternalFileHandler==='function'&&!oldExternalFileHandler.__hasebni
     const suite=document.getElementById('erpSuiteModal');
     if(suite&&getComputedStyle(suite).display!=='none'){
      if(typeof window.closeModal==='function')window.closeModal('erpSuiteModal');
-     else{
+     if(getComputedStyle(suite).display!=='none'){
       suite.style.setProperty('display','none','important');
       suite.setAttribute('aria-hidden','true');
      }
     }
-    if(suite&&getComputedStyle(suite).display!=='none'){
-     suite.style.setProperty('display','none','important');
-     suite.setAttribute('aria-hidden','true');
-    }
    }catch(error){console.warn('[Hasebni] Could not dismiss ERP shell after file selection',error);}
   }
-  return result;
+  return oldExternalFileHandler.apply(this,arguments);
  };
  wrappedExternalFileHandler.__hasebniExternalUndo=true;
  window.erpHandleExternalAppsFile=wrappedExternalFileHandler;
