@@ -209,16 +209,21 @@ assert.equal(secondAppData.settings.activeErpWarehouseId, 'WH-LEGACY');
 
 // Verify the actual text cleanup helper and its MutationObserver path.
 assert.equal(second.window.__hasebniNormalizeBrokenGlyph('n/n/Account'), 'Account');
+assert.equal(second.window.__hasebniNormalizeBrokenGlyph('n\\\\n\\\\Account'), 'Account');
 assert.equal(second.textNode.nodeValue.includes('n/n/'), false,
   'initial visible text scan must remove n/n/');
+assert.equal(second.textNode.nodeValue.includes('n\\\\n\\\\'), false,
+  'initial visible text scan must remove the backslash-corrupted token');
 const dynamicText = {
   nodeType: 3,
-  nodeValue: 'Late text n/n/ glyph',
+  nodeValue: 'Late text n/n/ and n\\\\n\\\\ glyph',
   parentElement: { tagName: 'SPAN' }
 };
 second.observer().callback([{ type: 'childList', addedNodes: [dynamicText] }]);
 assert.equal(dynamicText.nodeValue.includes('n/n/'), false,
   'dynamically inserted text must also remove n/n/');
+assert.equal(dynamicText.nodeValue.includes('n\\\\n\\\\'), false,
+  'dynamically inserted text must also remove the backslash-corrupted token');
 
 console.log('PASS: accounting database is separate, encrypted, migrated, and restored independently.');
 console.log('PASS: accounting properties are excluded from the Hasebni master JSON payload.');
