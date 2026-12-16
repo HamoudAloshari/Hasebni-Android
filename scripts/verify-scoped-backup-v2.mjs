@@ -12,3 +12,5 @@ assert.ok(core.includes('type==="ledger"'),'local history is retained per app');
 assert.ok(policy.includes('سياسة الخصوصية'));
 assert.ok(html.includes('href="/privacy-policy.html"'));
 console.log('Scoped backup isolation, rollback, retry timing and privacy policy checks passed.');
+
+// Explicitly exercise the decoded core as well as the runtime wrapper.
