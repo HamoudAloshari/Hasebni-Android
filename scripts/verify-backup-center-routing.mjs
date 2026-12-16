@@ -32,8 +32,12 @@ assert.ok(accountingModal.includes("syncToGoogleDriveNow(false,'accounting')") &
   'all independent accounting backup and restore actions must remain');
 assert.ok(!html.includes('استيراد خارجي'),
   'the old vague external import label must be absent');
-assert.ok(html.includes('اختر الملف ثم راجع البيانات.'),
-  'external import help must use the short agreed wording');
+assert.ok(html.includes('اختر الملف'),
+  'external import help must use the approved concise wording');
+assert.ok(html.includes('<h3>📥 استيراد من تطبيق آخر</h3>'),
+  'external import title must remain unchanged');
+assert.ok(html.includes('اختر ملف JSON أو SQLite أو DB'),
+  'external file type hint must use the exact approved wording');
 assert.ok(html.includes("const input=$('externalImportFile');") && html.includes('input.click();'),
   'external import picker must use the existing visible file input and established importer');
 assert.ok(!html.includes('hasebni-import-merge-replace-real-actions'),
