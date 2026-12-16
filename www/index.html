@@ -3416,6 +3416,7 @@ if(typeof originalSaveSettings==='function'&&!originalSaveSettings.__hasebniSing
 (()=> {
   'use strict';
   const accountingModalId = 'backupCenterAccountingModal';
+  const previousDrawerOpen = window.hasebniOpenBackupCenterFromDrawer;
   function showAccountingBackupCentre(){
     const modal = document.getElementById(accountingModalId);
     if(!modal) {
@@ -3444,20 +3445,12 @@ if(typeof originalSaveSettings==='function'&&!originalSaveSettings.__hasebniSing
   }
   window.hasebniOpenBackupCenterFromDrawer = function(kind){
     if(kind !== 'accounting' && kind !== 'ledger') return false;
+    if(kind === 'ledger' && typeof previousDrawerOpen === 'function')
+      return previousDrawerOpen('ledger');
     try {
-      if(kind === 'accounting' && typeof window.erpCloseDrawer === 'function')
-        window.erpCloseDrawer();
-      if(kind === 'ledger' && typeof window.closeDrawerMenu === 'function')
-        window.closeDrawerMenu();
+      if(typeof window.erpCloseDrawer === 'function') window.erpCloseDrawer();
     } catch(error) { console.warn('[Hasebni] Drawer close:',error); }
-    if(kind === 'accounting') {
-      requestAnimationFrame(()=>requestAnimationFrame(showAccountingBackupCentre));
-    } else {
-      setTimeout(()=> {
-        if(typeof window.openScopedBackupCenter === 'function')
-          window.openScopedBackupCenter('ledger');
-      }, 80);
-    }
+    requestAnimationFrame(()=>requestAnimationFrame(showAccountingBackupCentre));
     return true;
   };
   // Back closes only this independent accounting centre.
