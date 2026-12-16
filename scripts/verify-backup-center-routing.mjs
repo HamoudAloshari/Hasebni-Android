@@ -15,8 +15,21 @@ assert.ok(html.includes('window.openScopedBackupCenter(kind);'),
   'the drawer handler must invoke the scoped centre opener');
 assert.ok(html.includes('id="backupCenterLedgerModal"'));
 assert.ok(html.includes('id="backupCenterAccountingModal"'));
-assert.equal((html.match(/استعادة نسخة من تطبيق آخر/g) || []).length, 2,
-  'both centres must use the agreed external restore wording');
+assert.equal((html.match(/استعادة نسخة من تطبيق آخر/g) || []).length, 1,
+  'external-app restore must remain only in the normal Hasebni ledger centre');
+const ledgerModal = html.slice(html.indexOf('id="backupCenterLedgerModal"'), html.indexOf('id="backupCenterAccountingModal"'));
+const accountingModal = html.slice(html.indexOf('id="backupCenterAccountingModal"'), html.indexOf('<!-- V7.6.11'));
+assert.ok(ledgerModal.includes("openScopedExternalImportPicker('ledger')"),
+  'normal Hasebni keeps external-app import');
+assert.ok(!accountingModal.includes('other-import') &&
+          !accountingModal.includes('openScopedExternalImportPicker'),
+  'accounting centre must not offer external-app import');
+assert.ok(accountingModal.includes("syncToGoogleDriveNow(false,'accounting')") &&
+          accountingModal.includes("restoreScopedCloudBackup('accounting')") &&
+          accountingModal.includes("saveScopedLocalBackup('accounting')") &&
+          accountingModal.includes("restoreScopedLocalBackup('accounting')") &&
+          accountingModal.includes("downloadScopedBackupToDownloads('accounting')"),
+  'all independent accounting backup and restore actions must remain');
 assert.ok(!html.includes('استيراد خارجي'),
   'the old vague external import label must be absent');
 assert.ok(html.includes('اختر الملف ثم راجع البيانات.'),
