@@ -19,8 +19,14 @@ assert.equal((html.match(/استعادة نسخة من تطبيق آخر/g) || [
   'both centres must use the agreed external restore wording');
 assert.ok(!html.includes('استيراد خارجي'),
   'the old vague external import label must be absent');
-assert.ok(html.includes('يدعم CSV وJSON وقواعد SQLite. اختر ملف النسخة وراجع معاينة البيانات قبل الاستيراد. لن تُحذف بياناتك الحالية.'),
-  'external import help must be concise and retain the no-delete assurance');
+assert.ok(html.includes('اختر ملف النسخة، ثم راجع البيانات قبل الاستيراد. في وضع الدمج، تبقى بياناتك الحالية.'),
+  'external import help must be concise and retain the merge no-delete assurance');
+assert.ok(html.includes('استبدال بالكامل') && html.includes('دمج مع الحالي'),
+  'external import must expose both real merge and full-replacement actions');
+assert.ok(html.includes('hasebni_before_full_import_replace'),
+  'full replacement must save a recovery copy before clearing current data');
+assert.ok(html.includes('الفتح بالبصمة') && html.includes('🫆'),
+  'biometric button must use the agreed fingerprint icon and concise label');
 
 console.log('PASS: main drawer routes directly to the ledger backup centre.');
 console.log('PASS: accounting drawer routes directly to the accounting backup centre.');
