@@ -3741,7 +3741,7 @@ async function restoreLocal(kind,key){
  let entry=await idbGet(key);if(!entry)return showAppToast('تعذر قراءة النسخة المحلية.','خطأ');
  let data=entry.data;if(!data&&entry.gzipB64){const bytes=b64ToU8(entry.gzipB64);data=JSON.parse(new TextDecoder().decode(await gunzipBytes(bytes)))}
  if(!data||data.backupType!==kind)return showAppToast('هذه النسخة لا تخص هذا القسم؛ تم إيقاف الاستعادة لحماية البيانات.','تنبيه');
- const ok=window.confirm('سيتم استعادة نسخة '+LABEL[kind]+' بتاريخ '+fmt(m.timestamp)+'. سيتم حفظ الحالة الحالية أولاً لإتاحة التراجع. هل تريد المتابعة؟');
+ const ok=await showAppConfirm('سيتم استعادة نسخة '+LABEL[kind]+' بتاريخ '+fmt(m.timestamp)+'. سيتم حفظ الحالة الحالية أولاً لإتاحة التراجع. هل تريد المتابعة؟');
  if(!ok)return;await window.applyScopedBackup(data);showAppToast('تمت استعادة نسخة '+LABEL[kind]+' بنجاح.','تم');
 }
 async function refreshCloud(kind,interactive){
@@ -3763,7 +3763,7 @@ async function restoreCloud(kind,file){
  const r=await fetch('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(file.id)+'?alt=media',{headers:{Authorization:'Bearer '+currentGoogleAccessToken}});
  if(!r.ok)throw Error('تعذر تنزيل النسخة المحددة');const encrypted=await r.json();const data=await decryptDataWithPin(encrypted,pin);
  if(!data||data.backupFormat!=='hasebni-scoped-backup'||data.backupType!==kind)throw Error('النسخة لا تخص '+LABEL[kind]+'؛ لم يتم تغيير أي بيانات.');
- const ok=window.confirm('استعادة النسخة '+file.name+'؟ سيتم حفظ الحالة الحالية أولاً للتراجع.');
+ const ok=await showAppConfirm('استعادة النسخة '+file.name+'؟ سيتم حفظ الحالة الحالية أولاً للتراجع.');
  if(ok){await window.applyScopedBackup(data);showAppToast('تمت الاستعادة بنجاح.','تم')}
  }catch(e){showAppToast('تعذرت الاستعادة: '+(e.message||e),'خطأ')}
 }
@@ -3783,9 +3783,9 @@ async function undoRestore(kind){
  const rec=await idbGet('hasebni_scoped_rollback_'+kind);if(!rec||rec.type!==kind)return;
  try{
  let data=rec.data;if(rec.encrypted){const pin=await promptBackupPinInput();if(!pin)return;data=await decryptDataWithPin(rec.payload,pin)}
- else {}
+ else {const pin=await promptPinDialog();if(pin===null)return}
  if(!data||data.backupType!==kind)throw Error('بيانات التراجع لا تطابق التطبيق.');
- const ok=window.confirm('إرجاع حالة '+LABEL[kind]+' السابقة؟');if(!ok)return;
+ const ok=await showAppConfirm('إرجاع حالة '+LABEL[kind]+' السابقة؟');if(!ok)return;
  window.__hsbSkipRollback=true;try{await originalApply.call(window,data)}finally{window.__hsbSkipRollback=false}
  await idbDelete('hasebni_scoped_rollback_'+kind);ls('hasebni_scoped_rollback_ready_'+kind,'');
  const b=document.getElementById('hsb_undo_'+kind);if(b)b.style.display='none';showAppToast('تم التراجع عن آخر استعادة لهذا التطبيق فقط.','تم');
