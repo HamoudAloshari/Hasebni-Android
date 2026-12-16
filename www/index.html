@@ -386,6 +386,24 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
 
 <!-- 🛑🛑🛑🛑🛑  03 — الواجهة الرئيسية والتنقل  🛑🛑🛑🛑🛑 -->
 <body>
+<script id="hasebni-first-install-trial-detection">
+(()=> {
+  'use strict';
+  try {
+    const keys = [
+      'hasebni_app_code_unique',
+      'hasebni_master_store_db_safe',
+      'hasebni_fast_lock_meta',
+      'hasebni_bio_cred_id',
+      'hasebni_pro_auto_trial_v1'
+    ];
+    window.__hasebniFirstInstallCandidate = !keys.some(key => localStorage.getItem(key) !== null);
+  } catch (_) {
+    window.__hasebniFirstInstallCandidate = false;
+  }
+})();
+</script>
+
 
     <!-- 1. شريط التثبيت العلوي بنمط Google AI Studio -->
     <div id="topInstallBanner">
@@ -3343,7 +3361,7 @@ if(typeof originalSaveSettings==='function'&&!originalSaveSettings.__hasebniSing
     <div class="hasebni-backup-section-title">النسخ المحلي</div>
     <button type="button" class="btn-modal-action hasebni-backup-action local-save" onclick="saveScopedLocalBackup('accounting')">حفظ نسخة</button>
     <button type="button" class="btn-modal-action hasebni-backup-action local-restore" onclick="restoreScopedLocalBackup('accounting')">استيراد نسخة</button>
-    <button type="button" class="btn-modal-action hasebni-backup-action other-import" onclick="openScopedExternalImportPicker('accounting')">استعادة نسخة من تطبيق آخر</button>
+    
     <button type="button" class="btn-modal-action hasebni-backup-action download" onclick="downloadScopedBackupToDownloads('accounting')">تنزيل نسخة</button>
   </div>
 </div>
@@ -3473,6 +3491,192 @@ if(typeof originalSaveSettings==='function'&&!originalSaveSettings.__hasebniSing
       document.body.classList.remove('hasebni-accounting-backup-open');
     }
   });
+})();
+</script>
+
+<script id="hasebni-automatic-six-month-pro-trial">
+(()=> {
+  'use strict';
+  if (window.__hasebniAutomaticTrialInstalled) return;
+  window.__hasebniAutomaticTrialInstalled = true;
+
+  const STORAGE_KEY = 'hasebni_pro_auto_trial_v1';
+  const TRIAL_VERSION = 1;
+  const $ = id => document.getElementById(id);
+
+  function trustedNow() {
+    try {
+      if (typeof window.getTrustedClockNow === 'function') {
+        const value = Number(window.getTrustedClockNow());
+        if (Number.isFinite(value) && value > 0) return value;
+      }
+    } catch (_) {}
+    try {
+      if (typeof getTrustedClockNow === 'function') {
+        const value = Number(getTrustedClockNow());
+        if (Number.isFinite(value) && value > 0) return value;
+      }
+    } catch (_) {}
+    return Date.now();
+  }
+  function addCalendarMonths(timestamp, months) {
+    const date = new Date(timestamp);
+    const day = date.getDate();
+    date.setDate(1);
+    date.setMonth(date.getMonth() + months);
+    date.setDate(Math.min(day, new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate()));
+    return date.getTime();
+  }
+  function readTrial() {
+    try {
+      const record = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (!record || record.version !== TRIAL_VERSION ||
+          !Number.isFinite(Number(record.startedAt)) ||
+          !Number.isFinite(Number(record.expiresAt)) ||
+          Number(record.expiresAt) <= Number(record.startedAt)) return null;
+      return record;
+    } catch (_) { return null; }
+  }
+  function saveTrial(record) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(record)); return true; }
+    catch (error) { console.error('[Hasebni] Could not persist automatic PRO trial:', error); return false; }
+  }
+  function currentSettings() {
+    try { return typeof appData !== 'undefined' && appData && appData.settings ? appData.settings : null; }
+    catch (_) { return null; }
+  }
+  function trialIsActive() {
+    const settings = currentSettings();
+    const record = readTrial();
+    if (!settings || !record || String(settings.proToken || '').trim()) return false;
+    return Number(record.expiresAt) > trustedNow() &&
+      Number(settings.autoProTrialVersion) === TRIAL_VERSION &&
+      Number(settings.autoProTrialStartedAt) === Number(record.startedAt) &&
+      Number(settings.autoProTrialExpiresAt) === Number(record.expiresAt);
+  }
+  async function persistAppSettings() {
+    try {
+      if (typeof window.saveStoreData === 'function') window.saveStoreData();
+      if (typeof window.flushStore === 'function') await window.flushStore();
+    } catch (error) { console.warn('[Hasebni] Automatic PRO trial save:', error); }
+  }
+  async function ensureFirstInstallTrial() {
+    const settings = currentSettings();
+    if (!settings || String(settings.proToken || '').trim()) return false;
+
+    let record = readTrial();
+    if (!record && window.__hasebniFirstInstallCandidate === true) {
+      const hasExistingData =
+        (Array.isArray(appData.customers) && appData.customers.length > 0) ||
+        (Array.isArray(appData.transactions) && appData.transactions.length > 0) ||
+        (!!settings.isPro && Number(settings.proExpiryTimestamp || 0) > trustedNow()) ||
+        !!settings.autoProTrialStartedAt || !!settings.autoProTrialExpiresAt;
+      if (hasExistingData) {
+        window.__hasebniFirstInstallCandidate = false;
+        return false;
+      }
+      const startedAt = trustedNow();
+      record = { version: TRIAL_VERSION, startedAt, expiresAt: addCalendarMonths(startedAt, 6) };
+      if (!saveTrial(record)) return false;
+    }
+    window.__hasebniFirstInstallCandidate = false;
+    if (!record) return false;
+
+    const active = Number(record.expiresAt) > trustedNow();
+    const changed =
+      Number(settings.autoProTrialVersion || 0) !== TRIAL_VERSION ||
+      Number(settings.autoProTrialStartedAt || 0) !== Number(record.startedAt) ||
+      Number(settings.autoProTrialExpiresAt || 0) !== Number(record.expiresAt) ||
+      settings.isPro !== active ||
+      Number(settings.proExpiryTimestamp || 0) !== Number(record.expiresAt);
+
+    settings.autoProTrialVersion = TRIAL_VERSION;
+    settings.autoProTrialStartedAt = Number(record.startedAt);
+    settings.autoProTrialExpiresAt = Number(record.expiresAt);
+    settings.isPro = active;
+    settings.proExpiryTimestamp = Number(record.expiresAt);
+    if (changed) await persistAppSettings();
+    try {
+      if (typeof window.checkProLicenseExpiry === 'function') window.checkProLicenseExpiry();
+      if (typeof window.updateProVisibility === 'function') window.updateProVisibility();
+    } catch (error) { console.warn('[Hasebni] Could not refresh PRO trial status:', error); }
+    return active;
+  }
+
+  const originalIsProActive = window.isProActive;
+  window.isProActive = function () {
+    let signedLicenseActive = false;
+    try {
+      signedLicenseActive = typeof originalIsProActive === 'function' &&
+        originalIsProActive.apply(this, arguments) === true;
+    } catch (_) {}
+    if (signedLicenseActive) return true;
+    return trialIsActive();
+  };
+
+  const originalUpdateProVisibility = window.updateProVisibility;
+  window.updateProVisibility = function () {
+    const result = typeof originalUpdateProVisibility === 'function'
+      ? originalUpdateProVisibility.apply(this, arguments) : undefined;
+    const title = $('drawerProText');
+    if (title) title.textContent = 'حاسبني PRO';
+    const status = $('drawerProStatus');
+    const item = $('drawerProItem');
+    if (trialIsActive()) {
+      const record = readTrial();
+      const days = Math.max(1, Math.ceil((Number(record.expiresAt) - trustedNow()) / 86400000));
+      if (status) status.textContent = 'مفعّل (' + days + 'ي)';
+      if (item) {
+        item.style.background = '#ECFDF5';
+        item.style.borderColor = '#10B981';
+        item.style.color = '#065F46';
+      }
+    }
+    return result;
+  };
+
+  const originalAfterUnlock = window.afterUnlock;
+  if (typeof originalAfterUnlock === 'function' && !originalAfterUnlock.__hasebniTrialWrapped) {
+    const wrappedAfterUnlock = async function () {
+      const result = originalAfterUnlock.apply(this, arguments);
+      if (result && typeof result.then === 'function') await result;
+      await ensureFirstInstallTrial();
+      if (typeof window.updateProVisibility === 'function') window.updateProVisibility();
+      return result;
+    };
+    wrappedAfterUnlock.__hasebniTrialWrapped = true;
+    window.afterUnlock = wrappedAfterUnlock;
+  }
+
+  const originalBuildExportData = window.buildExportData;
+  if (typeof originalBuildExportData === 'function' && !originalBuildExportData.__hasebniTrialSafe) {
+    const wrappedBuildExportData = function () {
+      const output = originalBuildExportData.apply(this, arguments);
+      if (output && output.settings && !String(output.settings.proToken || '').trim() &&
+          Number(output.settings.autoProTrialVersion || 0) === TRIAL_VERSION) {
+        delete output.settings.autoProTrialVersion;
+        delete output.settings.autoProTrialStartedAt;
+        delete output.settings.autoProTrialExpiresAt;
+        output.settings.isPro = false;
+        output.settings.proExpiryTimestamp = 0;
+      }
+      return output;
+    };
+    wrappedBuildExportData.__hasebniTrialSafe = true;
+    window.buildExportData = wrappedBuildExportData;
+  }
+
+  window.__hasebniAutoTrialStatus = function () {
+    const record = readTrial();
+    return {
+      installed: true,
+      firstInstallCandidate: window.__hasebniFirstInstallCandidate === true,
+      trialExists: !!record,
+      active: trialIsActive(),
+      startedAt: record ? Number(record.startedAt) : 0,
+      expiresAt: record ? Number(record.expiresAt) : 0
+    };
+  };
 })();
 </script>
 </body>
