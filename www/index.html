@@ -523,7 +523,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
                 <div class="drawer-item-content"><span class="icon-badge" style="background:#E11D48;">🗑️</span><span>المحذوفات</span></div>
                 <span id="trashCountBadge" style="background:var(--badge-red);color:#FFF;padding:1px 7px;border-radius:10px;font-size:11.5px;">0</span>
             </div>
-            <div class="drawer-link-item" id="drawerBackupCenterItem" onclick="openBackupCenterChooser(); closeDrawerMenu();">
+            <div class="drawer-link-item" id="drawerBackupCenterItem" onclick="hasebniOpenBackupCenterFromDrawer('ledger')">
                 <div class="drawer-item-content"><span class="icon-badge" style="background:#2563EB;">🗄️</span><span>مركز النسخ والاستعادة</span></div><span>‹</span>
             </div>
             <div class="drawer-link-item" id="drawerSettingsItem" onclick="openSettings(); closeDrawerMenu();">
@@ -1088,7 +1088,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
     <div class="app-popup-modal" id="externalImportModal">
         <div class="modal-card-box">
             <h3>📥 استيراد من تطبيق آخر</h3>
-            <p class="modal-desc-black">استورد CSV أو JSON أو قاعدة بيانات SQLite بامتداد DB / SQLITE. يمكنك اختيار ملف النسخة من مجلد Documents/Market_Customers/، ومن الأسماء الشائعة customers.db أو Market.db أو ملف بتاريخ مثل 02-12-2026.db. يفحص التطبيق الجداول والأعمدة ويعرض معاينة قبل الدمج، ولا يحذف بيانات حاسبني الحالية.</p>
+            <p class="modal-desc-black">يدعم CSV وJSON وقواعد SQLite. اختر ملف النسخة وراجع معاينة البيانات قبل الاستيراد. لن تُحذف بياناتك الحالية.</p>
             <input type="file" id="externalImportFile" class="app-field-input" accept=".csv,.txt,.json,.db,.sqlite,.sqlite3,text/csv,application/json,application/octet-stream" onchange="handleExternalImportFile(event)">
             <div id="externalImportMappingBox" style="display:none; margin-top:8px;">
                 <div id="externalImportSqliteBox" style="display:none;margin-bottom:10px;padding:9px;border:1px solid #CBD5E1;border-radius:9px;background:#F8FAFC;">
@@ -1455,7 +1455,7 @@ html[data-theme=dark] .erp-table td,html[data-theme=dark] .erp-table tfoot td{ba
             </div>
             <div class="erp-drawer-list">
 <button type="button" class="erp-drawer-row" onclick="erpCloseDrawer(); erpOpenNotes();"><span><span class="erp-drw-ico" style="color:#7C3AED;">📝</span> ملاحظات الإدارة</span><span>‹</span></button>
-<button type="button" class="erp-drawer-row" onclick="erpCloseDrawer(); openScopedBackupCenter('accounting');"><span><span class="erp-drw-ico" style="color:#0D9488;">🗄️</span> مركز النسخ والاستعادة</span><span>‹</span></button>
+<button type="button" class="erp-drawer-row" onclick="hasebniOpenBackupCenterFromDrawer('accounting')"><span><span class="erp-drw-ico" style="color:#0D9488;">🗄️</span> مركز النسخ والاستعادة</span><span>‹</span></button>
 <button type="button" class="erp-drawer-row" onclick="erpCloseDrawer(); erpOpenSection('purchaseOrders','create');"><span><span class="erp-drw-ico" style="color:#D97706;">🛒</span> إنشاء طلب شراء</span><span>‹</span></button>
               <button type="button" class="erp-drawer-row" onclick="erpCloseDrawer(); erpOpenValuePlusModal();"><span><span class="erp-drw-ico" style="color:#990024;">📈</span> الربح والنمو</span><span>‹</span></button>
               <button type="button" class="erp-drawer-row" onclick="erpCloseDrawer(); erpOpenSection('journal','coa');"><span><span class="erp-drw-ico" style="color:#7C3AED;">📒</span> دليل الحسابات</span><span>‹</span></button>
@@ -3117,15 +3117,10 @@ window.chooseAddAccountType=function(kind){
 
 // Both centres share one Google authorization session, but all data actions stay scoped.
 window.openBackupCenterChooser=function(){
-  const modal=$('backupCenterChooserModal');
-  if(!modal)return;
-  modal.style.display='flex';
-  if(typeof window.pushNav==='function')window.pushNav('backupCenterChooserModal',()=>window.closeModal('backupCenterChooserModal'));
+  window.openScopedBackupCenter('ledger');
 };
 window.openScopedBackupCenter=function(kind){
   if(!['ledger','accounting'].includes(kind))return;
-  const chooser=$('backupCenterChooserModal');
-  if(chooser&&chooser.style.display==='flex'&&typeof window.popNav==='function')window.popNav();
   const id=kind==='accounting'?'backupCenterAccountingModal':'backupCenterLedgerModal';
   const modal=$(id);
   if(!modal)return;
@@ -3309,14 +3304,7 @@ if(typeof originalSaveSettings==='function'&&!originalSaveSettings.__hasebniSing
   </div>
 </div>
 
-<!-- اختيار مركز النسخ المستقل -->
-<div class="app-popup-modal" id="backupCenterChooserModal">
-  <div class="modal-card-box hasebni-backup-chooser-card">
-    <button type="button" class="hasebni-backup-choice" onclick="openScopedBackupCenter('ledger')">مركز نسخ حاسبني</button>
-    <button type="button" class="hasebni-backup-choice accounting" onclick="openScopedBackupCenter('accounting')">مركز نسخ حاسبني المحاسبي</button>
-  </div>
-</div>
-
+<!-- The former two-choice backup chooser has been removed: each drawer opens its own centre. -->
 <!-- النسخ والاستعادة المستقلة لحاسبني -->
 <div class="app-popup-modal" id="backupCenterLedgerModal">
   <div class="modal-card-box hasebni-backup-center-card">
@@ -3327,7 +3315,7 @@ if(typeof originalSaveSettings==='function'&&!originalSaveSettings.__hasebniSing
     <div class="hasebni-backup-section-title">النسخ المحلي</div>
     <button type="button" class="btn-modal-action hasebni-backup-action local-save" onclick="saveScopedLocalBackup('ledger')">حفظ نسخة</button>
     <button type="button" class="btn-modal-action hasebni-backup-action local-restore" onclick="restoreScopedLocalBackup('ledger')">استيراد نسخة</button>
-    <button type="button" class="btn-modal-action hasebni-backup-action other-import" onclick="openScopedExternalImportPicker('ledger')">استيراد خارجي</button>
+    <button type="button" class="btn-modal-action hasebni-backup-action other-import" onclick="openScopedExternalImportPicker('ledger')">استعادة نسخة من تطبيق آخر</button>
     <button type="button" class="btn-modal-action hasebni-backup-action download" onclick="downloadScopedBackupToDownloads('ledger')">تنزيل نسخة</button>
   </div>
 </div>
@@ -3342,7 +3330,7 @@ if(typeof originalSaveSettings==='function'&&!originalSaveSettings.__hasebniSing
     <div class="hasebni-backup-section-title">النسخ المحلي</div>
     <button type="button" class="btn-modal-action hasebni-backup-action local-save" onclick="saveScopedLocalBackup('accounting')">حفظ نسخة</button>
     <button type="button" class="btn-modal-action hasebni-backup-action local-restore" onclick="restoreScopedLocalBackup('accounting')">استيراد نسخة</button>
-    <button type="button" class="btn-modal-action hasebni-backup-action other-import" onclick="openScopedExternalImportPicker('accounting')">استيراد خارجي</button>
+    <button type="button" class="btn-modal-action hasebni-backup-action other-import" onclick="openScopedExternalImportPicker('accounting')">استعادة نسخة من تطبيق آخر</button>
     <button type="button" class="btn-modal-action hasebni-backup-action download" onclick="downloadScopedBackupToDownloads('accounting')">تنزيل نسخة</button>
   </div>
 </div>
@@ -4744,3 +4732,30 @@ button:has(>img:only-child) img{
 </script>
 
 <script src="./accounting-isolation.js"></script>
+
+<script id="hasebni-direct-scoped-backup-centres">
+(()=>{
+ 'use strict';
+ window.hasebniOpenBackupCenterFromDrawer=function(kind){
+  if(kind!=='ledger'&&kind!=='accounting')return false;
+  try{
+   if(kind==='ledger'){
+    if(typeof window.closeDrawerMenu==='function')window.closeDrawerMenu();
+   }else{
+    if(typeof window.erpCloseDrawer==='function')window.erpCloseDrawer();
+   }
+  }catch(error){console.warn('Backup drawer close:',error);}
+  window.setTimeout(()=>{
+   try{
+    window.openScopedBackupCenter(kind);
+   }catch(error){
+    console.error('Could not open scoped backup centre:',kind,error);
+    const id=kind==='ledger'?'backupCenterLedgerModal':'backupCenterAccountingModal';
+    const modal=document.getElementById(id);
+    if(modal)modal.style.display='flex';
+   }
+  },60);
+  return true;
+ };
+})();
+</script>
