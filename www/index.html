@@ -3410,6 +3410,78 @@ if(typeof originalSaveSettings==='function'&&!originalSaveSettings.__hasebniSing
   }
 })();
 </script>
+
+<!-- V7.6.12: make the accounting drawer backup centre open independently of ERP navigation -->
+<script id="hasebni-accounting-backup-drawer-open-fix">
+(()=> {
+  'use strict';
+  const accountingModalId = 'backupCenterAccountingModal';
+  function showAccountingBackupCentre(){
+    const modal = document.getElementById(accountingModalId);
+    if(!modal) {
+      console.error('[Hasebni] Accounting backup modal is missing:', accountingModalId);
+      return false;
+    }
+    // Keep the accounting centre at document level so the ERP drawer/modal
+    // cannot cover it or hide it when its own navigation closes.
+    if(modal.parentElement !== document.body) document.body.appendChild(modal);
+    modal.style.setProperty('display','flex','important');
+    modal.style.setProperty('visibility','visible','important');
+    modal.style.setProperty('opacity','1','important');
+    modal.style.setProperty('z-index','70000','important');
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.classList.add('hasebni-accounting-backup-open');
+    try {
+      if(typeof window.refreshScopedBackupCenterStatus === 'function')
+        window.refreshScopedBackupCenterStatus('accounting');
+    } catch(error) { console.warn('[Hasebni] Accounting backup status:',error); }
+    try {
+      if(typeof window.renderScopedBackupLocalHistory === 'function')
+        window.renderScopedBackupLocalHistory('accounting');
+    } catch(error) { console.warn('[Hasebni] Accounting backup history:',error); }
+    return true;
+  }
+  window.hasebniOpenBackupCenterFromDrawer = function(kind){
+    if(kind !== 'accounting' && kind !== 'ledger') return false;
+    try {
+      if(kind === 'accounting' && typeof window.erpCloseDrawer === 'function')
+        window.erpCloseDrawer();
+      if(kind === 'ledger' && typeof window.closeDrawerMenu === 'function')
+        window.closeDrawerMenu();
+    } catch(error) { console.warn('[Hasebni] Drawer close:',error); }
+    if(kind === 'accounting') {
+      requestAnimationFrame(()=>requestAnimationFrame(showAccountingBackupCentre));
+    } else {
+      setTimeout(()=> {
+        if(typeof window.openScopedBackupCenter === 'function')
+          window.openScopedBackupCenter('ledger');
+      }, 80);
+    }
+    return true;
+  };
+  // Back closes only this independent accounting centre.
+  document.addEventListener('click',event=>{
+    const modal=document.getElementById(accountingModalId);
+    if(modal && event.target===modal) {
+      modal.style.setProperty('display','none','important');
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+      document.body.classList.remove('hasebni-accounting-backup-open');
+    }
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key!=='Escape') return;
+    const modal=document.getElementById(accountingModalId);
+    if(modal && getComputedStyle(modal).display!=='none') {
+      modal.style.setProperty('display','none','important');
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+      document.body.classList.remove('hasebni-accounting-backup-open');
+    }
+  });
+})();
+</script>
 </body>
 </html>
 
