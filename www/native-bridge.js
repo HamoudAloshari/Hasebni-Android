@@ -120,8 +120,13 @@ window.__hasebniNativeBridgeReady = true;
 // Native camera torch control for the existing V7.5 scanner.
 window.__hasebniBarcodeTrack = window.__hasebniBarcodeTrack || null;
 window.__hasebniEnableBarcodeTorch = async function (enabled = true) {
-  const track = window.__hasebniBarcodeTrack;
   const button = document.getElementById('erpBarcodeTorchBtn');
+  // Resolve the active camera track from the scanner preview; the legacy
+  // scanner owns getUserMedia and may replace its stream after camera changes.
+  const video = document.getElementById('erpBarcodeVideo');
+  const streamTrack = video?.srcObject?.getVideoTracks?.()[0] || null;
+  const track = streamTrack || window.__hasebniBarcodeTrack;
+  if (streamTrack) window.__hasebniBarcodeTrack = streamTrack;
   if (!track || !track.applyConstraints) return false;
   try {
     const capabilities = track.getCapabilities ? track.getCapabilities() : {};
