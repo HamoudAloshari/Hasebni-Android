@@ -36,8 +36,14 @@ assert.ok(html.includes('<h3>📥 استيراد من تطبيق آخر</h3>'),
   'external import title must remain unchanged');
 assert.ok(html.includes('اختر ملف JSON أو SQLite أو DB'),
   'external file type hint must use the approved concise wording');
-assert.ok(html.includes("const input=$('externalImportFile');") && html.includes('input.click();'),
-  'external import picker must retain the established importer');
+assert.ok(html.includes("let input=$('hasebniScopedExternalBackupInput');") &&
+          html.includes('function closeBackupCenterAfterExternalSelection(kind)') &&
+          html.includes('const input=getExternalInput();') &&
+          html.includes('input.dataset.expectedKind=kind;') &&
+          html.includes('input.click();') &&
+          html.includes('window.importBackupFile(event);') &&
+          html.includes('window.handleExternalImportFile({target:{files:[file],value:\'\'}});'),
+  'external import must use the dedicated picker, close the source centre, and keep the validated JSON/SQLite importers');
 assert.ok(!html.includes('hasebni-import-merge-replace-real-actions'),
   'experimental merge/replace wrapper must not intercept the stable import flow');
 assert.ok(html.includes('الفتح بالبصمة') && html.includes('🫆'),
