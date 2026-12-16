@@ -27,7 +27,7 @@ const actualRows = [
 ];
 for (const row of actualRows) {
   assert.deepEqual(
-    JSON.parse(JSON.stringify(map(row.direction, Number(row.out), Number(row.in)))),
+    JSON.parse(JSON.stringify(map(row.direction, Number(row.out), Number(row.in), true))),
     { amount: row.expectedAmount, type: row.expectedType },
     'wrong direction for imported account ' + row.name
   );
@@ -38,8 +38,11 @@ assert.deepEqual(JSON.parse(JSON.stringify(map('0', 400, 0))), { amount: 400, ty
 assert.deepEqual(JSON.parse(JSON.stringify(map('2', 300, 0))), { amount: 300, type: 'credit' });
 assert.deepEqual(JSON.parse(JSON.stringify(map('debit', 125, 0))), { amount: 125, type: 'debit' });
 assert.deepEqual(JSON.parse(JSON.stringify(map('credit', 0, 125))), { amount: 125, type: 'credit' });
-assert.deepEqual(JSON.parse(JSON.stringify(map('', -90, 0))), { amount: 90, type: 'credit' });
+assert.deepEqual(JSON.parse(JSON.stringify(map('', -90, 0, true))), { amount: 90, type: 'credit' });
+// A different SQLite app without the confirmed Market balance-summary schema keeps the old fallback.
+assert.deepEqual(JSON.parse(JSON.stringify(map('-1', 2500, -1, false))), { amount: 2500, type: 'debit' });
 
 console.log('PASS: actual imported ledger rows retain their original debit/credit direction.');
 console.log('PASS: Muhammad (in=-1, out=2500) maps to credit 2500.');
 console.log('PASS: other three account directions and documented 0/2/text mappings are unchanged.');
+console.log('PASS: the -1 credit rule is scoped to the confirmed Market balance-summary schema.');
