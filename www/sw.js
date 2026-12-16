@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hasebni-v7-jaib-maroon';
+const CACHE_NAME = 'hasebni-v8-twa-launch-2026-12-17';
 const OFFLINE_URL = '/index.html';
 const ASSETS_TO_CACHE = ['/', '/index.html', '/manifest.json'];
 self.addEventListener('install', event => {

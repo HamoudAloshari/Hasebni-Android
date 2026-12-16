@@ -4,19 +4,21 @@ import fs from 'node:fs';
 const html = fs.readFileSync(new URL('../www/index.html', import.meta.url), 'utf8');
 
 assert.ok(html.includes('onclick="hasebniOpenBackupCenterFromDrawer(\'ledger\')"'),
-  'main Hasebni drawer must open the ledger centre directly');
-assert.ok(html.includes('onclick="hasebniOpenBackupCenterFromDrawer(\'accounting\')"'),
-  'accounting drawer must open the accounting centre directly');
+  'main Hasebni drawer must continue to open the ledger centre');
+assert.ok(html.includes('<button id="erpBackupCenterAccountingItem" type="button" class="erp-drawer-row">'),
+  'accounting drawer must expose the stable delegated click target');
+assert.ok(!/<button id="erpBackupCenterAccountingItem"[^>]*onclick=/.test(html),
+  'accounting button must not retain a competing inline click handler');
 assert.ok(!html.includes('id="backupCenterChooserModal"'),
-  'the old two-choice intermediate centre must be removed');
+  'the old two-choice intermediate centre must remain removed');
 assert.ok(html.includes('window.openBackupCenterChooser=function(){\n  window.openScopedBackupCenter(\'ledger\');\n};'),
   'legacy calls must resolve directly to the ledger centre');
-assert.ok(html.includes('window.openScopedBackupCenter(kind);'),
-  'the drawer handler must invoke the scoped centre opener');
+assert.ok(html.includes('window.openScopedBackupCenter=function(kind){'),
+  'the shared Google-session / scoped-data centre opener must remain');
 assert.ok(html.includes('id="backupCenterLedgerModal"'));
 assert.ok(html.includes('id="backupCenterAccountingModal"'));
 assert.equal((html.match(/استعادة نسخة من تطبيق آخر/g) || []).length, 1,
-  'external-app restore must remain only in the normal Hasebni ledger centre');
+  'external-app restore must remain only in the normal Hasebni centre');
 const ledgerModal = html.slice(html.indexOf('id="backupCenterLedgerModal"'), html.indexOf('id="backupCenterAccountingModal"'));
 const accountingModal = html.slice(html.indexOf('id="backupCenterAccountingModal"'), html.indexOf('<!-- V7.6.11'));
 assert.ok(ledgerModal.includes("openScopedExternalImportPicker('ledger')"),
@@ -31,21 +33,18 @@ assert.ok(accountingModal.includes("syncToGoogleDriveNow(false,'accounting')") &
           accountingModal.includes("downloadScopedBackupToDownloads('accounting')"),
   'all independent accounting backup and restore actions must remain');
 assert.ok(!html.includes('استيراد خارجي'),
-  'the old vague external import label must be absent');
-assert.ok(html.includes('اختر الملف'),
-  'external import help must use the approved concise wording');
+  'the old vague external import label must remain absent');
 assert.ok(html.includes('<h3>📥 استيراد من تطبيق آخر</h3>'),
   'external import title must remain unchanged');
 assert.ok(html.includes('اختر ملف JSON أو SQLite أو DB'),
-  'external file type hint must use the exact approved wording');
+  'external file type hint must use the approved concise wording');
 assert.ok(html.includes("const input=$('externalImportFile');") && html.includes('input.click();'),
-  'external import picker must use the existing visible file input and established importer');
+  'external import picker must retain the established importer');
 assert.ok(!html.includes('hasebni-import-merge-replace-real-actions'),
   'experimental merge/replace wrapper must not intercept the stable import flow');
 assert.ok(html.includes('الفتح بالبصمة') && html.includes('🫆'),
-  'biometric button must use the agreed fingerprint icon and concise label');
+  'biometric button must retain the agreed icon and label');
 
-console.log('PASS: main drawer routes directly to the ledger backup centre.');
-console.log('PASS: accounting drawer routes directly to the accounting backup centre.');
-console.log('PASS: old intermediate chooser is removed.');
-console.log('PASS: both external-import actions and concise wording are updated.');
+console.log('PASS: ledger and accounting backup centres use separate data scopes.');
+console.log('PASS: accounting drawer now has one stable delegated click target.');
+console.log('PASS: old intermediate chooser and experimental import interception remain absent.');

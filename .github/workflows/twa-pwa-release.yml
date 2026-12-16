@@ -1,0 +1,61 @@
+name: Hasebni TWA/PWA Web Release
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hasebni-twa-pwa-release-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  web-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install dependencies
+        run: npm install
+      - name: Verify embedded application code
+        run: node scripts/verify-embedded-js.mjs
+      - name: Verify financial ledger import direction
+        run: node scripts/verify-market-ledger-direction.mjs
+      - name: Verify independent accounting data
+        run: node scripts/verify-accounting-isolation.mjs
+      - name: Verify automatic six-month PRO trial
+        run: node scripts/verify-first-install-pro-trial.mjs
+      - name: Verify separate backup centres
+        run: node scripts/verify-backup-center-routing.mjs
+      - name: Verify backup history and rollback
+        run: node scripts/verify-scoped-backup-v2.mjs
+      - name: Verify four launch fixes
+        run: node scripts/verify-four-targeted-repairs.mjs
+      - name: Verify TWA/PWA update compatibility
+        run: node scripts/verify-twa-release-compatibility.mjs
+      - name: Build the Netlify web release
+        run: npm run build
+      - name: Copy root-level PWA and native callback files
+        run: |
+          cp www/sw.js dist/sw.js
+          cp www/manifest.json dist/manifest.json
+          cp www/icon-192.png dist/icon-192.png
+          cp www/icon-512.png dist/icon-512.png
+          cp www/accounting-isolation.js dist/accounting-isolation.js
+          cp www/oauth.html dist/oauth.html
+          cp www/public/privacy-policy.html dist/privacy-policy.html
+          test -s dist/index.html
+          test -s dist/sw.js
+          test -s dist/manifest.json
+          test -s dist/.well-known/assetlinks.json
+          test -s dist/privacy-policy.html
+      - name: Package a deployable Netlify site root
+        run: |
+          cd dist
+          zip -qr ../hasebni-twa-pwa-netlify-release.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hasebni-twa-pwa-netlify-release
+          path: hasebni-twa-pwa-netlify-release.zip
+          if-no-files-found: error
