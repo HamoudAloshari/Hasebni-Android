@@ -69,34 +69,49 @@ def patch_match(match):
             oauth_redirect_patched = True
             changed = True
         old_token_state = 'let googleTokenClient=null,currentGoogleAccessToken=null,tokenExpiryTimestamp=0'
-        new_token_state = 'let googleTokenClient=null,currentGoogleAccessToken=null,tokenExpiryTimestamp=0,googleAuthPromise=null,googleAuthCooldownUntil=0'
+        new_token_state = 'let googleTokenClient=null,currentGoogleAccessToken=null,tokenExpiryTimestamp=0,googleAuthPromise=null'
         if old_token_state in decoded:
             decoded = decoded.replace(old_token_state, new_token_state, 1)
 
         old_start = 'function nativeGoogleSignIn(e){return new Promise(async(t,n)=>{try{'
-        new_start = 'function nativeGoogleSignIn(e){if(googleAuthPromise)return googleAuthPromise;if(Date.now()<googleAuthCooldownUntil)return Promise.reject(new Error("انتظر قليلًا قبل إعادة محاولة تسجيل الدخول إلى Google."));googleAuthPromise=new Promise(async(t,n)=>{try{'
+        new_start = 'function nativeGoogleSignIn(e){if(googleAuthPromise)return googleAuthPromise;googleAuthPromise=new Promise(async(t,n)=>{try{'
         if old_start in decoded:
             decoded = decoded.replace(old_start, new_start, 1)
 
         old_cancel_guard = 'const c=(m,p)=>{if(!r){r=!0,timeoutId&&clearTimeout(timeoutId);try{a&&a.remove()}catch{}try{l&&l.remove()}catch{}try{i.close()}catch{}m(p)}}'
-        new_cancel_guard = 'const c=(m,p)=>{if(!r){r=!0,timeoutId&&clearTimeout(timeoutId);try{a&&a.remove()}catch{}try{l&&l.remove()}catch{}try{i.close()}catch{}if(p instanceof Error)googleAuthCooldownUntil=Date.now()+30000;m(p)}}'
+        new_cancel_guard = 'const c=(m,p)=>{if(!r){r=!0,timeoutId&&clearTimeout(timeoutId);try{a&&a.remove()}catch{}try{l&&l.remove()}catch{}try{i.close()}catch{}m(p)}}'
         if old_cancel_guard in decoded:
             decoded = decoded.replace(old_cancel_guard, new_cancel_guard, 1)
 
         # BrowserFinished can fire before Android delivers appUrlOpen for the
         # oauth:// return on a cold Custom Tab session. Give the deep-link event
         # a wider delivery window; the one-shot guard still prevents double resolve.
-        browser_finished_pattern = re.compile(r'(l=await i\.addListener\("browserFinished",\(\)=>\{setTimeout\(\(\)=>c\(n,new Error\("[^"]+"\)\),)1500(\)\})')
+        browser_finished_pattern = re.compile(r'(l=await i\.addListener\("browserFinished",\(\)=>\{setTimeout\(\(\)=>c\(n,new Error\("[^"]+"\)\),)15000(\)\})')
         decoded, browser_finish_count = browser_finished_pattern.subn(r'\g<1>6000\g<2>', decoded, count=1)
         if browser_finish_count:
             oauth_finish_race_patched = True
             changed = True
 
         old_end = '}catch(o){n(o)}})}function requestGoogleAccountAccess'
-        new_end = '}catch(o){n(o)}});googleAuthPromise.finally(()=>{googleAuthPromise=null;});return googleAuthPromise}function requestGoogleAccountAccess'
+        new_end = '}catch(o){n(o)}});googleAuthPromise.then(()=>{googleAuthPromise=null},()=>{googleAuthPromise=null});return googleAuthPromise}function requestGoogleAccountAccess'
         if old_end in decoded:
             decoded = decoded.replace(old_end, new_end, 1)
             oauth_lock_patched = True
+            changed = True
+
+    # After an external import, wait for the IndexedDB write to finish before
+    # refreshing the visible ledger. This prevents the old in-memory view from
+    # winning the race and hiding imported account names until the next launch.
+    if "function executeExternalImport()" in decoded:
+        old_import_start = 'function executeExternalImport(){'
+        new_import_start = 'async function executeExternalImport(){'
+        if old_import_start in decoded:
+            decoded = decoded.replace(old_import_start, new_import_start, 1)
+            changed = True
+        old_import_refresh = '}),saveStoreData(),renderAccountList(),checkProLicenseExpiry(),closeModal("externalImportModal")'
+        new_import_refresh = '}),saveStoreData(),await flushStore(),typeof window.__hasebniInvalidateLedgerCaches==="function"&&window.__hasebniInvalidateLedgerCaches(),renderAccountList(),typeof updateTotalsDisplay==="function"&&updateTotalsDisplay(),typeof renderCategoryCounters==="function"&&renderCategoryCounters(),checkProLicenseExpiry(),closeModal("externalImportModal")'
+        if old_import_refresh in decoded:
+            decoded = decoded.replace(old_import_refresh, new_import_refresh, 1)
             changed = True
 
     # Keep the original V7.5 in-modal camera scanner and its ZXing fallback.
@@ -163,6 +178,8 @@ if not oauth_lock_patched:
     raise SystemExit("Native Google OAuth lock patch was not found; refusing to build with repeated sign-in prompts.")
 if not oauth_redirect_patched:
     raise SystemExit("Native Google OAuth callback still points to the old host; refusing to build with the wrong redirect URI.")
+if not oauth_finish_race_patched:
+    raise SystemExit("Native Google OAuth callback race guard was not applied; refusing to build without the longer deep-link delivery window.")
 if not oauth_finish_race_patched:
     raise SystemExit("Native Google OAuth browser-finish race guard was not applied; refusing to ship the 1.5-second false-failure window.")
 if not barcode_camera_verified:
