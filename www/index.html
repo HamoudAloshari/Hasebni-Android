@@ -5425,6 +5425,20 @@ function closeCentreVisual(kind,modal){
  modal.dataset.hasebniNavOpen='0';
  if(kind==='accounting')document.body.classList.remove('hasebni-accounting-backup-open');
 }
+
+// Close the selected backup centre before its action opens a PIN dialog,
+// Google authorization, file importer, or another screen. The original
+// button handler still runs normally after this capture-phase close.
+document.addEventListener('click',event=>{
+ const target=event.target&&event.target.nodeType===3?event.target.parentElement:event.target;
+ const button=target&&target.closest?target.closest('.hasebni-backup-action'):null;
+ if(!button)return;
+ const modal=button.closest('#backupCenterLedgerModal,#backupCenterAccountingModal');
+ if(!modal||getComputedStyle(modal).display==='none')return;
+ const kind=modal.id==='backupCenterAccountingModal'?'accounting':'ledger';
+ closeCentre(kind,modal,modal.id);
+},true);
+
 function openCentre(kind){
  if(!kinds.includes(kind))return false;
  const id=kind==='accounting'?'backupCenterAccountingModal':'backupCenterLedgerModal';
