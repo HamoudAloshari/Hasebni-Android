@@ -51,6 +51,8 @@ assert.ok(html.includes("target.closest('.hasebni-backup-action')") &&
           html.includes('closeCentre(kind,modal,modal.id);'),
   'a selected local/cloud backup action must close its centre before opening the next screen');
 assert.ok(html.includes('hasebni-account-list-orphan-slash-cleanup') &&
+          html.includes('#accountsListContainer::before,') &&
+          html.includes('#accountsListContainer .account-row::before,') &&
           html.includes("if(/^\\s*[\\/\\\\]\\s*$/.test(value))node.nodeValue='';"),
   'the existing orphan-slash cleanup must remain intact while the n/n/ glyph fix is preserved');
 assert.ok(!html.includes('hasebni-import-merge-replace-real-actions'),
