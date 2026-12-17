@@ -42,8 +42,17 @@ assert.ok(html.includes("let input=$('hasebniScopedExternalBackupInput');") &&
           html.includes('input.dataset.expectedKind=kind;') &&
           html.includes('input.click();') &&
           html.includes('window.importBackupFile(event);') &&
-          html.includes('window.handleExternalImportFile({target:{files:[file],value:\'\'}});'),
+          html.includes('const transfer=new DataTransfer();') &&
+          html.includes('visibleInput.files=transfer.files;') &&
+          html.includes('window.handleExternalImportFile({target:visibleInput,currentTarget:visibleInput});'),
   'external import must use the dedicated picker, close the source centre, and keep the validated JSON/SQLite importers');
+assert.ok(html.includes("target.closest('.hasebni-backup-action')") &&
+          html.includes("button.closest('#backupCenterLedgerModal,#backupCenterAccountingModal')") &&
+          html.includes('closeCentre(kind,modal,modal.id);'),
+  'a selected local/cloud backup action must close its centre before opening the next screen');
+assert.ok(html.includes('hasebni-account-list-orphan-slash-cleanup') &&
+          html.includes("if(/^\\s*[\\/\\\\]\\s*$/.test(value))node.nodeValue='';"),
+  'the existing orphan-slash cleanup must remain intact while the n/n/ glyph fix is preserved');
 assert.ok(!html.includes('hasebni-import-merge-replace-real-actions'),
   'experimental merge/replace wrapper must not intercept the stable import flow');
 assert.ok(html.includes('الفتح بالبصمة') && html.includes('🫆'),
