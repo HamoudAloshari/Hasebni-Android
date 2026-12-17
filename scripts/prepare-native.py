@@ -10,6 +10,7 @@ barcode_patched = False
 native_plugin_patched = False
 oauth_lock_patched = False
 oauth_redirect_patched = False
+oauth_finish_race_patched = False
 barcode_camera_verified = False
 erp_print_patched = False
 speech_locale_patched = False
@@ -22,7 +23,7 @@ def encode_b64(value):
     return base64.b64encode(value.encode("utf-8")).decode("ascii")
 
 def patch_match(match):
-    global storage_patched, barcode_patched, native_plugin_patched, oauth_lock_patched, oauth_redirect_patched, barcode_camera_verified, erp_print_patched, speech_locale_patched, native_print_fallback_count
+    global storage_patched, barcode_patched, native_plugin_patched, oauth_lock_patched, oauth_redirect_patched, oauth_finish_race_patched, barcode_camera_verified, erp_print_patched, speech_locale_patched, native_print_fallback_count
     try:
         decoded = decode_b64(match.group(1))
     except Exception:
@@ -81,6 +82,15 @@ def patch_match(match):
         new_cancel_guard = 'const c=(m,p)=>{if(!r){r=!0,timeoutId&&clearTimeout(timeoutId);try{a&&a.remove()}catch{}try{l&&l.remove()}catch{}try{i.close()}catch{}if(p instanceof Error)googleAuthCooldownUntil=Date.now()+30000;m(p)}}'
         if old_cancel_guard in decoded:
             decoded = decoded.replace(old_cancel_guard, new_cancel_guard, 1)
+
+        # BrowserFinished can fire before Android delivers appUrlOpen for the
+        # oauth:// return on a cold Custom Tab session. Give the deep-link event
+        # a wider delivery window; the one-shot guard still prevents double resolve.
+        browser_finished_pattern = re.compile(r'(l=await i\\.addListener\\("browserFinished",\\(\\)=>\\{setTimeout\\(\\(\\)=>c\\(n,new Error\\("[^"]+"\\)\\),)1500(\\)\\})')
+        decoded, browser_finish_count = browser_finished_pattern.subn(r'\\g<1>6000\\g<2>', decoded, count=1)
+        if browser_finish_count:
+            oauth_finish_race_patched = True
+            changed = True
 
         old_end = '}catch(o){n(o)}})}function requestGoogleAccountAccess'
         new_end = '}catch(o){n(o)}});googleAuthPromise.finally(()=>{googleAuthPromise=null;});return googleAuthPromise}function requestGoogleAccountAccess'
@@ -153,6 +163,8 @@ if not oauth_lock_patched:
     raise SystemExit("Native Google OAuth lock patch was not found; refusing to build with repeated sign-in prompts.")
 if not oauth_redirect_patched:
     raise SystemExit("Native Google OAuth callback still points to the old host; refusing to build with the wrong redirect URI.")
+if not oauth_finish_race_patched:
+    raise SystemExit("Native Google OAuth browser-finish race guard was not applied; refusing to ship the 1.5-second false-failure window.")
 if not barcode_camera_verified:
     raise SystemExit("Original in-app camera scanner path was not found; refusing to replace it with an external scanner activity.")
 if not erp_print_patched:
