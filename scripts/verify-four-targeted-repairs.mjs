@@ -68,7 +68,7 @@ assert.ok(nativePrep.includes("old_import_start = 'function executeExternalImpor
           nativePrep.includes('renderAccountList()') &&
           nativePrep.includes('updateTotalsDisplay()'),
   'external import must wait for durable storage before refreshing visible account names and totals');
-assert.ok(nativePrep.includes('15000(') &&
+assert.ok(nativePrep.includes("r'\\g<1>15000\\g<2>'") &&
           nativePrep.includes('googleAuthPromise.then(()=>{googleAuthPromise=null},()=>{googleAuthPromise=null})') &&
           !nativePrep.includes('googleAuthCooldownUntil'),
   'Google OAuth must not reject a delayed first deep-link return or block the immediate retry');
