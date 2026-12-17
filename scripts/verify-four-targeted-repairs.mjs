@@ -59,6 +59,19 @@ assert.ok(!pickerLayer.includes("const input=$('externalImportFile');")&&
   'the generic import modal must not be opened over the document picker');
 
 
+assert.ok(html.includes("if(el.closest('.account-row')||el.children.length)return;") &&
+          html.includes("if(/^[\\/\\\\]$/.test(String(el.textContent||'').trim()))el.remove();"),
+  'orphan slash wrappers may be removed only outside actual account rows');
+const nativePrep=fs.readFileSync('scripts/prepare-native.py','utf8');
+assert.ok(nativePrep.includes("old_import_start = 'function executeExternalImport(){'") &&
+          nativePrep.includes('await flushStore()') &&
+          nativePrep.includes('renderAccountList()') &&
+          nativePrep.includes('updateTotalsDisplay()'),
+  'external import must wait for durable storage before refreshing visible account names and totals');
+assert.ok(nativePrep.includes('15000(') &&
+          nativePrep.includes('googleAuthPromise.then(()=>{googleAuthPromise=null},()=>{googleAuthPromise=null})') &&
+          !nativePrep.includes('googleAuthCooldownUntil'),
+  'Google OAuth must not reject a delayed first deep-link return or block the immediate retry');
 assert.ok(html.includes('<span>إشعار الأحاديث</span>')&&!html.includes('<span>أحاديث البركة</span>'),
   'the hadith setting must use the agreed concise label');
 assert.ok(html.includes("/6\\s*أرقام\\s*\\(اختياري\\)|تأكيد الرمز/.test(placeholder)") &&
