@@ -5381,6 +5381,11 @@ button:has(>img:only-child) img{
    const value=node.nodeValue||'';
    if(/^\s*[\/\\]\s*$/.test(value))node.nodeValue='';
   }
+  // Remove only slash-only wrapper leaves outside real account rows.
+  list.querySelectorAll('*').forEach(el=>{
+   if(el.closest('.account-row')||el.children.length)return;
+   if(/^[\/\\]$/.test(String(el.textContent||'').trim()))el.remove();
+  });
  };
  const attach=()=>{
   const list=document.getElementById('accountsListContainer');if(!list)return;
