@@ -50,7 +50,9 @@ assert.ok(pickerLayer.includes('const input=getExternalInput();')&&
 assert.ok(pickerLayer.includes('window.openScopedExternalImportPicker=function(kind){')&&
           pickerLayer.includes('closeBackupCenterAfterExternalSelection(expected);')&&
           pickerLayer.includes('window.importBackupFile(event);')&&
-          pickerLayer.includes('window.handleExternalImportFile({target:{files:[file],value:\'\'}});'),
+          pickerLayer.includes('const transfer=new DataTransfer();')&&
+          pickerLayer.includes('visibleInput.files=transfer.files;')&&
+          pickerLayer.includes('window.handleExternalImportFile({target:visibleInput,currentTarget:visibleInput});'),
   'the selected file must close its source centre before entering the existing JSON/SQLite importer');
 assert.ok(!pickerLayer.includes("const input=$('externalImportFile');")&&
           !pickerLayer.includes('window.openExternalImportModal();\n    }else{'),
