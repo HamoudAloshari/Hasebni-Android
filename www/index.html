@@ -5151,8 +5151,16 @@ html[data-theme="dark"] .hasebni-v7611-empty-action{background:#172033!important
       }
       closeBackupCenterAfterExternalSelection(expected);
       window.openExternalImportModal();
-      window.handleExternalImportFile({target:{files:[file],value:''}});
-      input.value='';
+      const visibleInput=$('externalImportFile');
+      if(!visibleInput)throw new Error('EXTERNAL_IMPORT_INPUT_MISSING');
+      // Keep the actual selected File on the import form: downstream validation
+      // reads the DOM input as well as the change event, so a synthetic event
+      // alone can preview rows but later report that no file was selected.
+      const transfer=new DataTransfer();
+      transfer.items.add(file);
+      visibleInput.files=transfer.files;
+      try{Object.defineProperty(visibleInput,'__hasebniOriginalFileName',{value:file.name,configurable:true});}catch(_){}
+      window.handleExternalImportFile({target:visibleInput,currentTarget:visibleInput});
       return;
     }
 
