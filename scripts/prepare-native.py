@@ -86,8 +86,8 @@ def patch_match(match):
         # BrowserFinished can fire before Android delivers appUrlOpen for the
         # oauth:// return on a cold Custom Tab session. Give the deep-link event
         # a wider delivery window; the one-shot guard still prevents double resolve.
-        browser_finished_pattern = re.compile(r'(l=await i\.addListener\("browserFinished",\(\)=>\{setTimeout\(\(\)=>c\(n,new Error\("[^"]+"\)\),)15000(\)\})')
-        decoded, browser_finish_count = browser_finished_pattern.subn(r'\g<1>6000\g<2>', decoded, count=1)
+        browser_finished_pattern = re.compile(r'(l=await i\.addListener\("browserFinished",\(\)=>\{setTimeout\(\(\)=>c\(n,new Error\("[^"]+"\)\),)1500(\)\})')
+        decoded, browser_finish_count = browser_finished_pattern.subn(r'\g<1>15000\g<2>', decoded, count=1)
         if browser_finish_count:
             oauth_finish_race_patched = True
             changed = True
