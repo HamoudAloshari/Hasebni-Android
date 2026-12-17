@@ -5364,8 +5364,12 @@ button:has(>img:only-child) img{
 })();
 </script>
 <style id="hasebni-account-list-orphan-slash-cleanup">
+/* Preserve the existing account-row cleanup and also suppress any orphan pseudo-glyph
+   emitted by the list container itself; no account content or row actions are changed. */
+#accountsListContainer::before,
+#accountsListContainer::after{content:none!important;display:none!important}
 #accountsListContainer .account-row::before,
-#accountsListContainer .account-row::after{content:normal!important}
+#accountsListContainer .account-row::after{content:none!important;display:none!important}
 </style>
 <script>
 (()=> {
