@@ -36,6 +36,8 @@ jobs:
         run: node scripts/verify-scoped-backup-v2.mjs
       - name: Verify four requested UI and import-undo repairs
         run: node scripts/verify-four-targeted-repairs.mjs
+      - name: Verify nine-point security, rollback and accounting hardening
+        run: node scripts/verify-nine-point-hardening.mjs
       - name: Build web assets
         run: npm run build
       - name: Copy independent accounting storage into the Android web bundle
