@@ -3731,7 +3731,7 @@ async function undoRestore(kind){
  else {}
  if(!data||data.backupType!==kind)throw Error('بيانات التراجع لا تطابق التطبيق.');
  const ok=window.confirm('إرجاع حالة '+LABEL[kind]+' السابقة؟');if(!ok)return;
- window.__hsbSkipRollback=true;try{await originalApply.call(window,data)}finally{window.__hsbSkipRollback=false}
+ window.__hsbSkipRollback=true;window.__hasebniScopedRestoreInProgress=kind;try{await originalApply.call(window,data)}finally{window.__hsbSkipRollback=false;window.__hasebniScopedRestoreInProgress=null}
  await idbDelete('hasebni_scoped_rollback_'+kind);ls('hasebni_scoped_rollback_ready_'+kind,'');
  const b=document.getElementById('hsb_undo_'+kind);if(b)b.style.display='none';showAppToast('تم التراجع عن آخر استعادة لهذا التطبيق فقط.','تم');
  }catch(e){showAppToast('تعذر التراجع: '+(e.message||e),'خطأ')}
