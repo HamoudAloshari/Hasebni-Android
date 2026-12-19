@@ -3715,7 +3715,7 @@ async function restoreCloud(kind,file){
 // Repaint the active application immediately after a restore/import is committed.
 async function refreshVisibleDataAfterRestore(kind){
   try{
-    if(typeof window.flushStore==='function') await window.flushStore();
+    if(typeof flushStore==='function') await flushStore();
     if(kind==='ledger'){
       if(typeof window.__hasebniInvalidateLedgerCaches==='function') window.__hasebniInvalidateLedgerCaches();
       if(typeof window.renderAccountList==='function') window.renderAccountList();
