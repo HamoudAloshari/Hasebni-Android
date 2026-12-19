@@ -27,7 +27,7 @@ assert.ok(!bulk.includes('document.body.appendChild(undo);'),'floating undo elem
 assert.ok(bulk.includes('function showUndoNotice(){hideUndoNotice()}'));
 assert.ok(!bulk.includes('setTimeout(hideUndoNotice,60000)'));
 assert.ok(html.includes('window.__hasebniScopedRestoreInProgress=kind'));
-assert.ok(html.includes('window.__hsbSkipRollback=true;window.__hasebniScopedRestoreInProgress=kind;try{await originalApply.call(window,data)}'));
+assert.ok(html.includes('window.__hsbSkipRollback=true;window.__hasebniScopedRestoreInProgress=kind;try{await originalApply.call(window,data);await refreshVisibleDataAfterRestore(kind)}'));
 assert.ok(core.includes('if(!window.__hasebniScopedRestoreInProgress)await setRollback(t)'),
   'scoped restores must not create a whole-app emergency rollback that could undo the other app');
 
