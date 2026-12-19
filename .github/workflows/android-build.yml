@@ -1,8 +1,10 @@
 name: Hasebni Android Build
 on:
   workflow_dispatch:
-  push:
+  pull_request:
     branches: [ main ]
+  push:
+    branches: [ main, feature/supabase-auth-pro-cloud ]
 permissions:
   contents: read
 
@@ -22,6 +24,8 @@ jobs:
         run: npm install
       - name: Prepare native bridges and validate required source patches
         run: python3 scripts/prepare-native.py
+      - name: Verify Supabase entitlement foundation
+        run: node scripts/verify-supabase-entitlements.mjs
       - name: Verify embedded V7.5 code and financial formulas
         run: node scripts/verify-embedded-js.mjs
       - name: Verify Market ledger import directions using production mapper
