@@ -39,12 +39,20 @@ Deno.serve(async (req) => {
   const deviceHash = await sha256(deviceId);
   const admin = createClient(url, serviceKey, { auth: { persistSession: false } });
 
-  const { data: existingUser } = await admin.from("hasebni_trial_claims")
+  const { data: existingUser, error: userLookupError } = await admin.from("hasebni_trial_claims")
     .select("expires_at").eq("user_id", user.id).maybeSingle();
+  if (userLookupError) {
+    console.error("trial account lookup failed", userLookupError);
+    return json({ error: "trial_service_unavailable" }, 503);
+  }
   if (existingUser) return json({ eligible: false, reason: "account_already_claimed", expiresAt: existingUser.expires_at });
 
-  const { data: existingDevice } = await admin.from("hasebni_trial_claims")
+  const { data: existingDevice, error: deviceLookupError } = await admin.from("hasebni_trial_claims")
     .select("expires_at").eq("device_hash", deviceHash).maybeSingle();
+  if (deviceLookupError) {
+    console.error("trial device lookup failed", deviceLookupError);
+    return json({ error: "trial_service_unavailable" }, 503);
+  }
   if (existingDevice) return json({ eligible: false, reason: "device_already_claimed", expiresAt: existingDevice.expires_at });
 
   const now = new Date();
@@ -64,9 +72,14 @@ Deno.serve(async (req) => {
     return json({ error: "trial_service_unavailable" }, 503);
   }
 
-  await admin.from("hasebni_device_links").upsert({
+  const { error: linkError } = await admin.from("hasebni_device_links").upsert({
     user_id: user.id, device_hash: deviceHash, last_seen_at: now.toISOString()
   }, { onConflict: "device_hash" });
+  if (linkError) {
+    console.error("trial device link failed", linkError);
+    // The claim is already committed; return its authoritative result rather than
+    // inviting a retry that could look like a second claim.
+  }
 
   return json({ eligible: true, startedAt: now.toISOString(), expiresAt: expires.toISOString() });
 });
