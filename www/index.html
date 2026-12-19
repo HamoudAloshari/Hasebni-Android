@@ -3712,6 +3712,24 @@ async function restoreCloud(kind,file){
  if(ok){await window.applyScopedBackup(data);showAppToast('تمت الاستعادة بنجاح.','تم')}
  }catch(e){showAppToast('تعذرت الاستعادة: '+(e.message||e),'خطأ')}
 }
+// Repaint the active application immediately after a restore/import is committed.
+async function refreshVisibleDataAfterRestore(kind){
+  try{
+    if(typeof window.flushStore==='function') await window.flushStore();
+    if(kind==='ledger'){
+      if(typeof window.__hasebniInvalidateLedgerCaches==='function') window.__hasebniInvalidateLedgerCaches();
+      if(typeof window.renderAccountList==='function') window.renderAccountList();
+      if(typeof window.updateTotalsDisplay==='function') window.updateTotalsDisplay();
+      if(typeof window.renderCategoryCounters==='function') window.renderCategoryCounters();
+      if(typeof window.updateLedgerColumnHeadersUI==='function') window.updateLedgerColumnHeadersUI();
+    }else if(kind==='accounting'){
+      const refreshers=['erpRenderDashboard','erpRenderHome','erpRenderWorkspace','erpUpdateHomeHeaderAndAlerts','erpRenderFinancialOverview'];
+      for(const name of refreshers){try{if(typeof window[name]==='function') await window[name]()}catch(error){console.warn('[Hasebni restore refresh]',name,error)}}
+      try{if(typeof window.erpUpdateHomeHeaderAndAlerts==='function')window.erpUpdateHomeHeaderAndAlerts()}catch(_){}
+    }
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  }catch(error){console.error('[Hasebni] Failed to refresh visible data after restore:',error)}
+}
 const originalApply=window.applyScopedBackup;
 if(typeof originalApply==='function')window.applyScopedBackup=async function(data){
  const kind=data&&data.backupType;if(!KINDS.includes(kind))throw Error('نوع النسخة غير صحيح');
@@ -3720,7 +3738,7 @@ if(typeof originalApply==='function')window.applyScopedBackup=async function(dat
  if(!await idbSet('hasebni_scoped_rollback_'+kind,record))throw Error('تعذر حفظ نقطة التراجع؛ أوقفنا الاستعادة لحماية بياناتك.');
  const verify=await idbGet('hasebni_scoped_rollback_'+kind);if(!verify||verify.type!==kind)throw Error('فشل التحقق من نقطة التراجع؛ لم تتم الاستعادة.');
  ls('hasebni_scoped_rollback_ready_'+kind,'1');
- let result;window.__hasebniScopedRestoreInProgress=kind;try{result=await originalApply.call(this,data)}catch(error){await idbDelete('hasebni_scoped_rollback_'+kind);ls('hasebni_scoped_rollback_ready_'+kind,'');throw error}finally{window.__hasebniScopedRestoreInProgress=null}
+ let result;window.__hasebniScopedRestoreInProgress=kind;try{result=await originalApply.call(this,data);await refreshVisibleDataAfterRestore(kind)}catch(error){await idbDelete('hasebni_scoped_rollback_'+kind);ls('hasebni_scoped_rollback_ready_'+kind,'');throw error}finally{window.__hasebniScopedRestoreInProgress=null}
  const btn=document.getElementById('hsb_undo_'+kind);if(btn)btn.style.display='block';
  return result;
 };
@@ -3731,7 +3749,7 @@ async function undoRestore(kind){
  else {}
  if(!data||data.backupType!==kind)throw Error('بيانات التراجع لا تطابق التطبيق.');
  const ok=window.confirm('إرجاع حالة '+LABEL[kind]+' السابقة؟');if(!ok)return;
- window.__hsbSkipRollback=true;window.__hasebniScopedRestoreInProgress=kind;try{await originalApply.call(window,data)}finally{window.__hsbSkipRollback=false;window.__hasebniScopedRestoreInProgress=null}
+ window.__hsbSkipRollback=true;window.__hasebniScopedRestoreInProgress=kind;try{await originalApply.call(window,data);await refreshVisibleDataAfterRestore(kind)}finally{window.__hsbSkipRollback=false;window.__hasebniScopedRestoreInProgress=null}
  await idbDelete('hasebni_scoped_rollback_'+kind);ls('hasebni_scoped_rollback_ready_'+kind,'');
  const b=document.getElementById('hsb_undo_'+kind);if(b)b.style.display='none';showAppToast('تم التراجع عن آخر استعادة لهذا التطبيق فقط.','تم');
  }catch(e){showAppToast('تعذر التراجع: '+(e.message||e),'خطأ')}
